@@ -665,82 +665,82 @@ B $A4AD,23,16 Padding / spare pointer slots
 
 b $A4C4 Entity, droid, weapon, explosion and icon sprite bitmaps
 D $A4C4 Strip-encoded OR/AND sprite bitmaps plotted by #R$B07D.
-B $A4C4,90,16 Entity sprite #00
-B $A51E,89,16 Entity sprite #01
-B $A577,89,16 Entity sprite #02
-B $A5D0,90,16 Entity sprite #03
-B $A62A,90,16 Entity sprite #07
-B $A684,46,16 Entity sprite #08
-B $A6B2,42,16 Entity sprite #09
-B $A6DC,30,16 Entity sprite #10
-B $A6FA,34,16 Entity sprite #11
-B $A71C,46,16 Entity sprite #12
-B $A74A,6,16 Entity sprite #13
-B $A750,6,16 Entity sprite #14
-B $A756,7,16 Entity sprite #15
-B $A75D,12,16 Entity sprite #16
-B $A769,14,16 Entity sprite #17
-B $A777,12,16 Entity sprite #18
-B $A783,7,16 Entity sprite #19
-B $A78A,6,16 Entity sprite #20
-B $A790,10,16 Entity sprite #21
-B $A79A,14,16 Entity sprite #22
-B $A7A8,14,16 Entity sprite #23
-B $A7B6,11,16 Entity sprite #24
-B $A7C1,11,16 Entity sprite #25
-B $A7CC,20,16 Entity sprite #26
-B $A7E0,20,16 Entity sprite #27
-B $A7F4,30,16 Entity sprite #28
-B $A812,23,16 Entity sprite #29
-B $A829,23,16 Entity sprite #30
-B $A840,29,16 Entity sprite #31
-B $A85D,20,16 Entity sprite #32
-B $A871,20,16 Entity sprite #33
-B $A885,20,16 Entity sprite #34
-B $A899,20,16 Entity sprite #35
-B $A8AD,20,16 Entity sprite #36
-B $A8C1,20,16 Entity sprite #37
-B $A8D5,40,16 Entity sprite #38
-B $A8FD,40,16 Entity sprite #39
-B $A925,40,16 Entity sprite #40
-B $A94D,40,16 Entity sprite #41
-B $A975,80,16 Entity sprite #42
-B $A9C5,82,16 Entity sprite #43
-B $AA17,30,16 Entity sprite #46
-B $AA35,35,16 Entity sprite #47
-B $AA58,34,16 Entity sprite #48
-B $AA7A,6,16 Entity sprite #49
-B $AA80,35,16 Entity sprite #50
-B $AAA3,34,16 Entity sprite #51
-B $AAC5,33,16 Entity sprite #54
-B $AAE6,33,16 Entity sprite #55
-B $AB07,26,16 Entity sprite #56
-B $AB21,25,16 Entity sprite #57
-B $AB3A,42,16 Entity sprite #58
-B $AB64,39,16 Entity sprite #59
-B $AB8B,20,16 Entity sprite #62
-B $AB9F,23,16 Entity sprite #63
-B $ABB6,21,16 Entity sprite #64
-B $ABCB,22,16 Entity sprite #65
-B $ABE1,67,16 Entity sprite #66
-B $AC24,71,16 Entity sprite #67
-B $AC6B,74,16 Entity sprite #68
-B $ACB5,20,16 Entity sprite #69
-B $ACC9,18,16 Entity sprite #70
-B $ACDB,21,16 Entity sprite #71
-B $ACF0,12,16 Entity sprite #72
-B $ACFC,58,16 Entity sprite #73
-B $AD36,38,16 Entity sprite #74
-B $AD5C,35,16 Entity sprite #75
-B $AD7F,69,16 Entity sprite #76
-B $ADC4,35,16 Entity sprite #77
-B $ADE7,32,16 Entity sprite #78
-B $AE07,13,16 Entity sprite #79
-B $AE14,6,16 Entity sprite #80
-B $AE1A,7,16 Entity sprite #81
-B $AE21,14,16 Entity sprite #82
-B $AE2F,39,16 Entity sprite #83
-B $AE56,41,16 Entity sprite #84
+B $A4C4,90,16 Sprite #00: KLP 2 body — front view
+B $A51E,89,16 Sprite #01: KLP 2 body — front-right
+B $A577,89,16 Sprite #02: KLP 2 body — side view
+B $A5D0,90,16 Sprite #03: KLP 2 body — back-right
+B $A62A,90,16 Sprite #07: KLP 2 body — rear view
+B $A684,46,16 Sprite #08: KLP 2 eyes — neutral wide
+B $A6B2,42,16 Sprite #09: KLP 2 eyes — cheerful/upward
+B $A6DC,30,16 Sprite #10: KLP 2 eyes — squinted
+B $A6FA,34,16 Sprite #11: KLP 2 eyes — furrowed
+B $A71C,46,16 Sprite #12: KLP 2 eyes — alarmed/surprised
+B $A74A,6,16 Sprite #13: Blank 1-byte dummy sprite
+B $A750,6,16 Sprite #14: Blank 1-byte dummy sprite
+B $A756,7,16 Sprite #15: KLP 2 idle eyebrow/glance frame 1
+B $A75D,12,16 Sprite #16: KLP 2 idle eyebrow/glance frame 2
+B $A769,14,16 Sprite #17: KLP 2 idle eyebrow/glance frame 3
+B $A777,12,16 Sprite #18: KLP 2 idle eyebrow/glance frame 4
+B $A783,7,16 Sprite #19: KLP 2 idle eyebrow/glance frame 5
+B $A78A,6,16 Sprite #20: Blank 1-byte dummy sprite ($A42B)
+B $A790,10,16 Sprite #21: KLP 2 idle blink frame 1
+B $A79A,14,16 Sprite #22: KLP 2 idle blink frame 2
+B $A7A8,14,16 Sprite #23: KLP 2 idle blink frame 3
+B $A7B6,11,16 Sprite #24: Terminal 3D mini-map cliff wall (left)
+B $A7C1,11,16 Sprite #25: Terminal 3D mini-map cliff wall (right)
+B $A7CC,20,16 Sprite #26: Terminal 3D mini-map isometric tile #1
+B $A7E0,20,16 Sprite #27: Terminal 3D mini-map isometric tile #2
+B $A7F4,30,16 Sprite #28: Terminal 3D mini-map isometric tile #3
+B $A812,23,16 Sprite #29: Terminal 3D mini-map isometric tile #4
+B $A829,23,16 Sprite #30: Terminal 3D mini-map isometric tile #5
+B $A840,29,16 Sprite #31: Terminal 3D mini-map isometric tile #6
+B $A85D,20,16 Sprite #32: Terminal 3D mini-map isometric tile #7
+B $A871,20,16 Sprite #33: Terminal 3D mini-map isometric tile #8
+B $A885,20,16 Sprite #34: Terminal 3D mini-map isometric tile #9
+B $A899,20,16 Sprite #35: Terminal 3D mini-map isometric tile #10
+B $A8AD,20,16 Sprite #36: Terminal 3D mini-map isometric tile #11
+B $A8C1,20,16 Sprite #37: Terminal 3D mini-map isometric tile #12
+B $A8D5,40,16 Sprite #38: Terminal menu icon — KLP 2 status
+B $A8FD,40,16 Sprite #39: Terminal menu icon — City map diamond
+B $A925,40,16 Sprite #40: Terminal menu icon — Droid data / circuit
+B $A94D,40,16 Sprite #41: Terminal menu icon — Help / '?'
+B $A975,80,16 Sprite #42: Enemy droid body shell (frame 1)
+B $A9C5,82,16 Sprite #43: Enemy droid body shell (frame 2)
+B $AA17,30,16 Sprite #46: Teleport / impact sparkle burst (frame 1)
+B $AA35,35,16 Sprite #47: Teleport / impact sparkle burst (frame 2)
+B $AA58,34,16 Sprite #48: Teleport / impact sparkle burst (frame 3)
+B $AA7A,6,16 Sprite #49: Blank 1-byte dummy sprite
+B $AA80,35,16 Sprite #50: Pulse Laser bolt — diagonal (frame 1)
+B $AAA3,34,16 Sprite #51: Pulse Laser bolt — diagonal (frame 2)
+B $AAC5,33,16 Sprite #54: Pulse Laser bolt — vertical (frame 1)
+B $AAE6,33,16 Sprite #55: Pulse Laser bolt — vertical (frame 2)
+B $AB07,26,16 Sprite #56: Pulse Laser bolt — horizontal (frame 1)
+B $AB21,25,16 Sprite #57: Pulse Laser bolt — horizontal (frame 2)
+B $AB3A,42,16 Sprite #58: Dual Laser twin bolt — diagonal (frame 1)
+B $AB64,39,16 Sprite #59: Dual Laser twin bolt — diagonal (frame 2)
+B $AB8B,20,16 Sprite #62: Dual Laser twin bolt — vertical (frame 1)
+B $AB9F,23,16 Sprite #63: Dual Laser twin bolt — vertical (frame 2)
+B $ABB6,21,16 Sprite #64: Dual Laser twin bolt — horizontal (frame 1)
+B $ABCB,22,16 Sprite #65: Dual Laser twin bolt — horizontal (frame 2)
+B $ABE1,67,16 Sprite #66: Disintegrator lightning arc (frame 1)
+B $AC24,71,16 Sprite #67: Disintegrator lightning arc (frame 2)
+B $AC6B,74,16 Sprite #68: Disintegrator lightning arc (frame 3)
+B $ACB5,20,16 Sprite #69: Autocannon / Plasma orb (frame 1)
+B $ACC9,18,16 Sprite #70: Autocannon / Plasma orb (frame 2)
+B $ACDB,21,16 Sprite #71: Autocannon / Plasma orb (frame 3)
+B $ACF0,12,16 Sprite #72: Droid explosion (frame 1 — initial spark)
+B $ACFC,58,16 Sprite #73: Droid explosion (frame 2 — starburst)
+B $AD36,38,16 Sprite #74: Droid explosion (frame 3 — full blast)
+B $AD5C,35,16 Sprite #75: Droid explosion (frame 4 — ragged blast)
+B $AD7F,69,16 Sprite #76: Droid explosion (frame 5 — smoke rings)
+B $ADC4,35,16 Sprite #77: Droid explosion (frame 6 — debris)
+B $ADE7,32,16 Sprite #78: Droid explosion (frame 7 — fading sparks)
+B $AE07,13,16 Sprite #79: KLP 2 power-indicating mouth — happy smile (full energy)
+B $AE14,6,16 Sprite #80: KLP 2 power-indicating mouth — slight smile (good energy)
+B $AE1A,7,16 Sprite #81: KLP 2 power-indicating mouth — wavy/worried (low energy)
+B $AE21,14,16 Sprite #82: KLP 2 power-indicating mouth — sad frown (critical energy)
+B $AE2F,39,16 Sprite #83: KLP 2 spinning hat / radar dome (frame 1; mirrored to #85 at startup)
+B $AE56,41,16 Sprite #84: KLP 2 spinning hat / radar dome (frame 2; mirrored to #86 at startup)
 B $AE7F,129,16 Additional sprite / auxiliary graphic data ($AE7F-$AEFF)
 
 ; ============================================================================
@@ -2592,7 +2592,7 @@ N $D7AC Apply collision or enemy laser damage to KLP 2's energy ($AF93) via $DE4
  $D99F,3 Point HL at KLP 2 weapon firing cooldown counter
  $D9A3,3 Load A from active entity elevation Z
  $D9AB,3 Store A in active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
- $D9AE,3 Load HL from thruster/laser/icon sprite pointer sub-table ($A42B)
+ $D9AE,3 Load HL from blank 1-byte dummy sprite pointer ($A42B)
  $D9B1,3 Store HL in staged entity sprite bitmap pointer (16-bit)
  $D9B5,3 Store A in staged entity droid class ID
  $D9B8,3 Call #R$C265 to insert 8-byte sprite record ($AFB6) into Z-sorted render list ($A320)
@@ -2630,10 +2630,10 @@ D $DA92 8-byte direction-to-sprite-angle lookup table.
 c $DA9A Update KLP 2 turret orientation and weapon animation
 D $DA9A Selects KLP 2's chassis/turret sprite from #N$A413/#N$A42B based on installed weapon and facing.
  $DA9A,3 Load A from KLP 2 current facing direction (0-7)
- $DAA0,3 Point HL at KLP 2 turret/head sprite pointer sub-table ($A413)
+ $DAA0,3 Point HL at KLP 2 eyes/face expression sprite sub-table ($A413, 5 frames)
  $DAA3,3 Load A from KLP 2 movement/collision status flag
  $DAAD,3 Store A in KLP 2 movement/collision status flag
- $DABA,3 Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)
+ $DABA,3 Point HL at blank 1-byte dummy sprite pointer ($A42B)
  $DABD,3 Load A from KLP 2 X velocity
  $DAC4,3 Store A in KLP 2 movement/collision status flag
  $DAC7,3 Store HL in KLP 2 turret overlay sprite pointer (16-bit)
@@ -2653,7 +2653,7 @@ D $DA9A Selects KLP 2's chassis/turret sprite from #N$A413/#N$A42B based on inst
  $DB11,3 Call #R$B5A3 to generate pseudo-random byte in A (ROM-seeded)
  $DB15,3 Load A from KLP 2 turret animation flag
  $DB19,2 If zero, jump to #R$DB55 (select random turret spark / thruster animation frame)
- $DB28,3 Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)
+ $DB28,3 Point HL at blank 1-byte dummy sprite pointer ($A42B)
  $DB2F,3 Store A in KLP 2 weapon recoil / turret state
  $DB32,3 Load A from KLP 2 weapon recoil / turret state
  $DB36,3 Load A from KLP 2 turret animation flag
@@ -2686,7 +2686,7 @@ c $DB8C Render all Z-sorted sprites, droid designations and hover shadows
 D $DB8C Walks #N$A320, saves backgrounds (#R$C20D), queues dirty rects (#N$A2D1), plots shadows and sprites (#R$B07D), and stamps 2-char enemy droid designations (#R$6BBE + #R$6DF9).
  $DB94,3 Point HL at entity/droid/weapon/explosion sprite pointer table ($A403)
  $DB9A,3 Store HL in KLP 2 chassis sprite pointer (16-bit)
- $DB9D,3 Point HL at droid shadow sprite pointer sub-table ($A4A9)
+ $DB9D,3 Point HL at KLP 2 spinning hat / radar dome sprite sub-table ($A4A9, 2 stored + 2 mirrored frames)
  $DBA0,3 Store HL in active entity sprite table pointer (16-bit)
  $DBA5,3 Store A in active entity animation frame count
  $DBA8,3 Call #R$C2AC to tick entity animation timer and select current sprite frame pointer
@@ -2694,9 +2694,9 @@ D $DB8C Walks #N$A320, saves backgrounds (#R$C20D), queues dirty rects (#N$A2D1)
  $DBAE,3 Store HL in KLP 2 thruster/antenna sprite pointer (16-bit)
  $DBB1,3 Load A from KLP 2 current facing direction (0-7)
  $DBB7,3 Load A from KLP 2 movement/collision status flag
- $DBBD,3 Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)
+ $DBBD,3 Point HL at blank 1-byte dummy sprite pointer ($A42B)
  $DBC2,3 Load A from active entity facing / animation speed
- $DBD1,3 Point HL at hover ring sprite pointer sub-table ($A4A1)
+ $DBD1,3 Point HL at KLP 2 power-indicating smile/mouth sprite sub-table ($A4A1, 4 frames)
  $DBD8,3 Point HL at active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
  $DBDB,3 Point DE at KLP 2 entity type marker ($7F)
  $DBE3,3 Load A from projected sprite screen X (16-bit)
@@ -2847,7 +2847,7 @@ N $DEBB Initialise a new game: reset KLP 2 to starting components ($E67C), set C
  $DEFB,3 Store A in KLP 2 level spawn world X
  $DEFE,3 Call #R$B5A3 to generate pseudo-random byte in A (ROM-seeded)
  $DF03,3 Store A in current city level (0-7)
- $DF06,3 Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)
+ $DF06,3 Point HL at blank 1-byte dummy sprite pointer ($A42B)
  $DF09,3 Store HL in KLP 2 chassis sprite pointer (16-bit)
  $DF0C,3 Point HL at entity/droid/weapon/explosion sprite pointer table ($A403)
  $DF0F,3 Store HL in active sprite pointer table ($9603 tiles or $A403 sprites)

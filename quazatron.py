@@ -311,14 +311,109 @@ class QuazatronHtmlWriter(HtmlWriter):
         for k, (idx, ptr, strips) in enumerate(valid_entries):
             r0, c0 = (k // cols) * ch, (k % cols) * cw
             attr = 0x70 if ((k // cols) + (k % cols)) % 2 == 0 else 0x68
-            # Auto-adjust vertical origin for bottom-offset sprites like shadows
+            # Auto-center vertically & horizontally so top-offset sprites (like Klepto's hat y=-29..-21) never clip
+            min_y = min((yo for _, yo, _, _ in strips), default=0)
             max_y = max((yo + len(d) for _, yo, _, d in strips), default=0)
-            local_oy = oy if (oy + max_y <= ch * 8) else max(4, ch * 8 - max_y - 2)
-            cell_udgs = _render_strips_to_udgs(strips, cw, ch, ox, local_oy, attr)
+            min_x = min((xo for xo, _, _, _ in strips), default=0)
+            max_x = max((xo + 8 for xo, _, _, _ in strips), default=8)
+            local_oy = oy
+            if oy + min_y < 0 or oy + max_y > ch * 8:
+                local_oy = (ch * 8 - (max_y - min_y)) // 2 - min_y
+            local_ox = ox
+            if ox + min_x < 0 or ox + max_x > cw * 8:
+                local_ox = (cw * 8 - (max_x - min_x)) // 2 - min_x
+            cell_udgs = _render_strips_to_udgs(strips, cw, ch, local_ox, local_oy, attr)
             for cy in range(ch):
                 for cx in range(cw):
                     udgs[r0 + cy][c0 + cx] = cell_udgs[cy][cx]
         return self.handle_image(Frame(udgs, 2), fname, cwd, alt=f'Quazatron {table_name} sheet')
+
+    def sprite_group(self, cwd, group_name, fname):
+        """Render a named logical subset of $A403 sprites with tight, uncropped framing."""
+        mem = self.snapshot
+        GROUPS = {
+            'klp2_body':   ([0, 1, 2, 3, 7], 5, 3, 4, 2),
+            'klp2_eyes':   ([8, 9, 10, 11, 12], 5, 3, 2, 3),
+            'klp2_brows':  ([15, 16, 17, 18, 19, 21, 22, 23], 8, 3, 2, 3),
+            'klp2_smile':  ([79, 80, 81, 82], 4, 3, 2, 3),
+            'klp2_hat':    ([83, 84], 2, 3, 2, 3),
+            'minimap':     (list(range(24, 38)), 7, 2, 2, 3),
+            'term_icons':  ([38, 39, 40, 41], 4, 3, 3, 2),
+            'enemy_shell': ([42, 43], 2, 3, 4, 2),
+            'teleport':    ([46, 47, 48], 3, 3, 3, 2),
+            'weapons':     ([50, 51, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71], 6, 3, 3, 2),
+            'explosion':   ([72, 73, 74, 75, 76, 77, 78], 7, 3, 3, 2),
+        }
+        indices, cols, cw, ch, scale = GROUPS[group_name]
+        rows = (len(indices) + cols - 1) // cols
+        udgs = [[Udg(0x70, [0] * 8) for _ in range(cols * cw)] for _ in range(rows * ch)]
+        w, h = cw * 8, ch * 8
+        for k, idx in enumerate(indices):
+            ptr = mem[0xA403 + idx * 2] | (mem[0xA403 + idx * 2 + 1] << 8)
+            strips = _decode_sprite_strips(mem, ptr)
+            if not strips:
+                continue
+            min_y = min(yo for _, yo, _, _ in strips)
+            max_y = max(yo + len(d) for _, yo, _, d in strips)
+            min_x = min(xo for xo, _, _, _ in strips)
+            max_x = max(xo + 8 for xo, _, _, _ in strips)
+            ox = (w - (max_x - min_x)) // 2 - min_x
+            oy = (h - (max_y - min_y)) // 2 - min_y
+            attr = 0x70 if ((k // cols) + (k % cols)) % 2 == 0 else 0x68
+            cell = _render_strips_to_udgs(strips, cw, ch, ox, oy, attr)
+            r0, c0 = (k // cols) * ch, (k % cols) * cw
+            for cy in range(ch):
+                for cx in range(cw):
+                    udgs[r0 + cy][c0 + cx] = cell[cy][cx]
+        return self.handle_image(Frame(udgs, scale), fname, cwd, alt=f'Quazatron sprite group: {group_name}')
+
+    def klp2_composite(self, cwd, fname='gfx_klp2_composite'):
+        """Render 4 assembled KLP 2 sprites combining Body + Smile + Brows + Spinning Hat + Eyes."""
+        mem = self.snapshot
+        # Each tuple: (body, smile, brows, hat, hat_dy, eyes)
+        configs = [
+            (0, 79, 17, 83, 0, 8),   # Full power (happy smile, hat raised, wide eyes)
+            (0, 80, 16, 84, 2, 9),   # Good power (slight smile, hat spinning, glancing)
+            (0, 81, 22, 83, 4, 10),  # Low power (wavy mouth, hat lowered, squinted)
+            (0, 82, 23, 84, 0, 12),  # Critical power (frown, alarmed eyes)
+        ]
+        cw, ch = 3, 5
+        w, h = cw * 8, ch * 8
+        ox, oy = 12, 34
+        udgs = [[Udg(0x70, [0] * 8) for _ in range(len(configs) * cw)] for _ in range(ch)]
+        for k, (body, smile, brows, hat, hat_dy, eyes) in enumerate(configs):
+            pix = [[0] * w for _ in range(h)]
+            layers = [(body, 0), (smile, 0), (brows, 0), (hat, hat_dy), (eyes, 0)]
+            for idx, dy in layers:
+                ptr = mem[0xA403 + idx * 2] | (mem[0xA403 + idx * 2 + 1] << 8)
+                for xo, yo, mode, data in _decode_sprite_strips(mem, ptr):
+                    for r, byte in enumerate(data):
+                        y = oy + yo + dy + r
+                        if not (0 <= y < h):
+                            continue
+                        for bit in range(8):
+                            x = ox + xo + bit
+                            if not (0 <= x < w):
+                                continue
+                            b = (byte >> (7 - bit)) & 1
+                            if mode == 'AND' and b:
+                                pix[y][x] = 0
+                            elif mode == 'OR' and b:
+                                pix[y][x] = 1
+                            elif mode == 'COPY':
+                                pix[y][x] = b
+            attr = 0x70 if k % 2 == 0 else 0x68
+            for cy in range(ch):
+                for cx in range(cw):
+                    udata = []
+                    for py in range(8):
+                        byte = 0
+                        for px in range(8):
+                            if pix[cy * 8 + py][cx * 8 + px]:
+                                byte |= (0x80 >> px)
+                        udata.append(byte)
+                    udgs[cy][k * cw + cx] = Udg(attr, udata)
+        return self.handle_image(Frame(udgs, 3), fname, cwd, alt='Assembled 5-layer KLP 2 sprites')
 
     def sprite(self, cwd, table_name, idx, fname):
         """Render a single sprite from 'tiles' ($9603) or 'sprites' ($A403)."""
