@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at BBAB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47989.html">BB75</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48043">Map</a></td>
+<td class="next">
+Next: <a href="48379.html">BCFB</a>
+</td>
+</tr>
+</table>
+<div class="description">BBAB: Interactive post-grapple part selection ('SELECT REQUIRED PARTS')</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Lets the player select which parts from a defeated droid to scavenge and interface onto KLP 2, replenishing full energy when taking a Power unit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48043"></span>BBAB</td>
+<td class="instruction">LD HL,$58C2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48046"></span>BBAE</td>
+<td class="instruction">LD ($BD29),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48049"></span>BBB1</td>
+<td class="instruction">LD HL,$5902</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48052"></span>BBB4</td>
+<td class="instruction">LD ($BD24),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48055"></span>BBB7</td>
+<td class="instruction">LD HL,<a href="48379.html#48403">$BD13</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48058"></span>BBBA</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48061"></span>BBBD</td>
+<td class="instruction">LD HL,$BD09</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48064"></span>BBC0</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48067"></span>BBC3</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48069"></span>BBC5</td>
+<td class="instruction">LD HL,$BCFC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48072"></span>BBC8</td>
+<td class="instruction">LD A,(<a href="44800.html#44973">$AFAD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from grapple / part-selection state flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48075"></span>BBCB</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48076"></span>BBCC</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48079"></span>BBCF</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48081"></span>BBD1</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48082"></span>BBD2</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48084"></span>BBD4</td>
+<td class="instruction">JR C,<a href="48043.html#48087">$BBD7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48086"></span>BBD6</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48087"></span>BBD7</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48088"></span>BBD8</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48089"></span>BBD9</td>
+<td class="instruction">DJNZ <a href="48043.html#48076">$BBCC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48091"></span>BBDB</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48093"></span>BBDD</td>
+<td class="instruction">LD (<a href="48379.html">$BCFB</a>),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48096"></span>BBE0</td>
+<td class="instruction">CALL <a href="46762.html">$B6AA</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46762.html">B6AA</a> to poll controls and check Pause ('H') key</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48099"></span>BBE3</td>
+<td class="instruction">LD A,(<a href="44800.html#45002">$AFCA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48102"></span>BBE6</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48103"></span>BBE7</td>
+<td class="instruction">JR NZ,<a href="48043.html#48163">$BC23</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48105"></span>BBE9</td>
+<td class="instruction">LD A,(<a href="44800.html#45005">$AFCD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48108"></span>BBEC</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48109"></span>BBED</td>
+<td class="instruction">LD A,(<a href="44800.html#45006">$AFCE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48112"></span>BBF0</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48113"></span>BBF1</td>
+<td class="instruction">JR Z,<a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48115"></span>BBF3</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48116"></span>BBF4</td>
+<td class="instruction">LD A,(<a href="48379.html">$BCFB</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48119"></span>BBF7</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48120"></span>BBF8</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48121"></span>BBF9</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48123"></span>BBFB</td>
+<td class="instruction">JR NC,<a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48125"></span>BBFD</td>
+<td class="instruction">LD (<a href="48379.html">$BCFB</a>),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48128"></span>BC00</td>
+<td class="instruction">LD HL,($BD24)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48131"></span>BC03</td>
+<td class="instruction">LD ($BD29),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48134"></span>BC06</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48135"></span>BC07</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48137"></span>BC09</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48138"></span>BC0A</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48139"></span>BC0B</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48140"></span>BC0C</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48141"></span>BC0D</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48142"></span>BC0E</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48143"></span>BC0F</td>
+<td class="instruction">LD DE,$58C2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48146"></span>BC12</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48147"></span>BC13</td>
+<td class="instruction">LD ($BD24),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48150"></span>BC16</td>
+<td class="instruction">LD HL,$BD22</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48153"></span>BC19</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48156"></span>BC1C</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48158"></span>BC1E</td>
+<td class="instruction">CALL <a href="46825.html">$B6E9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46825.html">B6E9</a> to timed delay loop (with early fire-button skip)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48161"></span>BC21</td>
+<td class="instruction">JR <a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48163"></span>BC23</td>
+<td class="instruction">LD A,(<a href="48379.html">$BCFB</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48166"></span>BC26</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48167"></span>BC27</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48168"></span>BC28</td>
+<td class="instruction">JP Z,<a href="48043.html#48345">$BCD9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48171"></span>BC2B</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48172"></span>BC2C</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48173"></span>BC2D</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48175"></span>BC2F</td>
+<td class="instruction">LD HL,$BCFC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48178"></span>BC32</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48179"></span>BC33</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48180"></span>BC34</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48181"></span>BC35</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48183"></span>BC37</td>
+<td class="instruction">JR Z,<a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48185"></span>BC39</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48187"></span>BC3B</td>
+<td class="instruction">ADD A,$26</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48189"></span>BC3D</td>
+<td class="instruction">LD ($BD05),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48192"></span>BC40</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48193"></span>BC41</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48194"></span>BC42</td>
+<td class="instruction">JR Z,<a href="48043.html#48227">$BC63</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48196"></span>BC44</td>
+<td class="instruction">LD A,(<a href="48379.html">$BCFB</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48199"></span>BC47</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48201"></span>BC49</td>
+<td class="instruction">JR Z,<a href="48043.html#48253">$BC7D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48203"></span>BC4B</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48205"></span>BC4D</td>
+<td class="instruction">JR Z,<a href="48043.html#48261">$BC85</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48207"></span>BC4F</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48209"></span>BC51</td>
+<td class="instruction">JR Z,<a href="48043.html#48277">$BC95</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48211"></span>BC53</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48213"></span>BC55</td>
+<td class="instruction">JR Z,<a href="48043.html#48297">$BCA9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48215"></span>BC57</td>
+<td class="instruction">LD A,(<a href="44800.html#44933">$AF85</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Device component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48218"></span>BC5A</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48219"></span>BC5B</td>
+<td class="instruction">JP Z,<a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48222"></span>BC5E</td>
+<td class="instruction">LD (<a href="44800.html#44938">$AF8A</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 installed Device byte (lo nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48225"></span>BC61</td>
+<td class="instruction">JR <a href="48043.html#48312">$BCB8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48227"></span>BC63</td>
+<td class="instruction">LD A,(<a href="48379.html">$BCFB</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48230"></span>BC66</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48232"></span>BC68</td>
+<td class="instruction">JR Z,<a href="48043.html#48243">$BC73</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48234"></span>BC6A</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48236"></span>BC6C</td>
+<td class="instruction">JR NZ,<a href="48043.html#48312">$BCB8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48238"></span>BC6E</td>
+<td class="instruction">LD A,(<a href="44800.html#44933">$AF85</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Device component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48241"></span>BC71</td>
+<td class="instruction">JR <a href="48043.html#48246">$BC76</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48243"></span>BC73</td>
+<td class="instruction">LD A,(<a href="44800.html#44931">$AF83</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Chassis/Weapon byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48246"></span>BC76</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48248"></span>BC78</td>
+<td class="instruction">JP Z,<a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48251"></span>BC7B</td>
+<td class="instruction">JR <a href="48043.html#48312">$BCB8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48253"></span>BC7D</td>
+<td class="instruction">LD A,(<a href="44800.html#44930">$AF82</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Drive component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48256"></span>BC80</td>
+<td class="instruction">LD (<a href="44800.html#44935">$AF87</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 installed Drive byte (hi nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48259"></span>BC83</td>
+<td class="instruction">JR <a href="48043.html#48312">$BCB8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48261"></span>BC85</td>
+<td class="instruction">LD A,(<a href="44800.html#44932">$AF84</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Power component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48264"></span>BC88</td>
+<td class="instruction">LD (<a href="44800.html#44937">$AF89</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 installed Power byte (hi nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48267"></span>BC8B</td>
+<td class="instruction">LD A,$3F</td>
+<td class="comment-1" rowspan="1">New Power unit installed: restore full energy ($3F) and max capacity ($AFA9)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48269"></span>BC8D</td>
+<td class="instruction">LD (<a href="44800.html#44969">$AFA9</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 maximum energy capacity (decays if overloaded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48272"></span>BC90</td>
+<td class="instruction">LD (<a href="44800.html#44947">$AF93</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 current energy level (0-$3F)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48275"></span>BC93</td>
+<td class="instruction">JR <a href="48043.html#48312">$BCB8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48277"></span>BC95</td>
+<td class="instruction">LD A,(<a href="44800.html#44931">$AF83</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Chassis/Weapon byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48280"></span>BC98</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48282"></span>BC9A</td>
+<td class="instruction">JP Z,<a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48285"></span>BC9D</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48286"></span>BC9E</td>
+<td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48289"></span>BCA1</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48291"></span>BCA3</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48292"></span>BCA4</td>
+<td class="instruction">LD (<a href="44800.html#44936">$AF88</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48295"></span>BCA7</td>
+<td class="instruction">JR <a href="48043.html#48312">$BCB8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48297"></span>BCA9</td>
+<td class="instruction">LD A,(<a href="44800.html#44931">$AF83</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Chassis/Weapon byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48300"></span>BCAC</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48302"></span>BCAE</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48303"></span>BCAF</td>
+<td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48306"></span>BCB2</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48308"></span>BCB4</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48309"></span>BCB5</td>
+<td class="instruction">LD (<a href="44800.html#44936">$AF88</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48312"></span>BCB8</td>
+<td class="instruction">LD HL,$40CA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48315"></span>BCBB</td>
+<td class="instruction">LD A,(<a href="48379.html">$BCFB</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48318"></span>BCBE</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48319"></span>BCBF</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48320"></span>BCC0</td>
+<td class="instruction">CALL <a href="45168.html">$B070</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45168.html">B070</a> to advance screen address HL down one character row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48323"></span>BCC3</td>
+<td class="instruction">DJNZ <a href="48043.html#48320">$BCC0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48325"></span>BCC5</td>
+<td class="instruction">LD (<a href="48379.html#48387">$BD03</a>),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48328"></span>BCC8</td>
+<td class="instruction">LD ($BD06),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48331"></span>BCCB</td>
+<td class="instruction">LD HL,$BD02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48334"></span>BCCE</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48337"></span>BCD1</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48339"></span>BCD3</td>
+<td class="instruction">CALL <a href="46825.html">$B6E9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46825.html">B6E9</a> to timed delay loop (with early fire-button skip)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48342"></span>BCD6</td>
+<td class="instruction">JP <a href="48043.html#48096">$BBE0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48345"></span>BCD9</td>
+<td class="instruction">LD A,(<a href="44800.html#44937">$AF89</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 installed Power byte (hi nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48348"></span>BCDC</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48350"></span>BCDE</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48351"></span>BCDF</td>
+<td class="instruction">LD A,(<a href="44800.html#44932">$AF84</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Power component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48354"></span>BCE2</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48356"></span>BCE4</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48357"></span>BCE5</td>
+<td class="instruction">LD (<a href="44800.html#44937">$AF89</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 installed Power byte (hi nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48360"></span>BCE8</td>
+<td class="instruction">CALL <a href="47748.html">$BA84</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47748.html">BA84</a> to recalculate KLP 2 speed ($AFA6) and power drain ($AFAA) from components</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48363"></span>BCEB</td>
+<td class="instruction">LD A,($BA6B)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48366"></span>BCEE</td>
+<td class="instruction">LD (<a href="45061.html#45155">$B063</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in HUD target enemy droid code character 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48369"></span>BCF1</td>
+<td class="instruction">LD A,($BA6C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48372"></span>BCF4</td>
+<td class="instruction">LD (<a href="45061.html#45156">$B064</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in HUD target enemy droid code character 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48375"></span>BCF7</td>
+<td class="instruction">CALL <a href="47218.html">$B872</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47218.html">B872</a> to print target enemy droid 2-char code on HUD panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48378"></span>BCFA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47989.html">BB75</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48043">Map</a></td>
+<td class="next">
+Next: <a href="48379.html">BCFB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

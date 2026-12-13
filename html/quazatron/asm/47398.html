@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B926</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47380.html">B914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47398">Map</a></td>
+<td class="next">
+Next: <a href="47428.html">B944</a>
+</td>
+</tr>
+</table>
+<div class="description">B926: Control Selection menu screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws the blue Control Selection menu (options 1-4) and enters the interactive loop at <a href="47453.html">B95D</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47398"></span>B926</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47399"></span>B927</td>
+<td class="instruction">CALL <a href="45769.html">$B2C9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45769.html">B2C9</a> to fill top 19 viewport bitmap rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47402"></span>B92A</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47404"></span>B92C</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Set border colour to blue (port $FE = $01)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47406"></span>B92E</td>
+<td class="instruction">LD A,$0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47408"></span>B930</td>
+<td class="instruction">CALL <a href="45799.html">$B2E7</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45799.html">B2E7</a> to fill top 19 viewport attribute rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47411"></span>B933</td>
+<td class="instruction">CALL <a href="47032.html">$B7B8</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47032.html">B7B8</a> to draw outer blue circuit-board border</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47414"></span>B936</td>
+<td class="instruction">LD HL,<a href="47428.html">$B944</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47417"></span>B939</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47420"></span>B93C</td>
+<td class="instruction">LD HL,$B94A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47423"></span>B93F</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47426"></span>B942</td>
+<td class="instruction">JR <a href="47453.html">$B95D</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47453.html">B95D</a> (run Control Selection key 1-4 / ENTER loop)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47380.html">B914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47398">Map</a></td>
+<td class="next">
+Next: <a href="47428.html">B944</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

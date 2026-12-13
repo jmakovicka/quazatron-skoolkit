@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B265</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45667.html">B263</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45669">Map</a></td>
+<td class="next">
+Next: <a href="45718.html">B296</a>
+</td>
+</tr>
+</table>
+<div class="description">B265: Print word-indexed sentence from encyclopedia table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Prints the A-th compressed sentence from <a href="29625.html">73B9</a> (via <a href="25004.html#25022">61BE</a>) at screen address DE, looking up each word in <a href="30656.html">77C0</a> via <a href="45542.html#45549">B1ED</a> and inserting spaces automatically (except after newline token 45).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">1-based sentence index into <a href="29625.html">73B9</a></td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen display file address</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="45669"></span>B265</td>
+<td class="instruction">LD (<a href="45667.html">$B263</a>),DE</td>
+<td class="comment-1" rowspan="1">Store DE in saved line-start screen address for $FF newlines</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45673"></span>B269</td>
+<td class="instruction">LD HL,(<a href="25004.html#25022">$61BE</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 159 encyclopedia sentences ($73B9)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45676"></span>B26C</td>
+<td class="instruction">CALL <a href="45542.html#45552">$B1F0</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html#45552">B1F0</a> to traverse length-prefixed table at HL to entry A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45679"></span>B26F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45680"></span>B270</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45681"></span>B271</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45682"></span>B272</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="45683"></span>B273</td>
+<td class="instruction">LD (<a href="45061.html#45133">$B04D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in remaining word count in sentence printer ($B265)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45686"></span>B276</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45687"></span>B277</td>
+<td class="instruction">LD (<a href="45718.html">$B296</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in last word token printed by $B265</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45690"></span>B27A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45691"></span>B27B</td>
+<td class="instruction">LD (<a href="45061.html#45134">$B04E</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current token pointer in sentence printer ($B265)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45694"></span>B27E</td>
+<td class="instruction">CALL <a href="45542.html#45549">$B1ED</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html#45549">B1ED</a> to look up word in $77C0 dictionary</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45697"></span>B281</td>
+<td class="instruction">CALL <a href="45563.html#45567">$B1FF</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html#45567">B1FF</a> to print custom-encoded string at DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45700"></span>B284</td>
+<td class="instruction">LD A,(<a href="45718.html">$B296</a>)</td>
+<td class="comment-1" rowspan="1">Load A from last word token printed by $B265</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45703"></span>B287</td>
+<td class="instruction">CP $45</td>
+<td class="comment-1" rowspan="1">Check for newline token ($45) — skip trailing space if matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45705"></span>B289</td>
+<td class="instruction">JR Z,<a href="45669.html#45708">$B28C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45707"></span>B28B</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="45708"></span>B28C</td>
+<td class="instruction">LD HL,(<a href="45061.html#45134">$B04E</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current token pointer in sentence printer ($B265)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45711"></span>B28F</td>
+<td class="instruction">LD A,(<a href="45061.html#45133">$B04D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from remaining word count in sentence printer ($B265)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45714"></span>B292</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45715"></span>B293</td>
+<td class="instruction">JR NZ,<a href="45669.html#45683">$B273</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45717"></span>B295</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45667.html">B263</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45669">Map</a></td>
+<td class="next">
+Next: <a href="45718.html">B296</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Droids &amp; components</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="skoolkit.css" />
+</head>
+<body class="Droids">
+<table class="header">
+<tr>
+<td class="logo"><a href="index.html"><img alt="Quazatron" src="images/logo.png" /></a></td>
+<td class="page-header">Droids &amp; components</td>
+</tr>
+</table>
+<p>Quazatron defines <strong>33 droid designations</strong> (<a href="asm/27582.html">6BBE</a>–6BFF) and
+<strong>34 four-byte component loadouts</strong> (<a href="asm/27648.html">6C00</a>–6C87). In-game,
+enemy droids are rendered by <a href="asm/56204.html">DB8C</a> using the generic upper/lower droid shell
+sprite (<a href="asm/42180.html#43461">A9C5</a>) with the droid's 2-character mini-font designation
+(7A–8F in <a href="asm/28153.html">6DF9</a>) stamped across the centre.</p>
+
+<p>Notice the two famous Graftgold developer Easter eggs hidden in the upper
+tiers: class 27 (<strong>ST</strong> = <em>PROGRAMMER</em>, Steve Turner) and
+class 31 (<strong>AB</strong> = <em>ANDREWOID</em>, Andrew Braybrook, creator
+of <em>Paradroid</em>)!</p>
+
+<h2>All 33 droid classes (<a href="asm/27582.html">6BBE</a>, <a href="asm/27648.html">6C00</a>)</h2>
+<table class="data"><tr><th>#</th><th>Sprite</th><th>Code</th><th>Class / Name</th><th>Spec Bytes</th><th>Drive</th><th>Power</th><th>Chassis</th><th>Weapon</th><th>Device</th></tr>
+<tr><td>0</td><td><img alt="KLP-2" src="images/droid_00.png" /></td><td><strong>KLP2</strong></td><td>MEKNOTECH KLP 2</td><td><code>00 01 00 00</code></td><td>LINEAR MK 1</td><td>CHEMIFAX MK 1</td><td>DURALITE</td><td>PULSE LASER</td><td>NONE</td></tr>
+<tr><td>1</td><td><img alt="X9 (MENIAL DEVICE)" src="images/droid_01.png" /></td><td><strong>X9</strong></td><td>MENIAL DEVICE</td><td><code>00 00 01 00</code></td><td>LINEAR MK 1</td><td>CHEMIFAX MK 1</td><td>DURALITE</td><td>NONE</td><td>NONE</td></tr>
+<tr><td>2</td><td><img alt="X8 (MENIAL DRONE)" src="images/droid_02.png" /></td><td><strong>X8</strong></td><td>MENIAL DRONE</td><td><code>42 10 01 00</code></td><td>GRAVITRONIC MK 2</td><td>CHEMIFAX MK 1</td><td>TRIALIUM MK 1</td><td>NONE</td><td>NONE</td></tr>
+<tr><td>3</td><td><img alt="U9 (UTILITY DEVICE)" src="images/droid_03.png" /></td><td><strong>U9</strong></td><td>UTILITY DEVICE</td><td><code>00 10 01 00</code></td><td>LINEAR MK 1</td><td>CHEMIFAX MK 1</td><td>TRIALIUM MK 1</td><td>NONE</td><td>NONE</td></tr>
+<tr><td>4</td><td><img alt="U8 (UTILITY DRONE)" src="images/droid_04.png" /></td><td><strong>U8</strong></td><td>UTILITY DRONE</td><td><code>11 21 01 00</code></td><td>LINEAR MK 2</td><td>CHEMIFAX MK 1</td><td>TRIALIUM MK 2</td><td>PULSE LASER</td><td>NONE</td></tr>
+<tr><td>5</td><td><img alt="U7 (UTILITY DRONE)" src="images/droid_05.png" /></td><td><strong>U7</strong></td><td>UTILITY DRONE</td><td><code>11 21 01 00</code></td><td>LINEAR MK 2</td><td>CHEMIFAX MK 1</td><td>TRIALIUM MK 2</td><td>PULSE LASER</td><td>NONE</td></tr>
+<tr><td>6</td><td><img alt="R8 (REPAIR DRONE)" src="images/droid_06.png" /></td><td><strong>R8</strong></td><td>REPAIR DRONE</td><td><code>22 21 11 00</code></td><td>LINEAR MK 3</td><td>CHEMIFAX MK 2</td><td>TRIALIUM MK 2</td><td>PULSE LASER</td><td>NONE</td></tr>
+<tr><td>7</td><td><img alt="R7 (REPAIR DRONE)" src="images/droid_07.png" /></td><td><strong>R7</strong></td><td>REPAIR DRONE</td><td><code>22 22 12 00</code></td><td>LINEAR MK 3</td><td>CHEMIFAX MK 2</td><td>TRIALIUM MK 2</td><td>DUAL LASER</td><td>NONE</td></tr>
+<tr><td>8</td><td><img alt="R6 (REPAIR ROBOT)" src="images/droid_08.png" /></td><td><strong>R6</strong></td><td>REPAIR ROBOT</td><td><code>22 32 12 00</code></td><td>LINEAR MK 3</td><td>CHEMIFAX MK 2</td><td>CHROMITE</td><td>DUAL LASER</td><td>NONE</td></tr>
+<tr><td>9</td><td><img alt="R5 (REPAIR ROBOT)" src="images/droid_09.png" /></td><td><strong>R5</strong></td><td>REPAIR ROBOT</td><td><code>22 32 12 45</code></td><td>LINEAR MK 3</td><td>CHEMIFAX MK 2</td><td>CHROMITE</td><td>DUAL LASER</td><td>DISRUPTOR SHIELDS</td></tr>
+<tr><td>10</td><td><img alt="B7 (BATTLE DRONE)" src="images/droid_10.png" /></td><td><strong>B7</strong></td><td>BATTLE DRONE</td><td><code>31 63 32 16</code></td><td>GRAVITRONIC MK 1</td><td>ROBOTRONIC MK 2</td><td>CORALLOY MK 1</td><td>DISINTEGRATOR</td><td>RAM THRUSTER</td></tr>
+<tr><td>11</td><td><img alt="B6 (BATTLE ROBOT)" src="images/droid_11.png" /></td><td><strong>B6</strong></td><td>BATTLE ROBOT</td><td><code>31 73 32 24</code></td><td>GRAVITRONIC MK 1</td><td>ROBOTRONIC MK 2</td><td>CORALLOY MK 2</td><td>DISINTEGRATOR</td><td>LASER SHIELDS</td></tr>
+<tr><td>12</td><td><img alt="B5 (BATTLE ROBOT)" src="images/droid_12.png" /></td><td><strong>B5</strong></td><td>BATTLE ROBOT</td><td><code>31 54 32 16</code></td><td>GRAVITRONIC MK 1</td><td>ROBOTRONIC MK 2</td><td>STRESSED PLASTEEL</td><td>AUTOCANNON</td><td>RAM THRUSTER</td></tr>
+<tr><td>13</td><td><img alt="L6 (LOGIC ROBOT)" src="images/droid_13.png" /></td><td><strong>L6</strong></td><td>LOGIC ROBOT</td><td><code>43 41 22 00</code></td><td>GRAVITRONIC MK 2</td><td>ROBOTRONIC MK 1</td><td>PLASTEEL</td><td>PULSE LASER</td><td>NONE</td></tr>
+<tr><td>14</td><td><img alt="L5 (LOGIC ROBOT)" src="images/droid_14.png" /></td><td><strong>L5</strong></td><td>LOGIC ROBOT</td><td><code>43 41 23 00</code></td><td>GRAVITRONIC MK 2</td><td>ROBOTRONIC MK 1</td><td>PLASTEEL</td><td>PULSE LASER</td><td>NONE</td></tr>
+<tr><td>15</td><td><img alt="O0 (MEDIC DROID)" src="images/droid_15.png" /></td><td><strong>O0</strong></td><td>MEDIC DROID</td><td><code>43 41 23 03</code></td><td>GRAVITRONIC MK 2</td><td>ROBOTRONIC MK 1</td><td>PLASTEEL</td><td>PULSE LASER</td><td>POWER BOOST</td></tr>
+<tr><td>16</td><td><img alt="L4 (LOGIC DROID)" src="images/droid_16.png" /></td><td><strong>L4</strong></td><td>LOGIC DROID</td><td><code>42 42 33 00</code></td><td>GRAVITRONIC MK 2</td><td>ROBOTRONIC MK 2</td><td>PLASTEEL</td><td>DUAL LASER</td><td>NONE</td></tr>
+<tr><td>17</td><td><img alt="L3 (LOGIC DROID)" src="images/droid_17.png" /></td><td><strong>L3</strong></td><td>LOGIC DROID</td><td><code>42 42 33 03</code></td><td>GRAVITRONIC MK 2</td><td>ROBOTRONIC MK 2</td><td>PLASTEEL</td><td>DUAL LASER</td><td>POWER BOOST</td></tr>
+<tr><td>18</td><td><img alt="B4 (BATTLE DROID)" src="images/droid_18.png" /></td><td><strong>B4</strong></td><td>BATTLE DROID</td><td><code>42 55 43 24</code></td><td>GRAVITRONIC MK 2</td><td>ROBOTRONIC MK 3</td><td>STRESSED PLASTEEL</td><td>DISRUPTOR</td><td>LASER SHIELDS</td></tr>
+<tr><td>19</td><td><img alt="B3 (BATTLE DROID)" src="images/droid_19.png" /></td><td><strong>B3</strong></td><td>BATTLE DROID</td><td><code>42 55 53 45</code></td><td>GRAVITRONIC MK 2</td><td>TRIOBATIC</td><td>STRESSED PLASTEEL</td><td>DISRUPTOR</td><td>DISRUPTOR SHIELDS</td></tr>
+<tr><td>20</td><td><img alt="S6 (SECURITY ROBOT)" src="images/droid_20.png" /></td><td><strong>S6</strong></td><td>SECURITY ROBOT</td><td><code>42 53 44 81</code></td><td>GRAVITRONIC MK 2</td><td>ROBOTRONIC MK 3</td><td>STRESSED PLASTEEL</td><td>DISINTEGRATOR</td><td>DETECTOR</td></tr>
+<tr><td>21</td><td><img alt="L2 (LOGIC CYBORG)" src="images/droid_21.png" /></td><td><strong>L2</strong></td><td>LOGIC CYBORG</td><td><code>53 43 44 02</code></td><td>HEAVY DUTY</td><td>ROBOTRONIC MK 3</td><td>PLASTEEL</td><td>DISINTEGRATOR</td><td>OVERDRIVE</td></tr>
+<tr><td>22</td><td><img alt="B2 (BATTLE CYBORG)" src="images/droid_22.png" /></td><td><strong>B2</strong></td><td>BATTLE CYBORG</td><td><code>52 65 54 45</code></td><td>HEAVY DUTY</td><td>TRIOBATIC</td><td>CORALLOY MK 1</td><td>DISRUPTOR</td><td>DISRUPTOR SHIELDS</td></tr>
+<tr><td>23</td><td><img alt="C5 (COMMAND ROBOT)" src="images/droid_23.png" /></td><td><strong>C5</strong></td><td>COMMAND ROBOT</td><td><code>52 53 54 45</code></td><td>HEAVY DUTY</td><td>TRIOBATIC</td><td>STRESSED PLASTEEL</td><td>DISINTEGRATOR</td><td>DISRUPTOR SHIELDS</td></tr>
+<tr><td>24</td><td><img alt="S4 (SECURITY DROID)" src="images/droid_24.png" /></td><td><strong>S4</strong></td><td>SECURITY DROID</td><td><code>52 53 54 81</code></td><td>HEAVY DUTY</td><td>TRIOBATIC</td><td>STRESSED PLASTEEL</td><td>DISINTEGRATOR</td><td>DETECTOR</td></tr>
+<tr><td>25</td><td><img alt="S3 (SECURITY DROID)" src="images/droid_25.png" /></td><td><strong>S3</strong></td><td>SECURITY DROID</td><td><code>62 54 54 81</code></td><td>DUAL LINEAR</td><td>TRIOBATIC</td><td>STRESSED PLASTEEL</td><td>AUTOCANNON</td><td>DETECTOR</td></tr>
+<tr><td>26</td><td><img alt="S2 (SECURITY CYBORG)" src="images/droid_26.png" /></td><td><strong>S2</strong></td><td>SECURITY CYBORG</td><td><code>51 54 54 81</code></td><td>HEAVY DUTY</td><td>TRIOBATIC</td><td>STRESSED PLASTEEL</td><td>AUTOCANNON</td><td>DETECTOR</td></tr>
+<tr><td>27</td><td><img alt="ST (PROGRAMMER)" src="images/droid_27.png" /></td><td><strong>ST</strong></td><td>PROGRAMMER</td><td><code>62 63 64 45</code></td><td>DUAL LINEAR</td><td>CYBONIC MK 1</td><td>CORALLOY MK 1</td><td>DISINTEGRATOR</td><td>DISRUPTOR SHIELDS</td></tr>
+<tr><td>28</td><td><img alt="C3 (COMMAND DROID)" src="images/droid_28.png" /></td><td><strong>C3</strong></td><td>COMMAND DROID</td><td><code>63 63 64 02</code></td><td>DUAL LINEAR</td><td>CYBONIC MK 1</td><td>CORALLOY MK 1</td><td>DISINTEGRATOR</td><td>OVERDRIVE</td></tr>
+<tr><td>29</td><td><img alt="C2 (COMMAND CYBORG)" src="images/droid_29.png" /></td><td><strong>C2</strong></td><td>COMMAND CYBORG</td><td><code>62 63 65 81</code></td><td>DUAL LINEAR</td><td>CYBONIC MK 1</td><td>CORALLOY MK 1</td><td>DISINTEGRATOR</td><td>DETECTOR</td></tr>
+<tr><td>30</td><td><img alt="C1 (COMMAND CYBORG)" src="images/droid_30.png" /></td><td><strong>C1</strong></td><td>COMMAND CYBORG</td><td><code>72 63 65 03</code></td><td>ULTRAGRAV</td><td>CYBONIC MK 1</td><td>CORALLOY MK 1</td><td>DISINTEGRATOR</td><td>POWER BOOST</td></tr>
+<tr><td>31</td><td><img alt="AB (ANDREWOID)" src="images/droid_31.png" /></td><td><strong>AB</strong></td><td>ANDREWOID</td><td><code>72 74 75 16</code></td><td>ULTRAGRAV</td><td>CYBONIC MK 2</td><td>CORALLOY MK 2</td><td>AUTOCANNON</td><td>RAM THRUSTER</td></tr>
+<tr><td>32</td><td><img alt="A1 (AUTOMATON)" src="images/droid_32.png" /></td><td><strong>A1</strong></td><td>AUTOMATON</td><td><code>72 74 75 24</code></td><td>ULTRAGRAV</td><td>CYBONIC MK 2</td><td>CORALLOY MK 2</td><td>AUTOCANNON</td><td>LASER SHIELDS</td></tr>
+</table>
+
+<h2>All 40 hardware components (<a href="asm/27993.html">6D59</a>–6DF8)</h2>
+<p>Each droid is assembled from five component categories (8 tiers each, 4 bytes
+per component at <a href="asm/27993.html">6D59</a>). Routine <a href="asm/47748.html">BA84</a> sums the signed thrust/weight delta
+(byte 0) and power delta (byte 1) across all five slots to determine KLP 2's
+movement speed (AFA6 clamped 3–6) and passive energy drain rate (AFAA
+clamped 1–6):</p>
+<table class="data"><tr><th>Category</th><th>Tier</th><th>Address</th><th>Raw Bytes</th><th>Thrust/Wt</th><th>Power</th><th>Name &amp; Encyclopedia Description</th></tr>
+<tr><td>Drive</td><td>0</td><td><code>$6D59</code></td><td><code>06 FF 00 05</code></td><td>+6</td><td>-1</td><td><strong>LINEAR MK 1</strong> (POWER REQ 10 K; THRUST... 60 E)<br/>STANDARD DRIVE UNIT / WEAK BUT RELIABLE</td></tr>
+<tr><td>Drive</td><td>1</td><td><code>$6D5D</code></td><td><code>07 FF 01 09</code></td><td>+7</td><td>-1</td><td><strong>LINEAR MK 2</strong> (POWER REQ 10 K; THRUST... 70 E)<br/>IMPROVED LOAD CAPACITY / ACHIEVED WITH NO INCREASE / IN POWER REQUIRED</td></tr>
+<tr><td>Drive</td><td>2</td><td><code>$6D61</code></td><td><code>08 FE 02 0D</code></td><td>+8</td><td>-2</td><td><strong>LINEAR MK 3</strong> (POWER REQ 20 K; THRUST... 80 E)<br/>AN OVERDRIVEN MK 2 UNIT / IMPROVED LOAD AT EXPENSE OF / EXTRA POWER REQUIRED</td></tr>
+<tr><td>Drive</td><td>3</td><td><code>$6D65</code></td><td><code>09 FD 03 11</code></td><td>+9</td><td>-3</td><td><strong>GRAVITRONIC MK 1</strong> (POWER REQ 30 K; THRUST... 90 E)<br/>ONE OF THE FIRST ANTI GRAV / DRIVES MANY STILL IN USE / DUE TO RELIABILITY</td></tr>
+<tr><td>Drive</td><td>4</td><td><code>$6D69</code></td><td><code>0A FD 04 15</code></td><td>+10</td><td>-3</td><td><strong>GRAVITRONIC MK 2</strong> (POWER REQ 30 K; THRUST... 100 E)<br/>IMPROVED ANTI GRAV DRIVE / THE STANDARD LOW COST / DRIVE FITTED TO LOW DROIDS</td></tr>
+<tr><td>Drive</td><td>5</td><td><code>$6D6D</code></td><td><code>0C F8 04 19</code></td><td>+12</td><td>-8</td><td><strong>HEAVY DUTY</strong> (POWER REQ 80 K; THRUST... 120 E)<br/>A ROBUST DRIVE UNIT THE / STANDARD BATTLE DRIVE FITTED / TO BATTLE DROIDS</td></tr>
+<tr><td>Drive</td><td>6</td><td><code>$6D71</code></td><td><code>0D F0 05 1D</code></td><td>+13</td><td>-16</td><td><strong>DUAL LINEAR</strong> (POWER REQ 160 K; THRUST... 130 E)<br/>DESIGNED TO MEET DEMANDS / OF HEAVY CHASSIS DROIDS / WITH TWO LINEAR DRIVES</td></tr>
+<tr><td>Drive</td><td>7</td><td><code>$6D75</code></td><td><code>0F E8 05 21</code></td><td>+15</td><td>-24</td><td><strong>ULTRAGRAV</strong> (POWER REQ 180 K; THRUST... 150 E)<br/>FITTED TO SELECT DROIDS / A HIGH COST DRIVE UNIT</td></tr>
+<tr><td>Power</td><td>0</td><td><code>$6D79</code></td><td><code>FF 02 00 25</code></td><td>-1</td><td>+2</td><td><strong>CHEMIFAX MK 1</strong> (MAX POWER 20 K; WEIGHT... 10 E)<br/>LOW COST RELIABLE POWER / UNIT FITTED TO SHORT LIFE / DROIDS</td></tr>
+<tr><td>Power</td><td>1</td><td><code>$6D7D</code></td><td><code>FF 04 01 29</code></td><td>-1</td><td>+4</td><td><strong>CHEMIFAX MK 2</strong> (MAX POWER 40 K; WEIGHT... 10 E)<br/>IMPROVED POWER UNIT WITH / INCREASE IN POWER CAPACITY</td></tr>
+<tr><td>Power</td><td>2</td><td><code>$6D81</code></td><td><code>FF 06 02 2D</code></td><td>-1</td><td>+6</td><td><strong>ROBOTRONIC MK 1</strong> (MAX POWER 60 K; WEIGHT... 10 E)<br/>FIRST STANDARD DROID POWER / UNIT</td></tr>
+<tr><td>Power</td><td>3</td><td><code>$6D85</code></td><td><code>FF 0A 03 31</code></td><td>-1</td><td>+10</td><td><strong>ROBOTRONIC MK 2</strong> (MAX POWER 100 K; WEIGHT... 10 E)<br/>IMPROVED POWER UNIT / FITTED TO DROIDS WITH HIGH / POWER DEMANDS</td></tr>
+<tr><td>Power</td><td>4</td><td><code>$6D89</code></td><td><code>01 10 04 35</code></td><td>+1</td><td>+16</td><td><strong>ROBOTRONIC MK 3</strong> (MAX POWER 160 K; WEIGHT... 10 E)<br/>A NEW POWER UNIT STILL / BEING TESTED / LIGHT FOR FAST DROIDS</td></tr>
+<tr><td>Power</td><td>5</td><td><code>$6D8D</code></td><td><code>FE 18 04 39</code></td><td>-2</td><td>+24</td><td><strong>TRIOBATIC</strong> (MAX POWER 240 K; WEIGHT... 20 E)<br/>HEAVY DUTY POWER UNIT FOR / BATTLE USE</td></tr>
+<tr><td>Power</td><td>6</td><td><code>$6D91</code></td><td><code>FD 20 05 3D</code></td><td>-3</td><td>+32</td><td><strong>CYBONIC MK 1</strong> (MAX POWER 320 K; WEIGHT... 30 E)<br/>HIGH CLASS POWER UNIT / DESIGNED FOR HEAVY POWER / DEMANDS</td></tr>
+<tr><td>Power</td><td>7</td><td><code>$6D95</code></td><td><code>FC 28 05 41</code></td><td>-4</td><td>+40</td><td><strong>CYBONIC MK 2</strong> (MAX POWER 400 K; WEIGHT... 40 E)<br/>ROBUST HIGH COST HEAVY / DUTY POWER UNIT FITTED TO / SELECT DROIDS</td></tr>
+<tr><td>Chassis</td><td>0</td><td><code>$6D99</code></td><td><code>FF 00 00 45</code></td><td>-1</td><td>+0</td><td><strong>DURALITE</strong> (POWER REQ NONE; WEIGHT... 10 E)<br/>LOW COST CHASSIS / REPLACED WHEN DAMAGED</td></tr>
+<tr><td>Chassis</td><td>1</td><td><code>$6D9D</code></td><td><code>FF 00 01 49</code></td><td>-1</td><td>+0</td><td><strong>TRIALIUM MK 1</strong> (POWER REQ NONE; WEIGHT... 10 E)<br/>LOW CLASS CHASSIS FITTED / TO LOW CLASS DROIDS BEING / REPLACED WITH MK 2 UNIT</td></tr>
+<tr><td>Chassis</td><td>2</td><td><code>$6DA1</code></td><td><code>FF FF 02 4D</code></td><td>-1</td><td>-1</td><td><strong>TRIALIUM MK 2</strong> (POWER REQ 10 K; WEIGHT... 10 E)<br/>ROBUST LOW CLASS CHASSIS / WITH IMPROVED LIFE</td></tr>
+<tr><td>Chassis</td><td>3</td><td><code>$6DA5</code></td><td><code>FF FE 03 51</code></td><td>-1</td><td>-2</td><td><strong>CHROMITE</strong> (POWER REQ 20 K; WEIGHT... 10 E)<br/>HIGH COST CHASSIS NO / LONGER MADE STILL IN / USE WITH OLD DROIDS</td></tr>
+<tr><td>Chassis</td><td>4</td><td><code>$6DA9</code></td><td><code>FF FD 03 55</code></td><td>-1</td><td>-3</td><td><strong>PLASTEEL</strong> (POWER REQ 30 K; WEIGHT... 10 E)<br/>A NEW CHASSIS WITH RAM / SHIELDS FITTED TO PROTECT / MEMORY OF LOGIC DROIDS</td></tr>
+<tr><td>Chassis</td><td>5</td><td><code>$6DAD</code></td><td><code>FE FC 04 59</code></td><td>-2</td><td>-4</td><td><strong>STRESSED PLASTEEL</strong> (POWER REQ 40 K; WEIGHT... 20 E)<br/>A HEAVY DUTY BATTLE / CHASSIS FITTED TO LOW / BATTLE DROIDS</td></tr>
+<tr><td>Chassis</td><td>6</td><td><code>$6DB1</code></td><td><code>FE FA 04 5D</code></td><td>-2</td><td>-6</td><td><strong>CORALLOY MK 1</strong> (POWER REQ 50 K; WEIGHT... 20 E)<br/>A ROBUST HIGH CLASS CHASSIS</td></tr>
+<tr><td>Chassis</td><td>7</td><td><code>$6DB5</code></td><td><code>FE F8 05 61</code></td><td>-2</td><td>-8</td><td><strong>CORALLOY MK 2</strong> (POWER REQ 80 K; WEIGHT... 20 E)<br/>LUXURY ROBUST CHASSIS / FITTED TO SELECT DROIDS</td></tr>
+<tr><td>Weapon</td><td>0</td><td><code>$6DB9</code></td><td><code>00 00 07 65</code></td><td>+0</td><td>+0</td><td><strong>NONE</strong></td></tr>
+<tr><td>Weapon</td><td>1</td><td><code>$6DBD</code></td><td><code>FF FF 03 69</code></td><td>-1</td><td>-1</td><td><strong>PULSE LASER</strong> (POWER REQ 10 K; WEIGHT... 10 E)<br/>STANDARD LASER FOR / ANTI DROID AND INDUSTRIAL / USE</td></tr>
+<tr><td>Weapon</td><td>2</td><td><code>$6DC1</code></td><td><code>FE FE 04 6D</code></td><td>-2</td><td>-2</td><td><strong>DUAL LASER</strong> (POWER REQ 20 K; WEIGHT... 20 E)<br/>HEAVY DUTY WEAPON FOR / ANTI DROID USE FITTED TO / LOW CLASS BATTLE DROIDS</td></tr>
+<tr><td>Weapon</td><td>3</td><td><code>$6DC5</code></td><td><code>FD FD 04 71</code></td><td>-3</td><td>-3</td><td><strong>DISINTEGRATOR</strong> (POWER REQ 30 K; WEIGHT... 30 E)<br/>EXTRA HEAVY DUTY WEAPON / DEADLY WITH HIGH POWER / DEMANDS</td></tr>
+<tr><td>Weapon</td><td>4</td><td><code>$6DC9</code></td><td><code>F8 FA 05 75</code></td><td>-8</td><td>-6</td><td><strong>AUTOCANNON</strong> (POWER REQ 50 K; WEIGHT... 80 E)<br/>THE GILLEN AUTOCANNON / DESIGNED FOR SHIP TO SHIP / COMBAT HEAVY BUT DEADLY</td></tr>
+<tr><td>Weapon</td><td>5</td><td><code>$6DCD</code></td><td><code>FB F8 05 79</code></td><td>-5</td><td>-8</td><td><strong>DISRUPTOR</strong> (POWER REQ 80 K; WEIGHT... 50 E)<br/>HIGH CLASS WEAPON DESIGNED / TO TARGET ON ALL DROIDS / IN RANGE</td></tr>
+<tr><td>Weapon</td><td>6</td><td><code>$6DD1</code></td><td><code>00 00 07 01</code></td><td>+0</td><td>+0</td><td><strong>PREPARE TO ENGAGE /  SECURITY DEVICE</strong> (LOCKED IN COMBAT; SELECT REQUIRED PARTS)<br/>DROID DATA DISPLAY</td></tr>
+<tr><td>Weapon</td><td>7</td><td><code>$6DD5</code></td><td><code>00 00 07 01</code></td><td>+0</td><td>+0</td><td><strong>PREPARE TO ENGAGE /  SECURITY DEVICE</strong> (LOCKED IN COMBAT; SELECT REQUIRED PARTS)<br/>DROID DATA DISPLAY</td></tr>
+<tr><td>Device</td><td>0</td><td><code>$6DD9</code></td><td><code>00 00 07 7D</code></td><td>+0</td><td>+0</td><td><strong>NONE</strong></td></tr>
+<tr><td>Device</td><td>1</td><td><code>$6DDD</code></td><td><code>FF 00 03 81</code></td><td>-1</td><td>+0</td><td><strong>DETECTOR</strong> (POWER REQ NONE; WEIGHT... 10 E)<br/>FITTED TO SECURITY / DROIDS TO DISPLAY / ACTIVE LEVELS IN RED</td></tr>
+<tr><td>Device</td><td>2</td><td><code>$6DE1</code></td><td><code>04 F8 04 85</code></td><td>+4</td><td>-8</td><td><strong>OVERDRIVE</strong> (POWER REQ 80 K; THRUST... 40 E)<br/>DESIGNED TO INCREASE / LOAD OF DRIVE UNIT</td></tr>
+<tr><td>Device</td><td>3</td><td><code>$6DE5</code></td><td><code>00 08 05 89</code></td><td>+0</td><td>+8</td><td><strong>POWER BOOST</strong> (MAX POWER 80 K; WEIGHT... 50 E)<br/>IMPROVED POWER CAPACITY / ACHIEVED AND EXTRA WEIGHT / NO LOAD DUE TO EXTRA THRUST</td></tr>
+<tr><td>Device</td><td>4</td><td><code>$6DE9</code></td><td><code>FF F8 05 8D</code></td><td>-1</td><td>-8</td><td><strong>LASER SHIELDS</strong> (POWER REQ 80 K; WEIGHT... 20 E)<br/>DESIGNED TO PROTECT / FROM LASER COMBAT / HIGH POWER DEMANDS</td></tr>
+<tr><td>Device</td><td>5</td><td><code>$6DED</code></td><td><code>FF F0 05 91</code></td><td>-1</td><td>-16</td><td><strong>DISRUPTOR SHIELDS</strong> (POWER REQ 160 K; WEIGHT... 20 E)<br/>FITTED TO BATTLE AND / HIGH CLASS DROIDS TO / PROTECT FROM DISRUPTOR</td></tr>
+<tr><td>Device</td><td>6</td><td><code>$6DF1</code></td><td><code>FF F0 05 95</code></td><td>-1</td><td>-16</td><td><strong>RAM THRUSTER</strong> (POWER REQ 160 K; WEIGHT... 20 E)<br/>FITTED FOR ANTI DROID USE / IN CLOSE COMBAT</td></tr>
+<tr><td>Device</td><td>7</td><td><code>$6DF5</code></td><td><code>00 00 FF 01</code></td><td>+0</td><td>+0</td><td><strong>PREPARE TO ENGAGE /  SECURITY DEVICE</strong> (LOCKED IN COMBAT; SELECT REQUIRED PARTS)<br/>DROID DATA DISPLAY</td></tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

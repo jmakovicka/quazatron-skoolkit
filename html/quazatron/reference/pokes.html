@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Pokes</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Pokes">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Pokes</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#enableHexMonitor">Re-enable Steve Turner's hidden Hex Memory Monitor</a></li>
+<li><a href="#noCombatDamage">Immunity to enemy lasers and collision damage</a></li>
+<li><a href="#noEnergyDrain">Infinite energy (no passive drain, weapon drain or burnout decay)</a></li>
+<li><a href="#noGrappleBurnout">Prevent energy burnout on losing a Grapple</a></li>
+<li><a href="#startCity">Start in any of the 8 cities</a></li>
+</ul>
+<div><span id="enableHexMonitor"></span></div>
+<div class="box box-1">
+<div class="box-title">Re-enable Steve Turner's hidden Hex Memory Monitor</div>
+<div class="paragraph">
+Changing the <code>RET</code> at B303 back to <code>RET Z</code> allows
+pressing key <code>1</code> at any time in-game to activate the live hex monitor
+across the top line of the screen (use keys 5–8 to edit; avoid pressing 0 as it
+jumps to F70F):
+</div>
+<div class="paragraph">
+<code>POKE 45827, 200</code>
+</div>
+<div class="paragraph">
+Alternatively, set the monitor-active flag (B423) directly:
+</div>
+<div class="paragraph">
+<code>POKE 46115, 1</code>
+</div>
+</div>
+<div><span id="noCombatDamage"></span></div>
+<div class="box box-2">
+<div class="box-title">Immunity to enemy lasers and collision damage</div>
+<div class="paragraph">
+NOP out the call to <a href="../asm/56898.html">DE42</a> at D7B3 so enemy shots and collisions no longer
+reduce KLP 2's energy (AF93), while KLP 2's own weapons still destroy enemy
+droids normally:
+</div>
+<div class="paragraph">
+<code>POKE 55219, 0 : POKE 55220, 0 : POKE 55221, 0</code>
+</div>
+</div>
+<div><span id="noEnergyDrain"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite energy (no passive drain, weapon drain or burnout decay)</div>
+<div class="paragraph">
+Place a <code>RET</code> at the start of the second saturating-subtraction helper
+<a href="../asm/59070.html">E6BE</a> to stop weapon firing drain, passive power drain, and maximum-capacity
+burnout decay:
+</div>
+<div class="paragraph">
+<code>POKE 59070, 201</code>
+</div>
+</div>
+<div><span id="noGrappleBurnout"></span></div>
+<div class="box box-2">
+<div class="box-title">Prevent energy burnout on losing a Grapple</div>
+<div class="paragraph">
+NOP out <code>LD ($AF93),A</code> at CB56 so losing a Grapple contest does not
+zero KLP 2's energy:
+</div>
+<div class="paragraph">
+<code>POKE 52054, 0 : POKE 52055, 0 : POKE 52056, 0</code>
+</div>
+</div>
+<div><span id="startCity"></span></div>
+<div class="box box-1">
+<div class="box-title">Start in any of the 8 cities</div>
+<div class="paragraph">
+NOP out <code>LD ($AF0C),A</code> at DEBF and write the desired city number
+<code>C</code> (0=Quazatron, 1=Beebatron, 2=Commodo, 3=Amstrados, 4=Spectoron,
+5=Atarilix, 6=Amigos, 7=IBMOS) directly to AF0C:
+</div>
+<div class="paragraph">
+<code>POKE 56991, 0 : POKE 56992, 0 : POKE 56993, 0 : POKE 44812, C</code>
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

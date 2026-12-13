@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at 6DF9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27993.html">6D59</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28153">Map</a></td>
+<td class="next">
+Next: <a href="29625.html">73B9</a>
+</td>
+</tr>
+</table>
+<div class="description">6DF9: Custom 8x8 font and UI tile bitmaps (184 glyphs)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+1,472 bytes defining 184 8x8-pixel glyphs (referenced via <a href="25004.html#25020">61BC</a> and plotted by <a href="45563.html">B1FB</a>). Quazatron does not use ASCII: digits '0'-'9' are 00-09 letters 'A'-'Z' are 0A-23 wide letters 'M' and 'W' span two 8x8 cells (16+26 and 20+28), '.' is 24 space is 25 UI/HUD/Grapple tiles occupy 29-79 the compact droid designation font occupies 7A-8F and the 28-tile metallic Quazatron logo occupies 9C-B7. See the <a href="../TextEncoding.html">Fonts &amp; Text Encoding page</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Quazatron 184-glyph font and UI tile set" src="../images/font_sheet.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Complete 184-glyph font and tile sheet ($6DF9-$73B8)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28153"></span>6DF9</td>
+<td class="instruction">DEFB $00,$1C,$3E,$36,$3E,$1C,$00,$00</td>
+<td class="comment-1" rowspan="10">Glyphs $00-$09: Digits 0-9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28161"></span>6E01</td>
+<td class="instruction">DEFB $00,$3C,$3C,$0C,$0C,$0C,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28169"></span>6E09</td>
+<td class="instruction">DEFB $00,$7C,$7E,$0E,$1C,$38,$7E,$7E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28177"></span>6E11</td>
+<td class="instruction">DEFB $3C,$3E,$06,$3C,$3E,$06,$3E,$3C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28185"></span>6E19</td>
+<td class="instruction">DEFB $00,$0E,$1C,$38,$7E,$7E,$06,$06</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28193"></span>6E21</td>
+<td class="instruction">DEFB $3E,$3E,$30,$3C,$3E,$06,$3E,$3C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28201"></span>6E29</td>
+<td class="instruction">DEFB $00,$06,$0E,$1C,$3E,$36,$3E,$1C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28209"></span>6E31</td>
+<td class="instruction">DEFB $00,$7E,$7E,$0E,$1C,$38,$70,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28217"></span>6E39</td>
+<td class="instruction">DEFB $1C,$3E,$36,$1C,$3E,$36,$3E,$1C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28225"></span>6E41</td>
+<td class="instruction">DEFB $00,$1C,$3E,$36,$3E,$1C,$38,$30</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28233"></span>6E49</td>
+<td class="instruction">DEFB $1C,$3E,$63,$7F,$7F,$63,$03,$03</td>
+<td class="comment-1" rowspan="26">Glyphs $0A-$23: Uppercase letters A-Z (with left halves of wide M and W)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28241"></span>6E51</td>
+<td class="instruction">DEFB $7E,$7F,$67,$6E,$6E,$63,$0F,$0E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28249"></span>6E59</td>
+<td class="instruction">DEFB $3E,$7E,$60,$60,$7E,$3E,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28257"></span>6E61</td>
+<td class="instruction">DEFB $7E,$7F,$63,$63,$6F,$6E,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28265"></span>6E69</td>
+<td class="instruction">DEFB $3F,$7F,$60,$3E,$3E,$60,$7F,$3F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28273"></span>6E71</td>
+<td class="instruction">DEFB $3F,$7F,$60,$7E,$7E,$60,$60,$60</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28281"></span>6E79</td>
+<td class="instruction">DEFB $3F,$7F,$60,$63,$7F,$3F,$03,$03</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28289"></span>6E81</td>
+<td class="instruction">DEFB $63,$63,$6F,$6F,$63,$63,$03,$03</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28297"></span>6E89</td>
+<td class="instruction">DEFB $18,$18,$18,$18,$18,$18,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28305"></span>6E91</td>
+<td class="instruction">DEFB $06,$06,$06,$06,$3E,$3C,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28313"></span>6E99</td>
+<td class="instruction">DEFB $63,$67,$7E,$7E,$67,$63,$03,$03</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28321"></span>6EA1</td>
+<td class="instruction">DEFB $60,$60,$60,$60,$7E,$7E,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28329"></span>6EA9</td>
+<td class="instruction">DEFB $3F,$3F,$33,$31,$31,$31,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28337"></span>6EB1</td>
+<td class="instruction">DEFB $7C,$7E,$67,$63,$63,$63,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28345"></span>6EB9</td>
+<td class="instruction">DEFB $3C,$7E,$66,$66,$7E,$3C,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28353"></span>6EC1</td>
+<td class="instruction">DEFB $7E,$7F,$63,$63,$6F,$6E,$60,$60</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28361"></span>6EC9</td>
+<td class="instruction">DEFB $3C,$7E,$66,$66,$7E,$3C,$06,$06</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28369"></span>6ED1</td>
+<td class="instruction">DEFB $7E,$7F,$63,$7F,$7E,$66,$03,$03</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28377"></span>6ED9</td>
+<td class="instruction">DEFB $0E,$1E,$18,$18,$0C,$06,$7E,$7C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28385"></span>6EE1</td>
+<td class="instruction">DEFB $7E,$7E,$18,$18,$18,$18,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28393"></span>6EE9</td>
+<td class="instruction">DEFB $63,$63,$63,$63,$7F,$3F,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28401"></span>6EF1</td>
+<td class="instruction">DEFB $6E,$6F,$63,$37,$3E,$1C,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28409"></span>6EF9</td>
+<td class="instruction">DEFB $1D,$3D,$31,$31,$3F,$1E,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28417"></span>6F01</td>
+<td class="instruction">DEFB $63,$77,$1C,$1C,$77,$63,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28425"></span>6F09</td>
+<td class="instruction">DEFB $6E,$6F,$63,$37,$3E,$1E,$0C,$0C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28433"></span>6F11</td>
+<td class="instruction">DEFB $7F,$7F,$0E,$1C,$3F,$7F,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28441"></span>6F19</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$18,$18,$00,$00</td>
+<td class="comment-1" rowspan="5">Glyphs $24-$28: Period (.), Space, right half of M ($26), Grapple node ($27), right half of W ($28)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28449"></span>6F21</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28457"></span>6F29</td>
+<td class="instruction">DEFB $F0,$F8,$9C,$8C,$8C,$8C,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28465"></span>6F31</td>
+<td class="instruction">DEFB $00,$7E,$42,$7E,$7E,$42,$7E,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28473"></span>6F39</td>
+<td class="instruction">DEFB $B8,$BC,$8C,$8C,$FC,$78,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28481"></span>6F41</td>
+<td class="instruction">DEFB $00,$07,$18,$30,$70,$E0,$E0,$E1</td>
+<td class="comment-1" rowspan="81">Glyphs $29-$79: Circuit borders, HUD panel, Grapple rails and status icons</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28489"></span>6F49</td>
+<td class="instruction">DEFB $00,$E0,$18,$0C,$0E,$07,$07,$87</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28497"></span>6F51</td>
+<td class="instruction">DEFB $01,$03,$07,$0F,$1E,$3C,$78,$F0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28505"></span>6F59</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28513"></span>6F61</td>
+<td class="instruction">DEFB $80,$C0,$E0,$F0,$78,$3C,$1E,$0F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28521"></span>6F69</td>
+<td class="instruction">DEFB $81,$81,$81,$81,$81,$81,$81,$81</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28529"></span>6F71</td>
+<td class="instruction">DEFB $00,$07,$18,$30,$70,$E0,$E0,$E0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28537"></span>6F79</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28545"></span>6F81</td>
+<td class="instruction">DEFB $00,$E0,$18,$0C,$0E,$07,$07,$07</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28553"></span>6F89</td>
+<td class="instruction">DEFB $80,$80,$80,$80,$80,$80,$80,$80</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28561"></span>6F91</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28569"></span>6F99</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$18,$3C,$66</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28577"></span>6FA1</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$00,$18,$7E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28585"></span>6FA9</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$7E,$42,$42</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28593"></span>6FB1</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$00,$00,$66</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28601"></span>6FB9</td>
+<td class="instruction">DEFB $FF,$18,$18,$18,$3C,$66,$C3,$C3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28609"></span>6FC1</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$00,$FF,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28617"></span>6FC9</td>
+<td class="instruction">DEFB $FF,$00,$18,$FF,$80,$83,$84,$84</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28625"></span>6FD1</td>
+<td class="instruction">DEFB $FF,$00,$18,$FF,$00,$C3,$24,$24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28633"></span>6FD9</td>
+<td class="instruction">DEFB $FF,$00,$18,$FF,$01,$C1,$21,$21</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28641"></span>6FE1</td>
+<td class="instruction">DEFB $E1,$E1,$E1,$E1,$E1,$E1,$E1,$E1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28649"></span>6FE9</td>
+<td class="instruction">DEFB $87,$87,$87,$87,$87,$87,$87,$87</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28657"></span>6FF1</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28665"></span>6FF9</td>
+<td class="instruction">DEFB $E0,$E0,$E0,$E0,$E0,$E0,$E0,$E0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28673"></span>7001</td>
+<td class="instruction">DEFB $07,$07,$07,$07,$07,$07,$07,$07</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28681"></span>7009</td>
+<td class="instruction">DEFB $80,$80,$80,$80,$80,$80,$80,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28689"></span>7011</td>
+<td class="instruction">DEFB $FF,$80,$80,$80,$80,$80,$80,$80</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28697"></span>7019</td>
+<td class="instruction">DEFB $FF,$01,$01,$01,$01,$01,$01,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28705"></span>7021</td>
+<td class="instruction">DEFB $01,$01,$01,$01,$01,$01,$01,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28713"></span>7029</td>
+<td class="instruction">DEFB $E7,$E4,$EC,$EC,$EC,$EC,$E4,$E7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28721"></span>7031</td>
+<td class="instruction">DEFB $E1,$21,$31,$31,$31,$31,$21,$E1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28729"></span>7039</td>
+<td class="instruction">DEFB $E0,$E1,$E1,$E0,$E0,$E1,$E1,$E0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28737"></span>7041</td>
+<td class="instruction">DEFB $01,$81,$81,$01,$01,$81,$81,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28745"></span>7049</td>
+<td class="instruction">DEFB $EF,$E8,$E0,$E1,$E1,$E0,$E8,$EF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28753"></span>7051</td>
+<td class="instruction">DEFB $F1,$11,$01,$81,$81,$01,$11,$F1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28761"></span>7059</td>
+<td class="instruction">DEFB $82,$86,$8C,$89,$89,$8C,$86,$82</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28769"></span>7061</td>
+<td class="instruction">DEFB $47,$67,$37,$97,$97,$37,$67,$47</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28777"></span>7069</td>
+<td class="instruction">DEFB $81,$81,$83,$81,$81,$83,$81,$81</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28785"></span>7071</td>
+<td class="instruction">DEFB $87,$87,$C7,$87,$87,$C7,$87,$87</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28793"></span>7079</td>
+<td class="instruction">DEFB $8F,$8C,$80,$8C,$8C,$80,$8C,$8F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28801"></span>7081</td>
+<td class="instruction">DEFB $F7,$37,$07,$37,$37,$07,$37,$F7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28809"></span>7089</td>
+<td class="instruction">DEFB $E1,$E0,$E0,$70,$30,$18,$07,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28817"></span>7091</td>
+<td class="instruction">DEFB $87,$07,$07,$0E,$0C,$18,$E0,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28825"></span>7099</td>
+<td class="instruction">DEFB $F0,$78,$3C,$1E,$0F,$07,$03,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28833"></span>70A1</td>
+<td class="instruction">DEFB $FF,$00,$00,$00,$00,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28841"></span>70A9</td>
+<td class="instruction">DEFB $0F,$1E,$3C,$78,$F0,$E0,$C0,$80</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28849"></span>70B1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28857"></span>70B9</td>
+<td class="instruction">DEFB $01,$01,$01,$01,$01,$01,$01,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28865"></span>70C1</td>
+<td class="instruction">DEFB $66,$3C,$18,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28873"></span>70C9</td>
+<td class="instruction">DEFB $3C,$18,$00,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28881"></span>70D1</td>
+<td class="instruction">DEFB $42,$42,$7E,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28889"></span>70D9</td>
+<td class="instruction">DEFB $66,$00,$00,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28897"></span>70E1</td>
+<td class="instruction">DEFB $C3,$C3,$66,$3C,$18,$18,$18,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28905"></span>70E9</td>
+<td class="instruction">DEFB $00,$FF,$00,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28913"></span>70F1</td>
+<td class="instruction">DEFB $84,$84,$83,$80,$FF,$18,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28921"></span>70F9</td>
+<td class="instruction">DEFB $24,$24,$C3,$00,$FF,$18,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28929"></span>7101</td>
+<td class="instruction">DEFB $21,$21,$C1,$01,$FF,$18,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28937"></span>7109</td>
+<td class="instruction">DEFB $00,$3F,$3F,$3F,$3F,$3F,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28945"></span>7111</td>
+<td class="instruction">DEFB $00,$FF,$FF,$FF,$FF,$FF,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28953"></span>7119</td>
+<td class="instruction">DEFB $00,$FC,$FC,$FC,$FC,$FC,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28961"></span>7121</td>
+<td class="instruction">DEFB $00,$C3,$C3,$C3,$C3,$C3,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28969"></span>7129</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$18,$18,$30</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28977"></span>7131</td>
+<td class="instruction">DEFB $00,$00,$00,$7E,$7E,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28985"></span>7139</td>
+<td class="instruction">DEFB $18,$3C,$7E,$7E,$FF,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28993"></span>7141</td>
+<td class="instruction">DEFB $3C,$3C,$3C,$3C,$3C,$3C,$3C,$3C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29001"></span>7149</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$7E,$7E,$3C,$18</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29009"></span>7151</td>
+<td class="instruction">DEFB $0F,$3F,$FF,$FF,$FF,$FF,$3F,$0F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29017"></span>7159</td>
+<td class="instruction">DEFB $F0,$FC,$FF,$FF,$FF,$FF,$FC,$F0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29025"></span>7161</td>
+<td class="instruction">DEFB $FF,$FF,$3C,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29033"></span>7169</td>
+<td class="instruction">DEFB $03,$03,$07,$07,$07,$07,$03,$03</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29041"></span>7171</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$3C,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29049"></span>7179</td>
+<td class="instruction">DEFB $C0,$C0,$E0,$E0,$E0,$E0,$C0,$C0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29057"></span>7181</td>
+<td class="instruction">DEFB $00,$00,$00,$CF,$9F,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29065"></span>7189</td>
+<td class="instruction">DEFB $00,$00,$00,$F3,$F9,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29073"></span>7191</td>
+<td class="instruction">DEFB $C0,$F0,$FC,$FF,$FF,$FC,$F0,$C0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29081"></span>7199</td>
+<td class="instruction">DEFB $03,$0F,$3F,$FF,$FF,$3F,$0F,$03</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29089"></span>71A1</td>
+<td class="instruction">DEFB $00,$00,$FF,$FF,$FF,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29097"></span>71A9</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29105"></span>71B1</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$FF,$FF,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29113"></span>71B9</td>
+<td class="instruction">DEFB $00,$00,$00,$FF,$FF,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29121"></span>71C1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29129"></span>71C9</td>
+<td class="instruction">DEFB $FF,$F1,$87,$E7,$E7,$E7,$E7,$EF</td>
+<td class="comment-1" rowspan="22">Glyphs $7A-$8F: Compact droid designation mini-font (T B 0-9 A C S B L D R U X)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29137"></span>71D1</td>
+<td class="instruction">DEFB $FF,$E3,$99,$91,$83,$99,$93,$87</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29145"></span>71D9</td>
+<td class="instruction">DEFB $FF,$E3,$C9,$99,$99,$99,$93,$97</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29153"></span>71E1</td>
+<td class="instruction">DEFB $FF,$F7,$E7,$C7,$E7,$E7,$E3,$CF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29161"></span>71E9</td>
+<td class="instruction">DEFB $FF,$E3,$99,$F3,$E7,$CF,$99,$87</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29169"></span>71F1</td>
+<td class="instruction">DEFB $FF,$E3,$99,$F9,$E3,$F9,$93,$C7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29177"></span>71F9</td>
+<td class="instruction">DEFB $FF,$FB,$93,$93,$81,$F3,$F3,$F7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29185"></span>7201</td>
+<td class="instruction">DEFB $FF,$F1,$8F,$9F,$81,$F9,$93,$C7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29193"></span>7209</td>
+<td class="instruction">DEFB $FF,$F1,$CF,$9F,$81,$99,$93,$C7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29201"></span>7211</td>
+<td class="instruction">DEFB $FF,$E1,$99,$F3,$E7,$E7,$E7,$E7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29209"></span>7219</td>
+<td class="instruction">DEFB $FF,$E3,$C9,$99,$C3,$C9,$99,$C3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29217"></span>7221</td>
+<td class="instruction">DEFB $FF,$E3,$C9,$99,$81,$F9,$F3,$87</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29225"></span>7229</td>
+<td class="instruction">DEFB $FF,$C7,$99,$99,$89,$91,$99,$F9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29233"></span>7231</td>
+<td class="instruction">DEFB $FF,$C7,$93,$99,$9F,$9F,$89,$E3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29241"></span>7239</td>
+<td class="instruction">DEFB $FF,$C7,$99,$8F,$F3,$99,$C9,$E3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29249"></span>7241</td>
+<td class="instruction">DEFB $FF,$87,$91,$99,$83,$99,$89,$E3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29257"></span>7249</td>
+<td class="instruction">DEFB $FF,$9F,$9F,$9F,$9F,$9F,$8F,$F1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29265"></span>7251</td>
+<td class="instruction">DEFB $FF,$C7,$93,$99,$99,$99,$89,$E3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29273"></span>7259</td>
+<td class="instruction">DEFB $FF,$87,$9B,$89,$83,$93,$99,$F9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29281"></span>7261</td>
+<td class="instruction">DEFB $FF,$9F,$99,$99,$99,$99,$89,$E3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29289"></span>7269</td>
+<td class="instruction">DEFB $FF,$9F,$99,$E3,$E7,$C3,$99,$F9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29297"></span>7271</td>
+<td class="instruction">DEFB $0F,$1F,$3F,$3F,$00,$3F,$33,$3B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29305"></span>7279</td>
+<td class="instruction">DEFB $07,$0C,$18,$38,$7F,$40,$40,$40</td>
+<td class="comment-1" rowspan="12">Glyphs $90-$9B: Auxiliary explosion/status icons</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29313"></span>7281</td>
+<td class="instruction">DEFB $F0,$F8,$FC,$FC,$00,$FC,$CC,$DC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29321"></span>7289</td>
+<td class="instruction">DEFB $E0,$10,$08,$04,$FE,$02,$02,$02</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29329"></span>7291</td>
+<td class="instruction">DEFB $3B,$3B,$3B,$37,$0F,$04,$03,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29337"></span>7299</td>
+<td class="instruction">DEFB $48,$55,$42,$40,$7F,$38,$1C,$0F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29345"></span>72A1</td>
+<td class="instruction">DEFB $DC,$DC,$DC,$EC,$F0,$20,$C0,$80</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29353"></span>72A9</td>
+<td class="instruction">DEFB $8A,$52,$22,$02,$FE,$04,$08,$F0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29361"></span>72B1</td>
+<td class="instruction">DEFB $02,$46,$D6,$FF,$FF,$7F,$57,$12</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29369"></span>72B9</td>
+<td class="instruction">DEFB $44,$4C,$EE,$EF,$FF,$FF,$77,$21</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29377"></span>72C1</td>
+<td class="instruction">DEFB $40,$62,$F3,$F7,$FF,$DD,$5C,$08</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29385"></span>72C9</td>
+<td class="instruction">DEFB $10,$51,$7B,$FB,$FF,$FE,$EC,$44</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29393"></span>72D1</td>
+<td class="instruction">DEFB $00,$3C,$FF,$FF,$FF,$FF,$3C,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29401"></span>72D9</td>
+<td class="instruction">DEFB $00,$07,$0F,$1C,$38,$70,$E0,$E0</td>
+<td class="comment-1" rowspan="28">Glyphs $9C-$B7: Metallic QUAZATRON title logo tiles (2 rows x 14 cols)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29409"></span>72E1</td>
+<td class="instruction">DEFB $00,$F8,$FC,$0E,$06,$07,$07,$07</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29417"></span>72E9</td>
+<td class="instruction">DEFB $00,$00,$30,$30,$30,$30,$30,$30</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29425"></span>72F1</td>
+<td class="instruction">DEFB $00,$00,$33,$33,$33,$33,$33,$33</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29433"></span>72F9</td>
+<td class="instruction">DEFB $00,$1F,$CF,$E0,$70,$38,$1C,$0E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29441"></span>7301</td>
+<td class="instruction">DEFB $00,$FF,$FF,$00,$01,$03,$07,$0E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29449"></span>7309</td>
+<td class="instruction">DEFB $00,$F8,$F1,$E3,$C7,$8E,$1C,$38</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29457"></span>7311</td>
+<td class="instruction">DEFB $00,$00,$E7,$E7,$60,$60,$60,$60</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29465"></span>7319</td>
+<td class="instruction">DEFB $00,$00,$FF,$FF,$C0,$C1,$C1,$C1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29473"></span>7321</td>
+<td class="instruction">DEFB $00,$00,$FF,$FF,$00,$00,$BF,$9F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29481"></span>7329</td>
+<td class="instruction">DEFB $00,$00,$83,$C7,$CE,$CC,$CC,$8C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29489"></span>7331</td>
+<td class="instruction">DEFB $00,$00,$F0,$F8,$1C,$0C,$0C,$0C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29497"></span>7339</td>
+<td class="instruction">DEFB $00,$F8,$F8,$DC,$DC,$CE,$CE,$C7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29505"></span>7341</td>
+<td class="instruction">DEFB $00,$E0,$70,$38,$1C,$0E,$07,$07</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29513"></span>7349</td>
+<td class="instruction">DEFB $70,$39,$1C,$0F,$07,$00,$03,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29521"></span>7351</td>
+<td class="instruction">DEFB $07,$C6,$EE,$FC,$F8,$1C,$CE,$E7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29529"></span>7359</td>
+<td class="instruction">DEFB $30,$38,$1F,$0F,$00,$00,$7F,$3F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29537"></span>7361</td>
+<td class="instruction">DEFB $33,$73,$E3,$C3,$00,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29545"></span>7369</td>
+<td class="instruction">DEFB $FF,$FF,$01,$00,$01,$03,$E7,$CF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29553"></span>7371</td>
+<td class="instruction">DEFB $1C,$B8,$71,$E3,$D7,$BE,$DD,$EB</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29561"></span>7379</td>
+<td class="instruction">DEFB $7F,$FF,$C0,$80,$00,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29569"></span>7381</td>
+<td class="instruction">DEFB $E0,$E0,$60,$60,$00,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29577"></span>7389</td>
+<td class="instruction">DEFB $C1,$C1,$C1,$C1,$00,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29585"></span>7391</td>
+<td class="instruction">DEFB $8E,$87,$83,$81,$00,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29593"></span>7399</td>
+<td class="instruction">DEFB $0C,$0E,$87,$C3,$00,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29601"></span>73A1</td>
+<td class="instruction">DEFB $0C,$1C,$F8,$F0,$00,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29609"></span>73A9</td>
+<td class="instruction">DEFB $C7,$C3,$C3,$C1,$C1,$00,$FF,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29617"></span>73B1</td>
+<td class="instruction">DEFB $0E,$9C,$B8,$F0,$E0,$00,$80,$00</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27993.html">6D59</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28153">Map</a></td>
+<td class="next">
+Next: <a href="29625.html">73B9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

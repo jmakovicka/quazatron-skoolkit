@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at DB8C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56200.html">DB88</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56204">Map</a></td>
+<td class="next">
+Next: <a href="56734.html">DD9E</a>
+</td>
+</tr>
+</table>
+<div class="description">DB8C: Render all Z-sorted sprites, droid designations and hover shadows</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Walks A320 saves backgrounds (<a href="49677.html">C20D</a>), queues dirty rects (A2D1), plots shadows and sprites (<a href="45181.html">B07D</a>), and stamps 2-char enemy droid designations (<a href="27582.html">6BBE</a> + <a href="28153.html">6DF9</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56204"></span>DB8C</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56205"></span>DB8D</td>
+<td class="instruction">LD HL,<a href="56141.html">$DB4D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56208"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="55962.html">DA9A</a>, <a href="56149.html">DB55</a> and <a href="56185.html">DB79</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56208"></span>DB90</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56210"></span>DB92</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56211"></span>DB93</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56212"></span>DB94</td>
+<td class="instruction">LD HL,<a href="41987.html">$A403</a></td>
+<td class="comment-1" rowspan="1">Point HL at entity/droid/weapon/explosion sprite pointer table ($A403)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56215"></span>DB97</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56216"></span>DB98</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56217"></span>DB99</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56218"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="55962.html">DA9A</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56218"></span>DB9A</td>
+<td class="instruction">LD (<a href="44800.html#44954">$AF9A</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in KLP 2 chassis sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56221"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="56149.html">DB55</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56221"></span>DB9D</td>
+<td class="instruction">LD HL,<a href="41987.html#42153">$A4A9</a></td>
+<td class="comment-1" rowspan="1">Point HL at droid shadow sprite pointer sub-table ($A4A9)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56224"></span>DBA0</td>
+<td class="instruction">LD (<a href="44800.html#44927">$AF7F</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in active entity sprite table pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56227"></span>DBA3</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56229"></span>DBA5</td>
+<td class="instruction">LD (<a href="44800.html#44929">$AF81</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity animation frame count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56232"></span>DBA8</td>
+<td class="instruction">CALL <a href="49836.html">$C2AC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49836.html">C2AC</a> to tick entity animation timer and select current sprite frame pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56235"></span>DBAB</td>
+<td class="instruction">LD HL,(<a href="44800.html#44987">$AFBB</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from staged entity sprite bitmap pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56238"></span>DBAE</td>
+<td class="instruction">LD (<a href="44800.html#44958">$AF9E</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in KLP 2 thruster/antenna sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56241"></span>DBB1</td>
+<td class="instruction">LD A,(<a href="44800.html#44962">$AFA2</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 current facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56244"></span>DBB4</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56245"></span>DBB5</td>
+<td class="instruction">JR NZ,<a href="56204.html#56253">$DBBD</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56247"></span>DBB7</td>
+<td class="instruction">LD A,(<a href="44800.html#44965">$AFA5</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 movement/collision status flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56250"></span>DBBA</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56251"></span>DBBB</td>
+<td class="instruction">JR Z,<a href="56204.html#56258">$DBC2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56253"></span>DBBD</td>
+<td class="instruction">LD HL,<a href="41987.html#42027">$A42B</a></td>
+<td class="comment-1" rowspan="1">Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56256"></span>DBC0</td>
+<td class="instruction">JR <a href="56204.html#56277">$DBD5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56258"></span>DBC2</td>
+<td class="instruction">LD A,(<a href="44800.html#44926">$AF7E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity facing / animation speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56261"></span>DBC5</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56262"></span>DBC6</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56263"></span>DBC7</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56264"></span>DBC8</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56265"></span>DBC9</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56267"></span>DBCB</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56268"></span>DBCC</td>
+<td class="instruction">AND $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56270"></span>DBCE</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56271"></span>DBCF</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56273"></span>DBD1</td>
+<td class="instruction">LD HL,<a href="41987.html#42145">$A4A1</a></td>
+<td class="comment-1" rowspan="1">Point HL at hover ring sprite pointer sub-table ($A4A1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56276"></span>DBD4</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56277"></span>DBD5</td>
+<td class="instruction">LD (<a href="56750.html">$DDAE</a>),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56280"></span>DBD8</td>
+<td class="instruction">LD HL,<a href="44800.html#44918">$AF76</a></td>
+<td class="comment-1" rowspan="1">Point HL at active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56283"></span>DBDB</td>
+<td class="instruction">LD DE,<a href="44800.html#44939">$AF8B</a></td>
+<td class="comment-1" rowspan="1">Point DE at KLP 2 entity type marker ($7F)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56286"></span>DBDE</td>
+<td class="instruction">LD BC,$0009</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56289"></span>DBE1</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56291"></span>DBE3</td>
+<td class="instruction">LD A,(<a href="44800.html#44984">$AFB8</a>)</td>
+<td class="comment-1" rowspan="1">Load A from projected sprite screen X (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56294"></span>DBE6</td>
+<td class="instruction">LD (<a href="44800.html#44948">$AF94</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 screen X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56297"></span>DBE9</td>
+<td class="instruction">LD A,(<a href="44800.html#44986">$AFBA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from projected sprite screen Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56300"></span>DBEC</td>
+<td class="instruction">LD (<a href="44800.html#44949">$AF95</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 screen Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56303"></span>DBEF</td>
+<td class="instruction">LD A,(<a href="44800.html#44983">$AFB7</a>)</td>
+<td class="comment-1" rowspan="1">Load A from physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56306"></span>DBF2</td>
+<td class="instruction">AND $FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56308"></span>DBF4</td>
+<td class="instruction">OR $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56310"></span>DBF6</td>
+<td class="instruction">LD (<a href="44800.html#44983">$AFB7</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56313"></span>DBF9</td>
+<td class="instruction">CALL <a href="49765.html">$C265</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49765.html">C265</a> to insert 8-byte sprite record ($AFB6) into Z-sorted render list ($A320)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56316"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="54715.html">D5BB</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56316"></span>DBFC</td>
+<td class="instruction">LD HL,<a href="44800.html#44808">$AF08</a></td>
+<td class="comment-1" rowspan="1">Point HL at global frame / animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56319"></span>DBFF</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56320"></span>DC00</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56321"></span>DC01</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56323"></span>DC03</td>
+<td class="instruction">JR NZ,<a href="56204.html#56356">$DC24</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56325"></span>DC05</td>
+<td class="instruction">LD HL,<a href="45061.html">$B005</a></td>
+<td class="comment-1" rowspan="1">Point HL at active weapon/device HUD indicator selector</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56328"></span>DC08</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56329"></span>DC09</td>
+<td class="instruction">SUB $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56331"></span>DC0B</td>
+<td class="instruction">JR C,<a href="56204.html#56356">$DC24</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56333"></span>DC0D</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56334"></span>DC0E</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56335"></span>DC0F</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56336"></span>DC10</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56337"></span>DC11</td>
+<td class="instruction">AND $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56339"></span>DC13</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56340"></span>DC14</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56341"></span>DC15</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56342"></span>DC16</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56343"></span>DC17</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56344"></span>DC18</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56346"></span>DC1A</td>
+<td class="instruction">LD HL,(<a href="45061.html#45146">$B05A</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pending bonus points waiting to tick into score (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56349"></span>DC1D</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56350"></span>DC1E</td>
+<td class="instruction">LD (<a href="45061.html#45146">$B05A</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in pending bonus points waiting to tick into score (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56353"></span>DC21</td>
+<td class="instruction">CALL <a href="56919.html">$DE57</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56919.html">DE57</a> to map weapon/device selector ($B005) to HUD indicator byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56356"></span>DC24</td>
+<td class="instruction">LD HL,$E700</td>
+<td class="comment-1" rowspan="1">Point HL at Grapple circuit-board / terminal scratch workspace ($E700)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56359"></span>DC27</td>
+<td class="instruction">LD (<a href="44800.html#44824">$AF18</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current pointer into $A2D1 dirty-rect queue (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56362"></span>DC2A</td>
+<td class="instruction">LD HL,$A320</td>
+<td class="comment-1" rowspan="1">Point HL at Z-sorted isometric sprite render list ($A320)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56365"></span>DC2D</td>
+<td class="instruction">LD A,(<a href="44800.html#44809">$AF09</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56368"></span>DC30</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56369"></span>DC31</td>
+<td class="instruction">JP Z,<a href="56204.html#56697">$DD79</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56372"></span>DC34</td>
+<td class="instruction">LD (<a href="44800.html#44826">$AF1A</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in remaining dirty rectangles to blit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56375"></span>DC37</td>
+<td class="instruction">LD DE,<a href="44800.html#44982">$AFB6</a></td>
+<td class="comment-1" rowspan="1">Point DE at 8-byte Z-sorted sprite staging record (depth key at $AFB6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56378"></span>DC3A</td>
+<td class="instruction">LD BC,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56381"></span>DC3D</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56383"></span>DC3F</td>
+<td class="instruction">LD (<a href="44800.html#44911">$AF6F</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current entity record pointer in $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56386"></span>DC42</td>
+<td class="instruction">LD HL,(<a href="44800.html#44824">$AF18</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current pointer into $A2D1 dirty-rect queue (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56389"></span>DC45</td>
+<td class="instruction">LD (<a href="44800.html#44818">$AF12</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in offscreen target buffer address (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56392"></span>DC48</td>
+<td class="instruction">LD A,(<a href="44800.html#44983">$AFB7</a>)</td>
+<td class="comment-1" rowspan="1">Load A from physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56395"></span>DC4B</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56397"></span>DC4D</td>
+<td class="instruction">JR Z,<a href="56204.html#56408">$DC58</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56399"></span>DC4F</td>
+<td class="instruction">LD DE,$00C1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56402"></span>DC52</td>
+<td class="instruction">LD C,$27</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56404"></span>DC54</td>
+<td class="instruction">LD A,$30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56406"></span>DC56</td>
+<td class="instruction">JR <a href="56204.html#56415">$DC5F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56408"></span>DC58</td>
+<td class="instruction">LD DE,$0081</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56411"></span>DC5B</td>
+<td class="instruction">LD C,$1F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56413"></span>DC5D</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56415"></span>DC5F</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56416"></span>DC60</td>
+<td class="instruction">LD (<a href="44800.html#44824">$AF18</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current pointer into $A2D1 dirty-rect queue (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56419"></span>DC63</td>
+<td class="instruction">LD (<a href="44800.html#44823">$AF17</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite/buffer height in pixel rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56422"></span>DC66</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56423"></span>DC67</td>
+<td class="instruction">LD (<a href="44800.html#44822">$AF16</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite vertical clip limit (height - 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56426"></span>DC6A</td>
+<td class="instruction">LD A,(<a href="44800.html#44983">$AFB7</a>)</td>
+<td class="comment-1" rowspan="1">Load A from physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56429"></span>DC6D</td>
+<td class="instruction">AND $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56431"></span>DC6F</td>
+<td class="instruction">JR Z,<a href="56204.html#56437">$DC75</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56433"></span>DC71</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56434"></span>DC72</td>
+<td class="instruction">SUB $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56436"></span>DC74</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56437"></span>DC75</td>
+<td class="instruction">LD A,(<a href="44800.html#44986">$AFBA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from projected sprite screen Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56440"></span>DC78</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56441"></span>DC79</td>
+<td class="instruction">LD (<a href="44800.html#44821">$AF15</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in blitter destination pixel Y (0-151)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56444"></span>DC7C</td>
+<td class="instruction">LD HL,(<a href="44800.html#44984">$AFB8</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from projected sprite screen X (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56447"></span>DC7F</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56448"></span>DC80</td>
+<td class="instruction">RR H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56450"></span>DC82</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56451"></span>DC83</td>
+<td class="instruction">RR H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56453"></span>DC85</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56454"></span>DC86</td>
+<td class="instruction">RR H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56456"></span>DC88</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56457"></span>DC89</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56458"></span>DC8A</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56459"></span>DC8B</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56460"></span>DC8C</td>
+<td class="instruction">LD A,(<a href="44800.html#44983">$AFB7</a>)</td>
+<td class="comment-1" rowspan="1">Load A from physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56463"></span>DC8F</td>
+<td class="instruction">AND $20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56465"></span>DC91</td>
+<td class="instruction">JR Z,<a href="56204.html#56468">$DC94</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56467"></span>DC93</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56468"></span>DC94</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56469"></span>DC95</td>
+<td class="instruction">LD (<a href="44800.html#44820">$AF14</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in blitter destination screen column (0-31)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56472"></span>DC98</td>
+<td class="instruction">LD A,(<a href="44800.html#44826">$AF1A</a>)</td>
+<td class="comment-1" rowspan="1">Load A from remaining dirty rectangles to blit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56475"></span>DC9B</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56476"></span>DC9C</td>
+<td class="instruction">LD HL,$A2D1</td>
+<td class="comment-1" rowspan="1">Point HL at dirty-rectangle screen blit queue ($A2D1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56479"></span>DC9F</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56480"></span>DCA0</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56481"></span>DCA1</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56482"></span>DCA2</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56483"></span>DCA3</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56484"></span>DCA4</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56486"></span>DCA6</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56487"></span>DCA7</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56488"></span>DCA8</td>
+<td class="instruction">LD HL,<a href="44800.html#44818">$AF12</a></td>
+<td class="comment-1" rowspan="1">Point HL at offscreen target buffer address (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56491"></span>DCAB</td>
+<td class="instruction">LD BC,$0006</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56494"></span>DCAE</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56496"></span>DCB0</td>
+<td class="instruction">CALL <a href="49677.html">$C20D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49677.html">C20D</a> to save background pixels behind entity sprite before drawing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56499"></span>DCB3</td>
+<td class="instruction">LD HL,$A320</td>
+<td class="comment-1" rowspan="1">Point HL at Z-sorted isometric sprite render list ($A320)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56502"></span>DCB6</td>
+<td class="instruction">LD A,(<a href="44800.html#44809">$AF09</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56505"></span>DCB9</td>
+<td class="instruction">LD ($DDDD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56508"></span>DCBC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56509"></span>DCBD</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56510"></span>DCBE</td>
+<td class="instruction">LD (<a href="44800.html#44917">$AF75</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in entity render flag / droid class scratch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56513"></span>DCC1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56514"></span>DCC2</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56515"></span>DCC3</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56516"></span>DCC4</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56517"></span>DCC5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56518"></span>DCC6</td>
+<td class="instruction">LD A,(<a href="44800.html#44821">$AF15</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination pixel Y (0-151)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56521"></span>DCC9</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56522"></span>DCCA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56523"></span>DCCB</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56524"></span>DCCC</td>
+<td class="instruction">LD (<a href="44800.html#44816">$AF10</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56527"></span>DCCF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56528"></span>DCD0</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56529"></span>DCD1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56530"></span>DCD2</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56531"></span>DCD3</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56532"></span>DCD4</td>
+<td class="instruction">LD (<a href="44800.html#44990">$AFBE</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Z-sort insertion scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56535"></span>DCD7</td>
+<td class="instruction">LD A,(<a href="44800.html#44820">$AF14</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination screen column (0-31)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56538"></span>DCDA</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56539"></span>DCDB</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56540"></span>DCDC</td>
+<td class="instruction">SBC A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56541"></span>DCDD</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56542"></span>DCDE</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56543"></span>DCDF</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56544"></span>DCE0</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56545"></span>DCE1</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56546"></span>DCE2</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56547"></span>DCE3</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56549"></span>DCE5</td>
+<td class="instruction">LD (<a href="44800.html#44814">$AF0E</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in sprite blitter base X pixel offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56552"></span>DCE8</td>
+<td class="instruction">LD A,(<a href="44800.html#44917">$AF75</a>)</td>
+<td class="comment-1" rowspan="1">Load A from entity render flag / droid class scratch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56555"></span>DCEB</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56557"></span>DCED</td>
+<td class="instruction">JR Z,<a href="56204.html#56623">$DD2F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56559"></span>DCEF</td>
+<td class="instruction">LD HL,(<a href="44800.html#44960">$AFA0</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from KLP 2 auxiliary sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56562"></span>DCF2</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56563"></span>DCF3</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56564"></span>DCF4</td>
+<td class="instruction">LD H,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56565"></span>DCF5</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56566"></span>DCF6</td>
+<td class="instruction">CALL <a href="45181.html">$B07D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45181.html">B07D</a> to plot strip-encoded sprite into offscreen buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56569"></span>DCF9</td>
+<td class="instruction">LD HL,(<a href="56750.html">$DDAE</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56572"></span>DCFC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56573"></span>DCFD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56574"></span>DCFE</td>
+<td class="instruction">LD H,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56575"></span>DCFF</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56576"></span>DD00</td>
+<td class="instruction">CALL <a href="45181.html">$B07D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45181.html">B07D</a> to plot strip-encoded sprite into offscreen buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56579"></span>DD03</td>
+<td class="instruction">LD HL,(<a href="44800.html#44954">$AF9A</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from KLP 2 chassis sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56582"></span>DD06</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56583"></span>DD07</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56584"></span>DD08</td>
+<td class="instruction">LD H,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56585"></span>DD09</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56586"></span>DD0A</td>
+<td class="instruction">CALL <a href="45181.html">$B07D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45181.html">B07D</a> to plot strip-encoded sprite into offscreen buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56589"></span>DD0D</td>
+<td class="instruction">LD HL,(<a href="44800.html#44958">$AF9E</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from KLP 2 thruster/antenna sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56592"></span>DD10</td>
+<td class="instruction">LD A,(<a href="44800.html#44816">$AF10</a>)</td>
+<td class="comment-1" rowspan="1">Load A from sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56595"></span>DD13</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56596"></span>DD14</td>
+<td class="instruction">LD A,(<a href="44800.html#44964">$AFA4</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 visual turn/angle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56599"></span>DD17</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56600"></span>DD18</td>
+<td class="instruction">LD (<a href="44800.html#44816">$AF10</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56603"></span>DD1B</td>
+<td class="instruction">CALL <a href="45181.html">$B07D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45181.html">B07D</a> to plot strip-encoded sprite into offscreen buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56606"></span>DD1E</td>
+<td class="instruction">LD HL,(<a href="44800.html#44956">$AF9C</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from KLP 2 turret overlay sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56609"></span>DD21</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56610"></span>DD22</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56611"></span>DD23</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56612"></span>DD24</td>
+<td class="instruction">LD A,(<a href="44800.html#44964">$AFA4</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 visual turn/angle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56615"></span>DD27</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56616"></span>DD28</td>
+<td class="instruction">LD A,(<a href="44800.html#44816">$AF10</a>)</td>
+<td class="comment-1" rowspan="1">Load A from sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56619"></span>DD2B</td>
+<td class="instruction">SUB D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56620"></span>DD2C</td>
+<td class="instruction">LD (<a href="44800.html#44816">$AF10</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56623"></span>DD2F</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56624"></span>DD30</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56625"></span>DD31</td>
+<td class="instruction">CALL <a href="45181.html">$B07D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45181.html">B07D</a> to plot strip-encoded sprite into offscreen buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56628"></span>DD34</td>
+<td class="instruction">LD HL,(<a href="44800.html#44990">$AFBE</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Z-sort insertion scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56631"></span>DD37</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56632"></span>DD38</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56633"></span>DD39</td>
+<td class="instruction">LD (<a href="44800.html#44990">$AFBE</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Z-sort insertion scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56636"></span>DD3C</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56637"></span>DD3D</td>
+<td class="instruction">JP Z,<a href="56204.html#56680">$DD68</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56640"></span>DD40</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56641"></span>DD41</td>
+<td class="instruction">LD HL,(<a href="25004.html#25008">$61B0</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 33 droid designations ($6BBE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56644"></span>DD44</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56645"></span>DD45</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56647"></span>DD47</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56648"></span>DD48</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56649"></span>DD49</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56650"></span>DD4A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56651"></span>DD4B</td>
+<td class="instruction">LD (<a href="56750.html#56798">$DDDE</a>),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56654"></span>DD4E</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56655"></span>DD4F</td>
+<td class="instruction">LD DE,$DDCA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56658"></span>DD52</td>
+<td class="instruction">CALL <a href="56734.html">$DD9E</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56734.html">DD9E</a> to compute font bitmap address ($6DF9 + L * 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56661"></span>DD55</td>
+<td class="instruction">LD DE,$DDD5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56664"></span>DD58</td>
+<td class="instruction">LD A,(<a href="56750.html#56798">$DDDE</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56667"></span>DD5B</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56668"></span>DD5C</td>
+<td class="instruction">CALL <a href="56734.html">$DD9E</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56734.html">DD9E</a> to compute font bitmap address ($6DF9 + L * 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56671"></span>DD5F</td>
+<td class="instruction">LD HL,$DDB0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56674"></span>DD62</td>
+<td class="instruction">CALL <a href="45181.html">$B07D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45181.html">B07D</a> to plot strip-encoded sprite into offscreen buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56677"></span>DD65</td>
+<td class="instruction">LD HL,(<a href="44800.html#44990">$AFBE</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Z-sort insertion scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56680"></span>DD68</td>
+<td class="instruction">LD A,($DDDD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56683"></span>DD6B</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56684"></span>DD6C</td>
+<td class="instruction">JP NZ,<a href="56204.html#56505">$DCB9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56687"></span>DD6F</td>
+<td class="instruction">LD HL,(<a href="44800.html#44911">$AF6F</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current entity record pointer in $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56690"></span>DD72</td>
+<td class="instruction">LD A,(<a href="44800.html#44826">$AF1A</a>)</td>
+<td class="comment-1" rowspan="1">Load A from remaining dirty rectangles to blit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56693"></span>DD75</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56694"></span>DD76</td>
+<td class="instruction">JP NZ,<a href="56204.html#56372">$DC34</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56697"></span>DD79</td>
+<td class="instruction">CALL <a href="46973.html">$B77D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46973.html">B77D</a> to tick pending bonus points ($B05A) into 6-digit BCD score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56700"></span>DD7C</td>
+<td class="instruction">LD A,(<a href="44800.html#44809">$AF09</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56703"></span>DD7F</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56704"></span>DD80</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56706"></span>DD82</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56707"></span>DD83</td>
+<td class="instruction">JR Z,<a href="56204.html#56723">$DD93</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56709"></span>DD85</td>
+<td class="instruction">JR C,<a href="56204.html#56723">$DD93</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56711"></span>DD87</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56712"></span>DD88</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56713"></span>DD89</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56714"></span>DD8A</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56715"></span>DD8B</td>
+<td class="instruction">LD L,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56717"></span>DD8D</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56718"></span>DD8E</td>
+<td class="instruction">JR NZ,<a href="56204.html#56717">$DD8D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56720"></span>DD90</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56721"></span>DD91</td>
+<td class="instruction">JR NZ,<a href="56204.html#56717">$DD8D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56723"></span>DD93</td>
+<td class="instruction">LD A,(<a href="44800.html#44843">$AF2B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56726"></span>DD96</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56728"></span>DD98</td>
+<td class="instruction">JR C,<a href="56204.html#56733">$DD9D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56730"></span>DD9A</td>
+<td class="instruction">CALL <a href="49242.html">$C05A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49242.html">C05A</a> to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56733"></span>DD9D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56200.html">DB88</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56204">Map</a></td>
+<td class="next">
+Next: <a href="56734.html">DD9E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

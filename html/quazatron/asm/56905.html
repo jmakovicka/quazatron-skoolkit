@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at DE49</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56898.html">DE42</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56905">Map</a></td>
+<td class="next">
+Next: <a href="56919.html">DE57</a>
+</td>
+</tr>
+</table>
+<div class="description">DE49: Reset fire/grapple latch and refresh HUD mode</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Clears <a href="44800.html#44904">AF68</a> and refreshes the HUD control mode bar via <a href="46614.html">B616</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56905"></span>DE49</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56906"></span>DE4A</td>
+<td class="instruction">LD (<a href="44800.html#44904">$AF68</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in grapple / mode-switch latch flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56909"></span>DE4D</td>
+<td class="instruction">CALL <a href="46614.html">$B616</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46614.html">B616</a> to refresh active HUD control mode label (MOBILE/WEAPON/GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56912"></span>DE50</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56914"></span>DE52</td>
+<td class="instruction">LD HL,$5AAE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56917"></span>DE55</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56918"></span>DE56</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56898.html">DE42</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56905">Map</a></td>
+<td class="next">
+Next: <a href="56919.html">DE57</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

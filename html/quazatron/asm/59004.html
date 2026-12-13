@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at E67C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58966.html">E656</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59004">Map</a></td>
+<td class="next">
+Next: <a href="59024.html">E690</a>
+</td>
+</tr>
+</table>
+<div class="description">E67C: Reset KLP 2 to default starting components and full energy</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Copies KLP 2's starting 4-byte loadout from <a href="27648.html">6C00</a> to <a href="44800.html#44935">AF87</a>, recalculates stats via <a href="47748.html">BA84</a>, and sets max energy <a href="44800.html#44969">AFA9</a> = 3F.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="59004"></span>E67C</td>
+<td class="instruction">LD HL,(<a href="25004.html#25010">$61B2</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 34 droid component loadouts ($6C00)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59007"></span>E67F</td>
+<td class="instruction">LD DE,<a href="44800.html#44935">$AF87</a></td>
+<td class="comment-1" rowspan="1">Point DE at KLP 2 installed Drive byte (hi nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59010"></span>E682</td>
+<td class="instruction">LD BC,$0004</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="59013"></span>E685</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="59015"></span>E687</td>
+<td class="instruction">CALL <a href="47748.html">$BA84</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47748.html">BA84</a> to recalculate KLP 2 speed ($AFA6) and power drain ($AFAA) from components</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59018"></span>E68A</td>
+<td class="instruction">LD A,$3F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="59020"></span>E68C</td>
+<td class="instruction">LD (<a href="44800.html#44969">$AFA9</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 maximum energy capacity (decays if overloaded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59023"></span>E68F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58966.html">E656</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59004">Map</a></td>
+<td class="next">
+Next: <a href="59024.html">E690</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

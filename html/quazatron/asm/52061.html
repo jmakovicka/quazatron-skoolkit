@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CB5D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50944.html">C700</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52061">Map</a></td>
+<td class="next">
+Next: <a href="52094.html">CB7E</a>
+</td>
+</tr>
+</table>
+<div class="description">CB5D: Pick random Grapple circuit row (0-11)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Calls <a href="46499.html">B5A3</a> until a random value in 0..11 is obtained.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52061"></span>CB5D</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52064"></span>CB60</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52066"></span>CB62</td>
+<td class="instruction">CP $0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52068"></span>CB64</td>
+<td class="instruction">JR C,<a href="52061.html#52072">$CB68</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52070"></span>CB66</td>
+<td class="instruction">SUB $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52072"></span>CB68</td>
+<td class="instruction">LD ($CEC9),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52075"></span>CB6B</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52076"></span>CB6C</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52077"></span>CB6D</td>
+<td class="instruction">LD A,($CEC7)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52080"></span>CB70</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52081"></span>CB71</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52082"></span>CB72</td>
+<td class="instruction">JR Z,<a href="52061.html#52061">$CB5D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52084"></span>CB74</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52086"></span>CB76</td>
+<td class="instruction">JR C,<a href="52061.html#52090">$CB7A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52088"></span>CB78</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52090"></span>CB7A</td>
+<td class="instruction">LD ($CEEB),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple AI pulse counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52093"></span>CB7D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50944.html">C700</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52061">Map</a></td>
+<td class="next">
+Next: <a href="52094.html">CB7E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

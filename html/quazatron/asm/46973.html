@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B77D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46912.html">B740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46973">Map</a></td>
+<td class="next">
+Next: <a href="46997.html">B795</a>
+</td>
+</tr>
+</table>
+<div class="description">B77D: Tick pending bonus points into BCD score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Decrements pending bonus points (<a href="45061.html#45146">B05A</a>), adds 1 to the 3-byte packed BCD score (<a href="45061.html#45136">B050</a>) using DAA, and falls through to <a href="46997.html">B795</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46973"></span>B77D</td>
+<td class="instruction">LD HL,(<a href="45061.html#45146">$B05A</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pending bonus points waiting to tick into score (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46976"></span>B780</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46977"></span>B781</td>
+<td class="instruction">OR H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46978"></span>B782</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46979"></span>B783</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46980"></span>B784</td>
+<td class="instruction">LD (<a href="45061.html#45146">$B05A</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in pending bonus points waiting to tick into score (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46983"></span>B787</td>
+<td class="instruction">LD HL,<a href="45061.html#45138">$B052</a></td>
+<td class="comment-1" rowspan="1">Add 1 to 3-byte packed BCD score ($B050-$B052) using carry + DAA</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46986"></span>B78A</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46988"></span>B78C</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46989"></span>B78D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46990"></span>B78E</td>
+<td class="instruction">ADC A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46992"></span>B790</td>
+<td class="instruction">DAA</td>
+<td class="comment-1" rowspan="1">Decimal-adjust A for packed BCD score arithmetic</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46993"></span>B791</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46994"></span>B792</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46995"></span>B793</td>
+<td class="instruction">DJNZ <a href="46973.html#46989">$B78D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46912.html">B740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46973">Map</a></td>
+<td class="next">
+Next: <a href="46997.html">B795</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

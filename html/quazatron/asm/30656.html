@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Text at 77C0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30508.html">772C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30656">Map</a></td>
+<td class="next">
+Next: <a href="32512.html">7F00</a>
+</td>
+</tr>
+</table>
+<div class="description">77C0: Custom-encoded word and phrase dictionary (226 entries)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+226 length-prefixed strings encoded in Quazatron's proprietary glyph alphabet, looked up 1-based by <a href="45542.html#45549">B1ED</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30656"></span>77C0</td>
+<td class="instruction">DEFB $11,$0C,$18,$17,$1D,$1B,$18,$15,$25,$1C,$0E,$15,$0E,$0C,$1D,$12</td>
+<td class="comment-1" rowspan="2">Word $01: "CONTROL SELECTION"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30672"></span>77D0</td>
+<td class="instruction">DEFB $18,$17</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30674"></span>77D2</td>
+<td class="instruction">DEFB $0B,$01,$24,$25,$14,$0E,$22,$0B,$18,$0A,$1B,$0D</td>
+<td class="comment-1" rowspan="1">Word $02: "1. KEYBOARD"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30686"></span>77DE</td>
+<td class="instruction">DEFB $15,$02,$24,$25,$0C,$1E,$1B,$1C,$18,$1B,$25,$14,$0E,$22,$1C,$25</td>
+<td class="comment-1" rowspan="2">Word $03: "2. CURSOR KEYS OR AGF"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30702"></span>77EE</td>
+<td class="instruction">DEFB $18,$1B,$25,$0A,$10,$0F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30708"></span>77F4</td>
+<td class="instruction">DEFB $15,$03,$24,$25,$1C,$12,$17,$0C,$15,$0A,$12,$1B,$25,$12,$17,$1D</td>
+<td class="comment-1" rowspan="2">Word $04: "3. SINCLAIR INTERFACE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30724"></span>7804</td>
+<td class="instruction">DEFB $0E,$1B,$0F,$0A,$0C,$0E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30730"></span>780A</td>
+<td class="instruction">DEFB $17,$04,$24,$25,$14,$0E,$16,$26,$19,$1C,$1D,$18,$17,$25,$18,$1B</td>
+<td class="comment-1" rowspan="2">Word $05: "4. KEMPSTON OR PORT 31"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30746"></span>781A</td>
+<td class="instruction">DEFB $25,$19,$18,$1B,$1D,$25,$03,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30754"></span>7822</td>
+<td class="instruction">DEFB $22,$1C,$0E,$15,$0E,$0C,$1D,$25,$01,$25,$1D,$18,$25,$04,$FF,$0E</td>
+<td class="comment-1" rowspan="3">Word $06: "SELECT 1 TO 4 / ENTER TO START GAME"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30770"></span>7832</td>
+<td class="instruction">DEFB $17,$1D,$0E,$1B,$25,$1D,$18,$25,$1C,$1D,$0A,$1B,$1D,$25,$10,$0A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30786"></span>7842</td>
+<td class="instruction">DEFB $16,$26,$0E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30789"></span>7845</td>
+<td class="instruction">DEFB $07,$16,$26,$18,$0B,$12,$15,$0E</td>
+<td class="comment-1" rowspan="1">Word $07: "MOBILE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30797"></span>784D</td>
+<td class="instruction">DEFB $07,$20,$28,$0E,$0A,$19,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $08: "WEAPON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30805"></span>7855</td>
+<td class="instruction">DEFB $07,$10,$1B,$0A,$19,$19,$15,$0E</td>
+<td class="comment-1" rowspan="1">Word $09: "GRAPPLE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30813"></span>785D</td>
+<td class="instruction">DEFB $06,$1E,$17,$12,$1D,$24,$24</td>
+<td class="comment-1" rowspan="1">Word $0A: "UNIT.."</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30820"></span>7864</td>
+<td class="instruction">DEFB $0A,$0A,$1E,$1D,$18,$16,$26,$0A,$1D,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $0B: "AUTOMATON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30831"></span>786F</td>
+<td class="instruction">DEFB $06,$0C,$22,$0B,$18,$1B,$10</td>
+<td class="comment-1" rowspan="1">Word $0C: "CYBORG"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30838"></span>7876</td>
+<td class="instruction">DEFB $05,$0D,$1B,$18,$12,$0D</td>
+<td class="comment-1" rowspan="1">Word $0D: "DROID"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30844"></span>787C</td>
+<td class="instruction">DEFB $05,$1B,$18,$0B,$18,$1D</td>
+<td class="comment-1" rowspan="1">Word $0E: "ROBOT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30850"></span>7882</td>
+<td class="instruction">DEFB $05,$0D,$1B,$18,$17,$0E</td>
+<td class="comment-1" rowspan="1">Word $0F: "DRONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30856"></span>7888</td>
+<td class="instruction">DEFB $06,$0D,$0E,$1F,$12,$0C,$0E</td>
+<td class="comment-1" rowspan="1">Word $10: "DEVICE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30863"></span>788F</td>
+<td class="instruction">DEFB $02,$25,$25</td>
+<td class="comment-1" rowspan="1">Word $11: "  "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30866"></span>7892</td>
+<td class="instruction">DEFB $09,$0C,$18,$16,$26,$16,$26,$0A,$17,$0D</td>
+<td class="comment-1" rowspan="1">Word $12: "COMMAND"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30876"></span>789C</td>
+<td class="instruction">DEFB $08,$1C,$0E,$0C,$1E,$1B,$12,$1D,$22</td>
+<td class="comment-1" rowspan="1">Word $13: "SECURITY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30885"></span>78A5</td>
+<td class="instruction">DEFB $06,$0B,$0A,$1D,$1D,$15,$0E</td>
+<td class="comment-1" rowspan="1">Word $14: "BATTLE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30892"></span>78AC</td>
+<td class="instruction">DEFB $05,$15,$18,$10,$12,$0C</td>
+<td class="comment-1" rowspan="1">Word $15: "LOGIC"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30898"></span>78B2</td>
+<td class="instruction">DEFB $06,$16,$26,$0E,$0D,$12,$0C</td>
+<td class="comment-1" rowspan="1">Word $16: "MEDIC"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30905"></span>78B9</td>
+<td class="instruction">DEFB $06,$1B,$0E,$19,$0A,$12,$1B</td>
+<td class="comment-1" rowspan="1">Word $17: "REPAIR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30912"></span>78C0</td>
+<td class="instruction">DEFB $07,$1E,$1D,$12,$15,$12,$1D,$22</td>
+<td class="comment-1" rowspan="1">Word $18: "UTILITY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30920"></span>78C8</td>
+<td class="instruction">DEFB $07,$16,$26,$0E,$17,$12,$0A,$15</td>
+<td class="comment-1" rowspan="1">Word $19: "MENIAL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30928"></span>78D0</td>
+<td class="instruction">DEFB $06,$0C,$18,$15,$18,$1E,$1B</td>
+<td class="comment-1" rowspan="1">Word $1A: "COLOUR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30935"></span>78D7</td>
+<td class="instruction">DEFB $05,$1D,$12,$16,$26,$0E</td>
+<td class="comment-1" rowspan="1">Word $1B: "TIME"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30941"></span>78DD</td>
+<td class="instruction">DEFB $05,$0C,$15,$0A,$1C,$1C</td>
+<td class="comment-1" rowspan="1">Word $1C: "CLASS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30947"></span>78E3</td>
+<td class="instruction">DEFB $09,$25,$25,$25,$25,$25,$25,$25,$25,$25</td>
+<td class="comment-1" rowspan="1">Word $1D: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30957"></span>78ED</td>
+<td class="instruction">DEFB $08,$0D,$0E,$0A,$0D,$15,$18,$0C,$14</td>
+<td class="comment-1" rowspan="1">Word $1E: "DEADLOCK"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30966"></span>78F6</td>
+<td class="instruction">DEFB $06,$0F,$0A,$12,$15,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $1F: "FAILED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30973"></span>78FD</td>
+<td class="instruction">DEFB $09,$0C,$18,$16,$26,$19,$15,$0E,$1D,$0E</td>
+<td class="comment-1" rowspan="1">Word $20: "COMPLETE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30983"></span>7907</td>
+<td class="instruction">DEFB $05,$0D,$1B,$12,$1F,$0E</td>
+<td class="comment-1" rowspan="1">Word $21: "DRIVE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30989"></span>790D</td>
+<td class="instruction">DEFB $06,$19,$18,$20,$28,$0E,$1B</td>
+<td class="comment-1" rowspan="1">Word $22: "POWER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30996"></span>7914</td>
+<td class="instruction">DEFB $07,$20,$28,$0E,$0A,$19,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $23: "WEAPON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31004"></span>791C</td>
+<td class="instruction">DEFB $07,$0C,$11,$0A,$1C,$1C,$12,$1C</td>
+<td class="comment-1" rowspan="1">Word $24: "CHASSIS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31012"></span>7924</td>
+<td class="instruction">DEFB $07,$0D,$0E,$1F,$12,$0C,$0E,$1C</td>
+<td class="comment-1" rowspan="1">Word $25: "DEVICES"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31020"></span>792C</td>
+<td class="instruction">DEFB $08,$0D,$0A,$16,$26,$0A,$10,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $26: "DAMAGED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31029"></span>7935</td>
+<td class="instruction">DEFB $0A,$12,$17,$1D,$0E,$1B,$0F,$0A,$0C,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $27: "INTERFACED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31040"></span>7940</td>
+<td class="instruction">DEFB $07,$19,$1B,$0E,$19,$0A,$1B,$0E</td>
+<td class="comment-1" rowspan="1">Word $28: "PREPARE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31048"></span>7948</td>
+<td class="instruction">DEFB $02,$1D,$18</td>
+<td class="comment-1" rowspan="1">Word $29: "TO"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31051"></span>794B</td>
+<td class="instruction">DEFB $07,$19,$0A,$1B,$1D,$24,$24,$24</td>
+<td class="comment-1" rowspan="1">Word $2A: "PART..."</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31059"></span>7953</td>
+<td class="instruction">DEFB $06,$19,$0A,$1E,$1C,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $2B: "PAUSED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31066"></span>795A</td>
+<td class="instruction">DEFB $07,$17,$18,$1D,$0E,$1C,$24,$24</td>
+<td class="comment-1" rowspan="1">Word $2C: "NOTES.."</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31074"></span>7962</td>
+<td class="instruction">DEFB $07,$0C,$12,$1B,$0C,$1E,$12,$1D</td>
+<td class="comment-1" rowspan="1">Word $2D: "CIRCUIT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31082"></span>796A</td>
+<td class="instruction">DEFB $06,$1C,$0E,$15,$0E,$0C,$1D</td>
+<td class="comment-1" rowspan="1">Word $2E: "SELECT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31089"></span>7971</td>
+<td class="instruction">DEFB $08,$24,$24,$0E,$21,$12,$1D,$24,$24</td>
+<td class="comment-1" rowspan="1">Word $2F: "..EXIT.."</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31098"></span>797A</td>
+<td class="instruction">DEFB $1C,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25</td>
+<td class="comment-1" rowspan="2">Word $30: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31114"></span>798A</td>
+<td class="instruction">DEFB $25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31127"></span>7997</td>
+<td class="instruction">DEFB $14,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25</td>
+<td class="comment-1" rowspan="2">Word $31: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31143"></span>79A7</td>
+<td class="instruction">DEFB $25,$25,$25,$25,$25</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31148"></span>79AC</td>
+<td class="instruction">DEFB $0E,$0A,$0C,$0C,$0E,$1C,$1C,$25,$10,$1B,$0A,$17,$1D,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $32: "ACCESS GRANTED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31163"></span>79BB</td>
+<td class="instruction">DEFB $1B,$1D,$1B,$0A,$17,$1C,$16,$26,$12,$1C,$1C,$12,$18,$17,$FF,$FF</td>
+<td class="comment-1" rowspan="2">Word $33: "TRANSMISSION /  / TERMINATED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31179"></span>79CB</td>
+<td class="instruction">DEFB $25,$1D,$0E,$1B,$16,$26,$12,$17,$0A,$1D,$0E,$0D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31191"></span>79D7</td>
+<td class="instruction">DEFB $10,$16,$26,$0E,$14,$17,$18,$1D,$0E,$0C,$11,$25,$14,$15,$19,$25</td>
+<td class="comment-1" rowspan="2">Word $34: "MEKNOTECH KLP 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31207"></span>79E7</td>
+<td class="instruction">DEFB $02</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31208"></span>79E8</td>
+<td class="instruction">DEFB $07,$0C,$18,$16,$26,$0B,$0A,$1D</td>
+<td class="comment-1" rowspan="1">Word $35: "COMBAT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31216"></span>79F0</td>
+<td class="instruction">DEFB $06,$15,$18,$0C,$14,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $36: "LOCKED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31223"></span>79F7</td>
+<td class="instruction">DEFB $02,$12,$17</td>
+<td class="comment-1" rowspan="1">Word $37: "IN"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31226"></span>79FA</td>
+<td class="instruction">DEFB $08,$1B,$0E,$1A,$1E,$12,$1B,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $38: "REQUIRED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31235"></span>7A03</td>
+<td class="instruction">DEFB $05,$19,$0A,$1B,$1D,$1C</td>
+<td class="comment-1" rowspan="1">Word $39: "PARTS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31241"></span>7A09</td>
+<td class="instruction">DEFB $07,$0E,$17,$10,$0A,$10,$0E,$FF</td>
+<td class="comment-1" rowspan="1">Word $3A: "ENGAGE / "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31249"></span>7A11</td>
+<td class="instruction">DEFB $04,$23,$0E,$1D,$0A</td>
+<td class="comment-1" rowspan="1">Word $3B: "ZETA"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31254"></span>7A16</td>
+<td class="instruction">DEFB $07,$0E,$19,$1C,$12,$15,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $3C: "EPSILON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31262"></span>7A1E</td>
+<td class="instruction">DEFB $05,$0D,$0E,$15,$1D,$0A</td>
+<td class="comment-1" rowspan="1">Word $3D: "DELTA"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31268"></span>7A24</td>
+<td class="instruction">DEFB $07,$10,$0A,$16,$26,$16,$26,$0A</td>
+<td class="comment-1" rowspan="1">Word $3E: "GAMMA"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31276"></span>7A2C</td>
+<td class="instruction">DEFB $04,$0B,$0E,$1D,$0A</td>
+<td class="comment-1" rowspan="1">Word $3F: "BETA"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31281"></span>7A31</td>
+<td class="instruction">DEFB $05,$0A,$15,$19,$11,$0A</td>
+<td class="comment-1" rowspan="1">Word $40: "ALPHA"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31287"></span>7A37</td>
+<td class="instruction">DEFB $06,$1D,$11,$1B,$1E,$1C,$1D</td>
+<td class="comment-1" rowspan="1">Word $41: "THRUST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31294"></span>7A3E</td>
+<td class="instruction">DEFB $0C,$19,$1B,$18,$10,$1B,$0A,$16,$26,$16,$26,$0E,$1B</td>
+<td class="comment-1" rowspan="1">Word $42: "PROGRAMMER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31307"></span>7A4B</td>
+<td class="instruction">DEFB $0A,$0A,$17,$0D,$1B,$0E,$20,$28,$18,$12,$0D</td>
+<td class="comment-1" rowspan="1">Word $43: "ANDREWOID"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31318"></span>7A56</td>
+<td class="instruction">DEFB $07,$0A,$0A,$0A,$0A,$1B,$10,$11</td>
+<td class="comment-1" rowspan="1">Word $44: "AAAARGH"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31326"></span>7A5E</td>
+<td class="instruction">DEFB $01,$FF</td>
+<td class="comment-1" rowspan="1">Word $45: " / "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31328"></span>7A60</td>
+<td class="instruction">DEFB $04,$0D,$0A,$1D,$0A</td>
+<td class="comment-1" rowspan="1">Word $46: "DATA"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31333"></span>7A65</td>
+<td class="instruction">DEFB $07,$0D,$12,$1C,$19,$15,$0A,$22</td>
+<td class="comment-1" rowspan="1">Word $47: "DISPLAY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31341"></span>7A6D</td>
+<td class="instruction">DEFB $09,$1D,$1B,$0A,$17,$1C,$19,$18,$1B,$1D</td>
+<td class="comment-1" rowspan="1">Word $48: "TRANSPORT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31351"></span>7A77</td>
+<td class="instruction">DEFB $06,$15,$12,$17,$0E,$0A,$1B</td>
+<td class="comment-1" rowspan="1">Word $49: "LINEAR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31358"></span>7A7E</td>
+<td class="instruction">DEFB $05,$16,$26,$14,$25,$01</td>
+<td class="comment-1" rowspan="1">Word $4A: "MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31364"></span>7A84</td>
+<td class="instruction">DEFB $0A,$19,$18,$20,$28,$0E,$1B,$25,$1B,$0E,$1A</td>
+<td class="comment-1" rowspan="1">Word $4B: "POWER REQ"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31375"></span>7A8F</td>
+<td class="instruction">DEFB $09,$1D,$11,$1B,$1E,$1C,$1D,$24,$24,$24</td>
+<td class="comment-1" rowspan="1">Word $4C: "THRUST..."</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31385"></span>7A99</td>
+<td class="instruction">DEFB $0B,$16,$26,$0A,$21,$25,$19,$18,$20,$28,$0E,$1B</td>
+<td class="comment-1" rowspan="1">Word $4D: "MAX POWER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31397"></span>7AA5</td>
+<td class="instruction">DEFB $0A,$20,$28,$0E,$12,$10,$11,$1D,$24,$24,$24</td>
+<td class="comment-1" rowspan="1">Word $4E: "WEIGHT..."</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31408"></span>7AB0</td>
+<td class="instruction">DEFB $02,$01,$00</td>
+<td class="comment-1" rowspan="1">Word $4F: "10"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31411"></span>7AB3</td>
+<td class="instruction">DEFB $02,$02,$00</td>
+<td class="comment-1" rowspan="1">Word $50: "20"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31414"></span>7AB6</td>
+<td class="instruction">DEFB $02,$03,$00</td>
+<td class="comment-1" rowspan="1">Word $51: "30"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31417"></span>7AB9</td>
+<td class="instruction">DEFB $02,$04,$00</td>
+<td class="comment-1" rowspan="1">Word $52: "40"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31420"></span>7ABC</td>
+<td class="instruction">DEFB $02,$05,$00</td>
+<td class="comment-1" rowspan="1">Word $53: "50"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31423"></span>7ABF</td>
+<td class="instruction">DEFB $02,$06,$00</td>
+<td class="comment-1" rowspan="1">Word $54: "60"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31426"></span>7AC2</td>
+<td class="instruction">DEFB $02,$08,$00</td>
+<td class="comment-1" rowspan="1">Word $55: "80"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31429"></span>7AC5</td>
+<td class="instruction">DEFB $03,$01,$00,$00</td>
+<td class="comment-1" rowspan="1">Word $56: "100"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31433"></span>7AC9</td>
+<td class="instruction">DEFB $03,$01,$02,$00</td>
+<td class="comment-1" rowspan="1">Word $57: "120"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31437"></span>7ACD</td>
+<td class="instruction">DEFB $03,$01,$03,$00</td>
+<td class="comment-1" rowspan="1">Word $58: "130"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31441"></span>7AD1</td>
+<td class="instruction">DEFB $03,$01,$04,$00</td>
+<td class="comment-1" rowspan="1">Word $59: "140"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31445"></span>7AD5</td>
+<td class="instruction">DEFB $03,$01,$05,$00</td>
+<td class="comment-1" rowspan="1">Word $5A: "150"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31449"></span>7AD9</td>
+<td class="instruction">DEFB $03,$01,$06,$00</td>
+<td class="comment-1" rowspan="1">Word $5B: "160"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31453"></span>7ADD</td>
+<td class="instruction">DEFB $03,$01,$08,$00</td>
+<td class="comment-1" rowspan="1">Word $5C: "180"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31457"></span>7AE1</td>
+<td class="instruction">DEFB $03,$02,$00,$00</td>
+<td class="comment-1" rowspan="1">Word $5D: "200"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31461"></span>7AE5</td>
+<td class="instruction">DEFB $03,$02,$04,$00</td>
+<td class="comment-1" rowspan="1">Word $5E: "240"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31465"></span>7AE9</td>
+<td class="instruction">DEFB $03,$03,$02,$00</td>
+<td class="comment-1" rowspan="1">Word $5F: "320"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31469"></span>7AED</td>
+<td class="instruction">DEFB $03,$04,$00,$00</td>
+<td class="comment-1" rowspan="1">Word $60: "400"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31473"></span>7AF1</td>
+<td class="instruction">DEFB $01,$14</td>
+<td class="comment-1" rowspan="1">Word $61: "K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31475"></span>7AF3</td>
+<td class="instruction">DEFB $01,$0E</td>
+<td class="comment-1" rowspan="1">Word $62: "E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31477"></span>7AF5</td>
+<td class="instruction">DEFB $08,$1C,$1D,$0A,$17,$0D,$0A,$1B,$0D</td>
+<td class="comment-1" rowspan="1">Word $63: "STANDARD"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31486"></span>7AFE</td>
+<td class="instruction">DEFB $04,$1E,$17,$12,$1D</td>
+<td class="comment-1" rowspan="1">Word $64: "UNIT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31491"></span>7B03</td>
+<td class="instruction">DEFB $05,$20,$28,$0E,$0A,$14</td>
+<td class="comment-1" rowspan="1">Word $65: "WEAK"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31497"></span>7B09</td>
+<td class="instruction">DEFB $03,$0B,$1E,$1D</td>
+<td class="comment-1" rowspan="1">Word $66: "BUT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31501"></span>7B0D</td>
+<td class="instruction">DEFB $08,$1B,$0E,$15,$12,$0A,$0B,$15,$0E</td>
+<td class="comment-1" rowspan="1">Word $67: "RELIABLE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31510"></span>7B16</td>
+<td class="instruction">DEFB $05,$16,$26,$14,$25,$02</td>
+<td class="comment-1" rowspan="1">Word $68: "MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31516"></span>7B1C</td>
+<td class="instruction">DEFB $09,$12,$16,$26,$19,$1B,$18,$1F,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $69: "IMPROVED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31526"></span>7B26</td>
+<td class="instruction">DEFB $04,$15,$18,$0A,$0D</td>
+<td class="comment-1" rowspan="1">Word $6A: "LOAD"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31531"></span>7B2B</td>
+<td class="instruction">DEFB $08,$0C,$0A,$19,$0A,$0C,$12,$1D,$22</td>
+<td class="comment-1" rowspan="1">Word $6B: "CAPACITY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31540"></span>7B34</td>
+<td class="instruction">DEFB $08,$0A,$0C,$11,$12,$0E,$1F,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $6C: "ACHIEVED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31549"></span>7B3D</td>
+<td class="instruction">DEFB $05,$20,$28,$12,$1D,$11</td>
+<td class="comment-1" rowspan="1">Word $6D: "WITH"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31555"></span>7B43</td>
+<td class="instruction">DEFB $02,$17,$18</td>
+<td class="comment-1" rowspan="1">Word $6E: "NO"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31558"></span>7B46</td>
+<td class="instruction">DEFB $08,$12,$17,$0C,$1B,$0E,$0A,$1C,$0E</td>
+<td class="comment-1" rowspan="1">Word $6F: "INCREASE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31567"></span>7B4F</td>
+<td class="instruction">DEFB $05,$16,$26,$14,$25,$03</td>
+<td class="comment-1" rowspan="1">Word $70: "MK 3"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31573"></span>7B55</td>
+<td class="instruction">DEFB $02,$0A,$17</td>
+<td class="comment-1" rowspan="1">Word $71: "AN"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31576"></span>7B58</td>
+<td class="instruction">DEFB $0A,$18,$1F,$0E,$1B,$0D,$1B,$12,$1F,$0E,$17</td>
+<td class="comment-1" rowspan="1">Word $72: "OVERDRIVEN"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31587"></span>7B63</td>
+<td class="instruction">DEFB $02,$0A,$1D</td>
+<td class="comment-1" rowspan="1">Word $73: "AT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31590"></span>7B66</td>
+<td class="instruction">DEFB $07,$0E,$21,$19,$0E,$17,$1C,$0E</td>
+<td class="comment-1" rowspan="1">Word $74: "EXPENSE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31598"></span>7B6E</td>
+<td class="instruction">DEFB $02,$18,$0F</td>
+<td class="comment-1" rowspan="1">Word $75: "OF"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31601"></span>7B71</td>
+<td class="instruction">DEFB $05,$0E,$21,$1D,$1B,$0A</td>
+<td class="comment-1" rowspan="1">Word $76: "EXTRA"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31607"></span>7B77</td>
+<td class="instruction">DEFB $0B,$10,$1B,$0A,$1F,$12,$1D,$1B,$18,$17,$12,$0C</td>
+<td class="comment-1" rowspan="1">Word $77: "GRAVITRONIC"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31619"></span>7B83</td>
+<td class="instruction">DEFB $03,$18,$17,$0E</td>
+<td class="comment-1" rowspan="1">Word $78: "ONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31623"></span>7B87</td>
+<td class="instruction">DEFB $03,$1D,$11,$0E</td>
+<td class="comment-1" rowspan="1">Word $79: "THE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31627"></span>7B8B</td>
+<td class="instruction">DEFB $05,$0F,$12,$1B,$1C,$1D</td>
+<td class="comment-1" rowspan="1">Word $7A: "FIRST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31633"></span>7B91</td>
+<td class="instruction">DEFB $04,$0A,$17,$1D,$12</td>
+<td class="comment-1" rowspan="1">Word $7B: "ANTI"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31638"></span>7B96</td>
+<td class="instruction">DEFB $04,$10,$1B,$0A,$1F</td>
+<td class="comment-1" rowspan="1">Word $7C: "GRAV"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31643"></span>7B9B</td>
+<td class="instruction">DEFB $06,$0D,$1B,$12,$1F,$0E,$1C</td>
+<td class="comment-1" rowspan="1">Word $7D: "DRIVES"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31650"></span>7BA2</td>
+<td class="instruction">DEFB $05,$16,$26,$0A,$17,$22</td>
+<td class="comment-1" rowspan="1">Word $7E: "MANY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31656"></span>7BA8</td>
+<td class="instruction">DEFB $05,$1C,$1D,$12,$15,$15</td>
+<td class="comment-1" rowspan="1">Word $7F: "STILL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31662"></span>7BAE</td>
+<td class="instruction">DEFB $03,$1E,$1C,$0E</td>
+<td class="comment-1" rowspan="1">Word $80: "USE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31666"></span>7BB2</td>
+<td class="instruction">DEFB $03,$0D,$1E,$0E</td>
+<td class="comment-1" rowspan="1">Word $81: "DUE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31670"></span>7BB6</td>
+<td class="instruction">DEFB $0B,$1B,$0E,$15,$12,$0A,$0B,$12,$15,$12,$1D,$22</td>
+<td class="comment-1" rowspan="1">Word $82: "RELIABILITY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31682"></span>7BC2</td>
+<td class="instruction">DEFB $04,$15,$18,$20,$28</td>
+<td class="comment-1" rowspan="1">Word $83: "LOW"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31687"></span>7BC7</td>
+<td class="instruction">DEFB $04,$0C,$18,$1C,$1D</td>
+<td class="comment-1" rowspan="1">Word $84: "COST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31692"></span>7BCC</td>
+<td class="instruction">DEFB $06,$0F,$12,$1D,$1D,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $85: "FITTED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31699"></span>7BD3</td>
+<td class="instruction">DEFB $06,$0D,$1B,$18,$12,$0D,$1C</td>
+<td class="comment-1" rowspan="1">Word $86: "DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31706"></span>7BDA</td>
+<td class="instruction">DEFB $05,$11,$0E,$0A,$1F,$22</td>
+<td class="comment-1" rowspan="1">Word $87: "HEAVY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31712"></span>7BE0</td>
+<td class="instruction">DEFB $04,$0D,$1E,$1D,$22</td>
+<td class="comment-1" rowspan="1">Word $88: "DUTY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31717"></span>7BE5</td>
+<td class="instruction">DEFB $01,$0A</td>
+<td class="comment-1" rowspan="1">Word $89: "A"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31719"></span>7BE7</td>
+<td class="instruction">DEFB $06,$1B,$18,$0B,$1E,$1C,$1D</td>
+<td class="comment-1" rowspan="1">Word $8A: "ROBUST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31726"></span>7BEE</td>
+<td class="instruction">DEFB $04,$0D,$1E,$0A,$15</td>
+<td class="comment-1" rowspan="1">Word $8B: "DUAL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31731"></span>7BF3</td>
+<td class="instruction">DEFB $09,$0C,$11,$0E,$16,$26,$12,$0F,$0A,$21</td>
+<td class="comment-1" rowspan="1">Word $8C: "CHEMIFAX"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31741"></span>7BFD</td>
+<td class="instruction">DEFB $08,$0D,$0E,$1C,$12,$10,$17,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $8D: "DESIGNED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31750"></span>7C06</td>
+<td class="instruction">DEFB $05,$16,$26,$0E,$0E,$1D</td>
+<td class="comment-1" rowspan="1">Word $8E: "MEET"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31756"></span>7C0C</td>
+<td class="instruction">DEFB $08,$0D,$0E,$16,$26,$0A,$17,$0D,$1C</td>
+<td class="comment-1" rowspan="1">Word $8F: "DEMANDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31765"></span>7C15</td>
+<td class="instruction">DEFB $04,$1D,$20,$28,$18</td>
+<td class="comment-1" rowspan="1">Word $90: "TWO"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31770"></span>7C1A</td>
+<td class="instruction">DEFB $09,$1E,$15,$1D,$1B,$0A,$10,$1B,$0A,$1F</td>
+<td class="comment-1" rowspan="1">Word $91: "ULTRAGRAV"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31780"></span>7C24</td>
+<td class="instruction">DEFB $04,$11,$12,$10,$11</td>
+<td class="comment-1" rowspan="1">Word $92: "HIGH"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31785"></span>7C29</td>
+<td class="instruction">DEFB $05,$1C,$11,$18,$1B,$1D</td>
+<td class="comment-1" rowspan="1">Word $93: "SHORT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31791"></span>7C2F</td>
+<td class="instruction">DEFB $04,$15,$12,$0F,$0E</td>
+<td class="comment-1" rowspan="1">Word $94: "LIFE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31796"></span>7C34</td>
+<td class="instruction">DEFB $0A,$1B,$18,$0B,$18,$1D,$1B,$18,$17,$12,$0C</td>
+<td class="comment-1" rowspan="1">Word $95: "ROBOTRONIC"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31807"></span>7C3F</td>
+<td class="instruction">DEFB $04,$17,$0E,$20,$28</td>
+<td class="comment-1" rowspan="1">Word $96: "NEW"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31812"></span>7C44</td>
+<td class="instruction">DEFB $05,$0B,$0E,$12,$17,$10</td>
+<td class="comment-1" rowspan="1">Word $97: "BEING"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31818"></span>7C4A</td>
+<td class="instruction">DEFB $06,$1D,$0E,$1C,$1D,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $98: "TESTED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31825"></span>7C51</td>
+<td class="instruction">DEFB $05,$15,$12,$10,$11,$1D</td>
+<td class="comment-1" rowspan="1">Word $99: "LIGHT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31831"></span>7C57</td>
+<td class="instruction">DEFB $03,$0F,$18,$1B</td>
+<td class="comment-1" rowspan="1">Word $9A: "FOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31835"></span>7C5B</td>
+<td class="instruction">DEFB $04,$0F,$0A,$1C,$1D</td>
+<td class="comment-1" rowspan="1">Word $9B: "FAST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31840"></span>7C60</td>
+<td class="instruction">DEFB $09,$1D,$1B,$12,$18,$0B,$0A,$1D,$12,$0C</td>
+<td class="comment-1" rowspan="1">Word $9C: "TRIOBATIC"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31850"></span>7C6A</td>
+<td class="instruction">DEFB $07,$0C,$22,$0B,$18,$17,$12,$0C</td>
+<td class="comment-1" rowspan="1">Word $9D: "CYBONIC"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31858"></span>7C72</td>
+<td class="instruction">DEFB $08,$0D,$1E,$1B,$0A,$15,$12,$1D,$0E</td>
+<td class="comment-1" rowspan="1">Word $9E: "DURALITE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31867"></span>7C7B</td>
+<td class="instruction">DEFB $04,$17,$18,$17,$0E</td>
+<td class="comment-1" rowspan="1">Word $9F: "NONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31872"></span>7C80</td>
+<td class="instruction">DEFB $08,$1B,$0E,$19,$15,$0A,$0C,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $A0: "REPLACED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31881"></span>7C89</td>
+<td class="instruction">DEFB $05,$20,$28,$11,$0E,$17</td>
+<td class="comment-1" rowspan="1">Word $A1: "WHEN"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31887"></span>7C8F</td>
+<td class="instruction">DEFB $08,$0D,$0A,$16,$26,$0A,$10,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $A2: "DAMAGED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31896"></span>7C98</td>
+<td class="instruction">DEFB $09,$1D,$1B,$12,$0A,$15,$12,$1E,$16,$26</td>
+<td class="comment-1" rowspan="1">Word $A3: "TRIALIUM"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31906"></span>7CA2</td>
+<td class="instruction">DEFB $09,$0C,$11,$1B,$18,$16,$26,$12,$1D,$0E</td>
+<td class="comment-1" rowspan="1">Word $A4: "CHROMITE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31916"></span>7CAC</td>
+<td class="instruction">DEFB $06,$15,$18,$17,$10,$0E,$1B</td>
+<td class="comment-1" rowspan="1">Word $A5: "LONGER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31923"></span>7CB3</td>
+<td class="instruction">DEFB $05,$16,$26,$0A,$0D,$0E</td>
+<td class="comment-1" rowspan="1">Word $A6: "MADE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31929"></span>7CB9</td>
+<td class="instruction">DEFB $03,$18,$15,$0D</td>
+<td class="comment-1" rowspan="1">Word $A7: "OLD"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31933"></span>7CBD</td>
+<td class="instruction">DEFB $08,$19,$15,$0A,$1C,$1D,$0E,$0E,$15</td>
+<td class="comment-1" rowspan="1">Word $A8: "PLASTEEL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31942"></span>7CC6</td>
+<td class="instruction">DEFB $04,$1B,$0A,$16,$26</td>
+<td class="comment-1" rowspan="1">Word $A9: "RAM"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31947"></span>7CCB</td>
+<td class="instruction">DEFB $07,$1C,$11,$12,$0E,$15,$0D,$1C</td>
+<td class="comment-1" rowspan="1">Word $AA: "SHIELDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31955"></span>7CD3</td>
+<td class="instruction">DEFB $07,$19,$1B,$18,$1D,$0E,$0C,$1D</td>
+<td class="comment-1" rowspan="1">Word $AB: "PROTECT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31963"></span>7CDB</td>
+<td class="instruction">DEFB $08,$16,$26,$0E,$16,$26,$18,$1B,$22</td>
+<td class="comment-1" rowspan="1">Word $AC: "MEMORY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31972"></span>7CE4</td>
+<td class="instruction">DEFB $08,$1C,$1D,$1B,$0E,$1C,$1C,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $AD: "STRESSED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31981"></span>7CED</td>
+<td class="instruction">DEFB $06,$15,$1E,$21,$1E,$1B,$22</td>
+<td class="comment-1" rowspan="1">Word $AE: "LUXURY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31988"></span>7CF4</td>
+<td class="instruction">DEFB $05,$19,$1E,$15,$1C,$0E</td>
+<td class="comment-1" rowspan="1">Word $AF: "PULSE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31994"></span>7CFA</td>
+<td class="instruction">DEFB $05,$15,$0A,$1C,$0E,$1B</td>
+<td class="comment-1" rowspan="1">Word $B0: "LASER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32000"></span>7D00</td>
+<td class="instruction">DEFB $0A,$12,$17,$0D,$1E,$1C,$1D,$1B,$12,$0A,$15</td>
+<td class="comment-1" rowspan="1">Word $B1: "INDUSTRIAL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32011"></span>7D0B</td>
+<td class="instruction">DEFB $03,$0A,$17,$0D</td>
+<td class="comment-1" rowspan="1">Word $B2: "AND"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32015"></span>7D0F</td>
+<td class="instruction">DEFB $0D,$0D,$12,$1C,$12,$17,$1D,$0E,$10,$1B,$0A,$1D,$18,$1B</td>
+<td class="comment-1" rowspan="1">Word $B3: "DISINTEGRATOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32029"></span>7D1D</td>
+<td class="instruction">DEFB $06,$0D,$0E,$0A,$0D,$15,$22</td>
+<td class="comment-1" rowspan="1">Word $B4: "DEADLY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32036"></span>7D24</td>
+<td class="instruction">DEFB $0A,$0A,$1E,$1D,$18,$0C,$0A,$17,$17,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $B5: "AUTOCANNON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32047"></span>7D2F</td>
+<td class="instruction">DEFB $06,$10,$12,$15,$15,$0E,$17</td>
+<td class="comment-1" rowspan="1">Word $B6: "GILLEN"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32054"></span>7D36</td>
+<td class="instruction">DEFB $04,$1C,$11,$12,$19</td>
+<td class="comment-1" rowspan="1">Word $B7: "SHIP"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32059"></span>7D3B</td>
+<td class="instruction">DEFB $09,$0D,$12,$1C,$1B,$1E,$19,$1D,$18,$1B</td>
+<td class="comment-1" rowspan="1">Word $B8: "DISRUPTOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32069"></span>7D45</td>
+<td class="instruction">DEFB $06,$1D,$0A,$1B,$10,$0E,$1D</td>
+<td class="comment-1" rowspan="1">Word $B9: "TARGET"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32076"></span>7D4C</td>
+<td class="instruction">DEFB $02,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $BA: "ON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32079"></span>7D4F</td>
+<td class="instruction">DEFB $03,$0A,$15,$15</td>
+<td class="comment-1" rowspan="1">Word $BB: "ALL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32083"></span>7D53</td>
+<td class="instruction">DEFB $05,$1B,$0A,$17,$10,$0E</td>
+<td class="comment-1" rowspan="1">Word $BC: "RANGE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32089"></span>7D59</td>
+<td class="instruction">DEFB $08,$0D,$0E,$1D,$0E,$0C,$1D,$18,$1B</td>
+<td class="comment-1" rowspan="1">Word $BD: "DETECTOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32098"></span>7D62</td>
+<td class="instruction">DEFB $06,$0A,$0C,$1D,$12,$1F,$0E</td>
+<td class="comment-1" rowspan="1">Word $BE: "ACTIVE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32105"></span>7D69</td>
+<td class="instruction">DEFB $06,$15,$0E,$1F,$0E,$15,$1C</td>
+<td class="comment-1" rowspan="1">Word $BF: "LEVELS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32112"></span>7D70</td>
+<td class="instruction">DEFB $03,$1B,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $C0: "RED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32116"></span>7D74</td>
+<td class="instruction">DEFB $09,$18,$1F,$0E,$1B,$0D,$1B,$12,$1F,$0E</td>
+<td class="comment-1" rowspan="1">Word $C1: "OVERDRIVE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32126"></span>7D7E</td>
+<td class="instruction">DEFB $05,$0B,$18,$18,$1C,$1D</td>
+<td class="comment-1" rowspan="1">Word $C2: "BOOST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32132"></span>7D84</td>
+<td class="instruction">DEFB $07,$20,$28,$0E,$12,$10,$11,$1D</td>
+<td class="comment-1" rowspan="1">Word $C3: "WEIGHT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32140"></span>7D8C</td>
+<td class="instruction">DEFB $06,$1D,$11,$1B,$1E,$1C,$1D</td>
+<td class="comment-1" rowspan="1">Word $C4: "THRUST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32147"></span>7D93</td>
+<td class="instruction">DEFB $05,$0F,$1B,$18,$16,$26</td>
+<td class="comment-1" rowspan="1">Word $C5: "FROM"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32153"></span>7D99</td>
+<td class="instruction">DEFB $08,$1D,$11,$1B,$1E,$1C,$1D,$0E,$1B</td>
+<td class="comment-1" rowspan="1">Word $C6: "THRUSTER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32162"></span>7DA2</td>
+<td class="instruction">DEFB $05,$0C,$15,$18,$1C,$0E</td>
+<td class="comment-1" rowspan="1">Word $C7: "CLOSE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32168"></span>7DA8</td>
+<td class="instruction">DEFB $08,$0C,$18,$1B,$0A,$15,$15,$18,$22</td>
+<td class="comment-1" rowspan="1">Word $C8: "CORALLOY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32177"></span>7DB1</td>
+<td class="instruction">DEFB $0B,$1D,$11,$0E,$25,$0C,$12,$1D,$22,$25,$18,$0F</td>
+<td class="comment-1" rowspan="1">Word $C9: "THE CITY OF"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32189"></span>7DBD</td>
+<td class="instruction">DEFB $10,$20,$28,$0E,$15,$15,$25,$0D,$18,$17,$0E,$25,$14,$15,$19,$25</td>
+<td class="comment-1" rowspan="2">Word $CA: "WELL DONE KLP 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32205"></span>7DCD</td>
+<td class="instruction">DEFB $02</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32206"></span>7DCE</td>
+<td class="instruction">DEFB $09,$0B,$1E,$1B,$17,$1D,$25,$18,$1E,$1D</td>
+<td class="comment-1" rowspan="1">Word $CB: "BURNT OUT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32216"></span>7DD8</td>
+<td class="instruction">DEFB $09,$1A,$1E,$0A,$23,$0A,$1D,$1B,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $CC: "QUAZATRON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32226"></span>7DE2</td>
+<td class="instruction">DEFB $09,$0B,$0E,$0E,$0B,$0A,$1D,$1B,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $CD: "BEEBATRON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32236"></span>7DEC</td>
+<td class="instruction">DEFB $09,$0C,$18,$16,$26,$16,$26,$18,$0D,$18</td>
+<td class="comment-1" rowspan="1">Word $CE: "COMMODO"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32246"></span>7DF6</td>
+<td class="instruction">DEFB $0A,$0A,$16,$26,$1C,$1D,$1B,$0A,$0D,$18,$1C</td>
+<td class="comment-1" rowspan="1">Word $CF: "AMSTRADOS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32257"></span>7E01</td>
+<td class="instruction">DEFB $09,$1C,$19,$0E,$0C,$1D,$18,$1B,$18,$17</td>
+<td class="comment-1" rowspan="1">Word $D0: "SPECTORON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32267"></span>7E0B</td>
+<td class="instruction">DEFB $08,$0A,$1D,$0A,$1B,$12,$15,$12,$21</td>
+<td class="comment-1" rowspan="1">Word $D1: "ATARILIX"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32276"></span>7E14</td>
+<td class="instruction">DEFB $07,$0A,$16,$26,$12,$10,$18,$1C</td>
+<td class="comment-1" rowspan="1">Word $D2: "AMIGOS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32284"></span>7E1C</td>
+<td class="instruction">DEFB $06,$12,$0B,$16,$26,$18,$1C</td>
+<td class="comment-1" rowspan="1">Word $D3: "IBMOS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32291"></span>7E23</td>
+<td class="instruction">DEFB $0A,$0C,$18,$16,$26,$19,$15,$0E,$1D,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $D4: "COMPLETED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32302"></span>7E2E</td>
+<td class="instruction">DEFB $01,$25</td>
+<td class="comment-1" rowspan="1">Word $D5: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32304"></span>7E30</td>
+<td class="instruction">DEFB $02,$07,$00</td>
+<td class="comment-1" rowspan="1">Word $D6: "70"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32307"></span>7E33</td>
+<td class="instruction">DEFB $02,$09,$00</td>
+<td class="comment-1" rowspan="1">Word $D7: "90"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32310"></span>7E36</td>
+<td class="instruction">DEFB $0A,$19,$1B,$0E,$1C,$1C,$25,$0F,$12,$1B,$0E</td>
+<td class="comment-1" rowspan="1">Word $D8: "PRESS FIRE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32321"></span>7E41</td>
+<td class="instruction">DEFB $05,$01,$00,$67,$05,$00</td>
+<td class="comment-1" rowspan="1">Word $D9: "10-50"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32327"></span>7E47</td>
+<td class="instruction">DEFB $05,$1C,$0C,$18,$1B,$0E</td>
+<td class="comment-1" rowspan="1">Word $DA: "SCORE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32333"></span>7E4D</td>
+<td class="instruction">DEFB $07,$0C,$15,$0E,$0A,$1B,$0E,$0D</td>
+<td class="comment-1" rowspan="1">Word $DB: "CLEARED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32341"></span>7E55</td>
+<td class="instruction">DEFB $03,$19,$1D,$1C</td>
+<td class="comment-1" rowspan="1">Word $DC: "PTS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32345"></span>7E59</td>
+<td class="instruction">DEFB $05,$15,$0E,$1F,$0E,$15</td>
+<td class="comment-1" rowspan="1">Word $DD: "LEVEL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32351"></span>7E5F</td>
+<td class="instruction">DEFB $03,$05,$00,$00</td>
+<td class="comment-1" rowspan="1">Word $DE: "500"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32355"></span>7E63</td>
+<td class="instruction">DEFB $04,$02,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">Word $DF: "2000"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32360"></span>7E68</td>
+<td class="instruction">DEFB $05,$1C,$1D,$0A,$1B,$1D</td>
+<td class="comment-1" rowspan="1">Word $E0: "START"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32366"></span>7E6E</td>
+<td class="instruction">DEFB $28,$12,$17,$19,$1E,$1D,$25,$22,$18,$1E,$1B,$25,$12,$17,$12,$1D</td>
+<td class="comment-1" rowspan="3">Word $E1: "INPUT YOUR INITIALS / WITH MOVE AND FIRE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32382"></span>7E7E</td>
+<td class="instruction">DEFB $12,$0A,$15,$1C,$FF,$20,$28,$12,$1D,$11,$25,$16,$26,$18,$1F,$0E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32398"></span>7E8E</td>
+<td class="instruction">DEFB $25,$0A,$17,$0D,$25,$0F,$12,$1B,$0E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32407"></span>7E97</td>
+<td class="instruction">DEFB $04,$0C,$12,$1D,$22</td>
+<td class="comment-1" rowspan="1">Word $E2: "CITY"</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30508.html">772C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30656">Map</a></td>
+<td class="next">
+Next: <a href="32512.html">7F00</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

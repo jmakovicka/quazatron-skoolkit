@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at C265</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49762.html">C262</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49765">Map</a></td>
+<td class="next">
+Next: <a href="49836.html">C2AC</a>
+</td>
+</tr>
+</table>
+<div class="description">C265: Insert entity into Z-sorted isometric sprite render list</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Inserts an 8-byte sprite record (<a href="44800.html#44982">AFB6</a>) into the painter's-algorithm Z-sorted list at A320.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49765"></span>C265</td>
+<td class="instruction">LD HL,$A320</td>
+<td class="comment-1" rowspan="1">Scan $A320 Z-sorted render list to insert 8-byte sprite record in ascending depth order</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49768"></span>C268</td>
+<td class="instruction">LD DE,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49771"></span>C26B</td>
+<td class="instruction">LD A,(<a href="44800.html#44982">$AFB6</a>)</td>
+<td class="comment-1" rowspan="1">Load A from 8-byte Z-sorted sprite staging record (depth key at $AFB6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49774"></span>C26E</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49775"></span>C26F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49776"></span>C270</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49778"></span>C272</td>
+<td class="instruction">JR NZ,<a href="49765.html#49794">$C282</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49780"></span>C274</td>
+<td class="instruction">LD (<a href="44800.html#44990">$AFBE</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Z-sort insertion scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49783"></span>C277</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49784"></span>C278</td>
+<td class="instruction">LD (<a href="44800.html#44992">$AFC0</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current tail pointer of $A320 Z-sorted render list (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49787"></span>C27B</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49789"></span>C27D</td>
+<td class="instruction">LD HL,(<a href="44800.html#44990">$AFBE</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Z-sort insertion scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49792"></span>C280</td>
+<td class="instruction">JR <a href="49765.html#49826">$C2A2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49794"></span>C282</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49795"></span>C283</td>
+<td class="instruction">JR NC,<a href="49765.html#49800">$C288</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49797"></span>C285</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49798"></span>C286</td>
+<td class="instruction">JR <a href="49765.html#49775">$C26F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49800"></span>C288</td>
+<td class="instruction">LD DE,(<a href="44800.html#44992">$AFC0</a>)</td>
+<td class="comment-1" rowspan="1">Load DE from current tail pointer of $A320 Z-sorted render list (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49804"></span>C28C</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49805"></span>C28D</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49806"></span>C28E</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49807"></span>C28F</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49809"></span>C291</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49810"></span>C292</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49811"></span>C293</td>
+<td class="instruction">LD HL,(<a href="44800.html#44992">$AFC0</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current tail pointer of $A320 Z-sorted render list (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49814"></span>C296</td>
+<td class="instruction">LD DE,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49817"></span>C299</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49818"></span>C29A</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49819"></span>C29B</td>
+<td class="instruction">LD (<a href="44800.html#44992">$AFC0</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current tail pointer of $A320 Z-sorted render list (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49822"></span>C29E</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49823"></span>C29F</td>
+<td class="instruction">LDDR</td>
+<td class="comment-1" rowspan="1">Shift remaining Z-sorted records right with LDDR to open an 8-byte slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49825"></span>C2A1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49826"></span>C2A2</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49827"></span>C2A3</td>
+<td class="instruction">LD HL,<a href="44800.html#44982">$AFB6</a></td>
+<td class="comment-1" rowspan="1">Point HL at 8-byte Z-sorted sprite staging record (depth key at $AFB6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49830"></span>C2A6</td>
+<td class="instruction">LD BC,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49833"></span>C2A9</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49835"></span>C2AB</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49762.html">C262</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49765">Map</a></td>
+<td class="next">
+Next: <a href="49836.html">C2AC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

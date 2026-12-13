@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CE9D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52857.html">CE79</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52893">Map</a></td>
+<td class="next">
+Next: <a href="52914.html">CEB2</a>
+</td>
+</tr>
+</table>
+<div class="description">CE9D: Display Grapple status banner ('DEADLOCK', 'FAILED', 'COMPLETE')</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Prints a Grapple result banner from CEB3 and pauses briefly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52893"></span>CE9D</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52894"></span>CE9E</td>
+<td class="instruction">LD (<a href="52914.html">$CEB2</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple status banner index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52897"></span>CEA1</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52899"></span>CEA3</td>
+<td class="instruction">LD HL,$CEB3</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52902"></span>CEA6</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52903"></span>CEA7</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52904"></span>CEA8</td>
+<td class="instruction">CALL <a href="46574.html">$B5EE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46574.html">B5EE</a> to display status word A in bottom-left HUD bar</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52907"></span>CEAB</td>
+<td class="instruction">LD A,(<a href="52914.html">$CEB2</a>)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple status banner index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52910"></span>CEAE</td>
+<td class="instruction">CALL <a href="46825.html">$B6E9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46825.html">B6E9</a> to timed delay loop (with early fire-button skip)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52913"></span>CEB1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52857.html">CE79</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52893">Map</a></td>
+<td class="next">
+Next: <a href="52914.html">CEB2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

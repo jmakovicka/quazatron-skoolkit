@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Graphics &amp; sprites</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="skoolkit.css" />
+</head>
+<body class="Graphics">
+<table class="header">
+<tr>
+<td class="logo"><a href="index.html"><img alt="Quazatron" src="images/logo.png" /></a></td>
+<td class="page-header">Graphics &amp; sprites</td>
+</tr>
+</table>
+<p>Quazatron stores its visual assets in three distinct formats: raw 8&times;8
+character/tile bitmaps (<a href="asm/28153.html">6DF9</a>), screen-layout tile strings (<a href="asm/27077.html">69C5</a>), and
+Steve Turner's compact <strong>vertical strip-encoded sprite format</strong>
+(<a href="asm/38403.html">9603</a> and <a href="asm/41987.html">A403</a>) plotted by the self-modifying blitter at <a href="asm/45181.html">B07D</a>.</p>
+
+<h2>Strip-encoded sprite format (<a href="asm/45181.html">B07D</a>)</h2>
+<p>Every architectural tile (<a href="asm/38403.html">9603</a>) and entity sprite (<a href="asm/41987.html">A403</a>) begins with a
+1-byte <code>strip_count</code>, followed by <code>strip_count</code> vertical
+8-pixel-wide strips. Each strip starts with a 3-byte header:</p>
+<ul>
+<li><strong>Byte 0</strong>: Signed horizontal pixel offset from sprite origin.</li>
+<li><strong>Byte 1</strong>: Signed vertical pixel offset from sprite origin.</li>
+<li><strong>Byte 2</strong>: Mode &amp; height — bit 7 set = <code>AND</code> mask
+(<code>CPL; AND (HL)</code>, clears ink bits to bright paper); bit 6 set =
+<code>COPY</code> overwrite; both clear = <code>OR</code> draw (sets black ink
+bits); bits 0–5 = strip height in pixel rows (1–63).</li>
+<li><strong>Next <em>height</em> bytes</strong>: Raw 8-pixel bitmap rows.</li>
+</ul>
+
+<h2>Loading screen &amp; tape-loading briefing dossier (4000 <a href="asm/32512.html">7F00</a>)</h2>
+<p>While loading the main machine-code blocks from tape, the loader at 8500
+renders three briefing dossier pages from <a href="asm/32512.html">7F00</a>–84FF onto green paper using
+the game's custom font (<a href="asm/28153.html">6DF9</a>). Once gameplay starts, 8080–95FF is
+reclaimed as the isometric offscreen backbuffer.</p>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Briefing page 1" src="images/gfx_brief1.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Briefing page 2" src="images/gfx_brief2.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Page 1 ($7F00): The Planet Quartech</td>
+<td class="" colspan="1" rowspan="1">Page 2 ($813D): Grapple Device</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Briefing page 3" src="images/gfx_brief3.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Loading screen (KLP 2 dossier)" src="images/gfx_loading.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Page 3 ($82D5): KLP 2 Alias Klepto (reconstructed)</td>
+<td class="" colspan="1" rowspan="1">Actual RAM screen at $4000-$5AFF</td>
+</tr>
+</table>
+
+<h2>Bottom HUD status panel (<a href="asm/27077.html#27091">69D3</a>, <a href="asm/47275.html">B8AB</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="HUD status panel" src="images/gfx_hud.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">5-row red HUD panel showing mode bar, status icons, target droid ID and 6-digit BCD score</td>
+</tr>
+</table>
+
+<h2>KLP 2 ('Klepto') sprite variants (<a href="asm/41987.html">A403</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="KLP-2 Klepto sprites" src="images/gfx_klp2.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">KLP 2 chassis and weapon configurations (sprites #0, #1, #2, #3 and #7)</td>
+</tr>
+</table>
+
+<h2>Isometric architectural tile set (<a href="asm/38403.html">9603</a>–9BFF)</h2>
+<p>All 46 strip-encoded AND-mask tiles used by <a href="asm/48696.html">BE38</a> to render floors, four
+interchangeable wall styles, ramps, lift pads, computer terminals, energy
+rechargers, barriers, and overhanging circuit edges (shown in left/right pairs):</p>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Quazatron tiles sheet" src="images/gfx_tiles_sheet.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Complete 46-tile isometric architectural set ($9603-$9BFF)</td>
+</tr>
+</table>
+
+<h2>Entity, droid, weapon, explosion &amp; icon sprites (<a href="asm/41987.html">A403</a>–<a href="asm/42180.html#44799">AEFF</a>)</h2>
+<p>All strip-encoded OR/AND sprites from <a href="asm/41987.html">A403</a>–<a href="asm/42180.html#44799">AEFF</a>: KLP 2 variants,
+rotating turrets, antennae/thrusters, angled laser bolts, component icons,
+enemy droid upper/lower shells (leaving the centre blank for the 2-char
+designation stamp), teleport starbursts, twin lasers, lightning arcs, plasma
+orbs, 7-frame explosions, and hover shadows:</p>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Quazatron sprites sheet" src="images/gfx_sprites_sheet.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Complete entity, droid, weapon and explosion sprite sheet ($A403-$AEFF)</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

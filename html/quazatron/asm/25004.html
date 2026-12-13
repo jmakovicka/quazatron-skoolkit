@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at 61AC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+</td>
+<td class="up">Up: <a href="../maps/all.html#25004">Map</a></td>
+<td class="next">
+Next: <a href="25029.html">61C5</a>
+</td>
+</tr>
+</table>
+<div class="description">61AC: Master data pointer directory</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Eleven 16-bit pointers used throughout the game code to locate all major data tables: city level maps, UI tile strings, droid designations, droid component loadouts, lift tables, map schematic coordinates, component stats, custom font bitmaps, compressed encyclopedia sentences, and sound effects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25004"></span>61AC</td>
+<td class="instruction">DEFW <a href="25029.html">$61C5</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="25029.html">61C5</a> (8 isometric city level maps, 2048 bytes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25006"></span>61AE</td>
+<td class="instruction">DEFW <a href="27077.html">$69C5</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="27077.html">69C5</a> (HUD, border, and logo tile strings)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25008"></span>61B0</td>
+<td class="instruction">DEFW <a href="27582.html">$6BBE</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="27582.html">6BBE</a> (33 droid class 2-character designations)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25010"></span>61B2</td>
+<td class="instruction">DEFW <a href="27648.html">$6C00</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="27648.html">6C00</a> (34 droid component loadout definitions)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25012"></span>61B4</td>
+<td class="instruction">DEFW <a href="27784.html">$6C88</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="27784.html">6C88</a> (21 inter-level lift connections)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25014"></span>61B6</td>
+<td class="instruction">DEFW <a href="27911.html">$6D07</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="27911.html">6D07</a> (8 level map schematic entries)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25016"></span>61B8</td>
+<td class="instruction">DEFW <a href="27952.html">$6D30</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="27952.html">6D30</a> (8 lift shaft schematic entries)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25018"></span>61BA</td>
+<td class="instruction">DEFW <a href="27993.html">$6D59</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="27993.html">6D59</a> (40 droid component stat records)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25020"></span>61BC</td>
+<td class="instruction">DEFW <a href="28153.html">$6DF9</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="28153.html">6DF9</a> (184 8x8 custom font &amp; UI tile bitmaps)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25022"></span>61BE</td>
+<td class="instruction">DEFW <a href="29625.html">$73B9</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="29625.html">73B9</a> (159 word-indexed encyclopedia &amp; game messages)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25024"></span>61C0</td>
+<td class="instruction">DEFW <a href="30508.html">$772C</a></td>
+<td class="comment-1" rowspan="1">Pointer to <a href="30508.html">772C</a> (16 beeper sound effect definitions)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+</td>
+<td class="up">Up: <a href="../maps/all.html#25004">Map</a></td>
+<td class="next">
+Next: <a href="25029.html">61C5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

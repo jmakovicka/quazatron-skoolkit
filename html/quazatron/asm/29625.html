@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Text at 73B9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28153.html">6DF9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29625">Map</a></td>
+<td class="next">
+Next: <a href="30508.html">772C</a>
+</td>
+</tr>
+</table>
+<div class="description">73B9: Compressed word-indexed encyclopedia and game messages</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+159 length-prefixed token strings (referenced via <a href="25004.html#25022">61BE</a> and printed by <a href="45669.html">B265</a>). Each token byte indexes (1-based) into the 226-entry custom-encoded word dictionary at <a href="30656.html">77C0</a>, while token 45 inserts a line break. See the <a href="../TextEncoding.html">Fonts &amp; Text Encoding page</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29625"></span>73B9</td>
+<td class="instruction">DEFB $05,$28,$29,$3A,$13,$10</td>
+<td class="comment-1" rowspan="1">Msg $01: "PREPARE TO ENGAGE / SECURITY DEVICE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29631"></span>73BF</td>
+<td class="instruction">DEFB $03,$36,$37,$35</td>
+<td class="comment-1" rowspan="1">Msg $02: "LOCKED IN COMBAT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29635"></span>73C3</td>
+<td class="instruction">DEFB $03,$2E,$38,$39</td>
+<td class="comment-1" rowspan="1">Msg $03: "SELECT REQUIRED PARTS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29639"></span>73C7</td>
+<td class="instruction">DEFB $03,$0D,$46,$47</td>
+<td class="comment-1" rowspan="1">Msg $04: "DROID DATA DISPLAY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29643"></span>73CB</td>
+<td class="instruction">DEFB $02,$49,$4A</td>
+<td class="comment-1" rowspan="1">Msg $05: "LINEAR MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29646"></span>73CE</td>
+<td class="instruction">DEFB $03,$4B,$4F,$61</td>
+<td class="comment-1" rowspan="1">Msg $06: "POWER REQ 10 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29650"></span>73D2</td>
+<td class="instruction">DEFB $03,$4C,$54,$62</td>
+<td class="comment-1" rowspan="1">Msg $07: "THRUST... 60 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29654"></span>73D6</td>
+<td class="instruction">DEFB $07,$63,$21,$64,$45,$65,$66,$67</td>
+<td class="comment-1" rowspan="1">Msg $08: "STANDARD DRIVE UNIT / WEAK BUT RELIABLE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29662"></span>73DE</td>
+<td class="instruction">DEFB $02,$49,$68</td>
+<td class="comment-1" rowspan="1">Msg $09: "LINEAR MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29665"></span>73E1</td>
+<td class="instruction">DEFB $03,$4B,$4F,$61</td>
+<td class="comment-1" rowspan="1">Msg $0A: "POWER REQ 10 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29669"></span>73E5</td>
+<td class="instruction">DEFB $03,$4C,$D6,$62</td>
+<td class="comment-1" rowspan="1">Msg $0B: "THRUST... 70 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29673"></span>73E9</td>
+<td class="instruction">DEFB $0C,$69,$6A,$6B,$45,$6C,$6D,$6E,$6F,$45,$37,$22,$38</td>
+<td class="comment-1" rowspan="1">Msg $0C: "IMPROVED LOAD CAPACITY / ACHIEVED WITH NO INCREASE / IN POWER REQUIRED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29686"></span>73F6</td>
+<td class="instruction">DEFB $02,$49,$70</td>
+<td class="comment-1" rowspan="1">Msg $0D: "LINEAR MK 3"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29689"></span>73F9</td>
+<td class="instruction">DEFB $03,$4B,$50,$61</td>
+<td class="comment-1" rowspan="1">Msg $0E: "POWER REQ 20 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29693"></span>73FD</td>
+<td class="instruction">DEFB $03,$4C,$55,$62</td>
+<td class="comment-1" rowspan="1">Msg $0F: "THRUST... 80 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29697"></span>7401</td>
+<td class="instruction">DEFB $0E,$71,$72,$68,$64,$45,$69,$6A,$73,$74,$75,$45,$76,$22,$38</td>
+<td class="comment-1" rowspan="1">Msg $10: "AN OVERDRIVEN MK 2 UNIT / IMPROVED LOAD AT EXPENSE OF / EXTRA POWER REQUIRED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29712"></span>7410</td>
+<td class="instruction">DEFB $02,$77,$4A</td>
+<td class="comment-1" rowspan="1">Msg $11: "GRAVITRONIC MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29715"></span>7413</td>
+<td class="instruction">DEFB $03,$4B,$51,$61</td>
+<td class="comment-1" rowspan="1">Msg $12: "POWER REQ 30 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29719"></span>7417</td>
+<td class="instruction">DEFB $03,$4C,$D7,$62</td>
+<td class="comment-1" rowspan="1">Msg $13: "THRUST... 90 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29723"></span>741B</td>
+<td class="instruction">DEFB $10,$78,$75,$79,$7A,$7B,$7C,$45,$7D,$7E,$7F,$37,$80,$45,$81,$29</td>
+<td class="comment-1" rowspan="2">Msg $14: "ONE OF THE FIRST ANTI GRAV / DRIVES MANY STILL IN USE / DUE TO RELIABILITY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29739"></span>742B</td>
+<td class="instruction">DEFB $82</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29740"></span>742C</td>
+<td class="instruction">DEFB $02,$77,$68</td>
+<td class="comment-1" rowspan="1">Msg $15: "GRAVITRONIC MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29743"></span>742F</td>
+<td class="instruction">DEFB $03,$4B,$51,$61</td>
+<td class="comment-1" rowspan="1">Msg $16: "POWER REQ 30 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29747"></span>7433</td>
+<td class="instruction">DEFB $03,$4C,$56,$62</td>
+<td class="comment-1" rowspan="1">Msg $17: "THRUST... 100 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29751"></span>7437</td>
+<td class="instruction">DEFB $0F,$69,$7B,$7C,$21,$45,$79,$63,$83,$84,$45,$21,$85,$29,$83,$86</td>
+<td class="comment-1" rowspan="1">Msg $18: "IMPROVED ANTI GRAV DRIVE / THE STANDARD LOW COST / DRIVE FITTED TO LOW DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29767"></span>7447</td>
+<td class="instruction">DEFB $02,$87,$88</td>
+<td class="comment-1" rowspan="1">Msg $19: "HEAVY DUTY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29770"></span>744A</td>
+<td class="instruction">DEFB $03,$4B,$55,$61</td>
+<td class="comment-1" rowspan="1">Msg $1A: "POWER REQ 80 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29774"></span>744E</td>
+<td class="instruction">DEFB $03,$4C,$57,$62</td>
+<td class="comment-1" rowspan="1">Msg $1B: "THRUST... 120 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29778"></span>7452</td>
+<td class="instruction">DEFB $0E,$89,$8A,$21,$64,$79,$45,$63,$14,$21,$85,$45,$29,$14,$86</td>
+<td class="comment-1" rowspan="1">Msg $1C: "A ROBUST DRIVE UNIT THE / STANDARD BATTLE DRIVE FITTED / TO BATTLE DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29793"></span>7461</td>
+<td class="instruction">DEFB $02,$8B,$49</td>
+<td class="comment-1" rowspan="1">Msg $1D: "DUAL LINEAR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29796"></span>7464</td>
+<td class="instruction">DEFB $03,$4B,$5B,$61</td>
+<td class="comment-1" rowspan="1">Msg $1E: "POWER REQ 160 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29800"></span>7468</td>
+<td class="instruction">DEFB $03,$4C,$58,$62</td>
+<td class="comment-1" rowspan="1">Msg $1F: "THRUST... 130 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29804"></span>746C</td>
+<td class="instruction">DEFB $0E,$8D,$29,$8E,$8F,$45,$75,$87,$24,$86,$45,$6D,$90,$49,$7D</td>
+<td class="comment-1" rowspan="1">Msg $20: "DESIGNED TO MEET DEMANDS / OF HEAVY CHASSIS DROIDS / WITH TWO LINEAR DRIVES"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29819"></span>747B</td>
+<td class="instruction">DEFB $01,$91</td>
+<td class="comment-1" rowspan="1">Msg $21: "ULTRAGRAV"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29821"></span>747D</td>
+<td class="instruction">DEFB $03,$4B,$5C,$61</td>
+<td class="comment-1" rowspan="1">Msg $22: "POWER REQ 180 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29825"></span>7481</td>
+<td class="instruction">DEFB $03,$4C,$5A,$62</td>
+<td class="comment-1" rowspan="1">Msg $23: "THRUST... 150 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29829"></span>7485</td>
+<td class="instruction">DEFB $0A,$85,$29,$2E,$86,$45,$89,$92,$84,$21,$64</td>
+<td class="comment-1" rowspan="1">Msg $24: "FITTED TO SELECT DROIDS / A HIGH COST DRIVE UNIT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29840"></span>7490</td>
+<td class="instruction">DEFB $02,$8C,$4A</td>
+<td class="comment-1" rowspan="1">Msg $25: "CHEMIFAX MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29843"></span>7493</td>
+<td class="instruction">DEFB $03,$4D,$50,$61</td>
+<td class="comment-1" rowspan="1">Msg $26: "MAX POWER 20 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29847"></span>7497</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $27: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29851"></span>749B</td>
+<td class="instruction">DEFB $0C,$83,$84,$67,$22,$45,$64,$85,$29,$93,$94,$45,$86</td>
+<td class="comment-1" rowspan="1">Msg $28: "LOW COST RELIABLE POWER / UNIT FITTED TO SHORT LIFE / DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29864"></span>74A8</td>
+<td class="instruction">DEFB $02,$8C,$68</td>
+<td class="comment-1" rowspan="1">Msg $29: "CHEMIFAX MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29867"></span>74AB</td>
+<td class="instruction">DEFB $03,$4D,$52,$61</td>
+<td class="comment-1" rowspan="1">Msg $2A: "MAX POWER 40 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29871"></span>74AF</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $2B: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29875"></span>74B3</td>
+<td class="instruction">DEFB $09,$69,$22,$64,$6D,$45,$6F,$37,$22,$6B</td>
+<td class="comment-1" rowspan="1">Msg $2C: "IMPROVED POWER UNIT WITH / INCREASE IN POWER CAPACITY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29885"></span>74BD</td>
+<td class="instruction">DEFB $02,$95,$4A</td>
+<td class="comment-1" rowspan="1">Msg $2D: "ROBOTRONIC MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29888"></span>74C0</td>
+<td class="instruction">DEFB $03,$4D,$54,$61</td>
+<td class="comment-1" rowspan="1">Msg $2E: "MAX POWER 60 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29892"></span>74C4</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $2F: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29896"></span>74C8</td>
+<td class="instruction">DEFB $06,$7A,$63,$0D,$22,$45,$64</td>
+<td class="comment-1" rowspan="1">Msg $30: "FIRST STANDARD DROID POWER / UNIT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29903"></span>74CF</td>
+<td class="instruction">DEFB $02,$95,$68</td>
+<td class="comment-1" rowspan="1">Msg $31: "ROBOTRONIC MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29906"></span>74D2</td>
+<td class="instruction">DEFB $03,$4D,$56,$61</td>
+<td class="comment-1" rowspan="1">Msg $32: "MAX POWER 100 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29910"></span>74D6</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $33: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29914"></span>74DA</td>
+<td class="instruction">DEFB $0C,$69,$22,$64,$45,$85,$29,$86,$6D,$92,$45,$22,$8F</td>
+<td class="comment-1" rowspan="1">Msg $34: "IMPROVED POWER UNIT / FITTED TO DROIDS WITH HIGH / POWER DEMANDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29927"></span>74E7</td>
+<td class="instruction">DEFB $02,$95,$70</td>
+<td class="comment-1" rowspan="1">Msg $35: "ROBOTRONIC MK 3"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29930"></span>74EA</td>
+<td class="instruction">DEFB $03,$4D,$5B,$61</td>
+<td class="comment-1" rowspan="1">Msg $36: "MAX POWER 160 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29934"></span>74EE</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $37: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29938"></span>74F2</td>
+<td class="instruction">DEFB $0D,$89,$96,$22,$64,$7F,$45,$97,$98,$45,$99,$9A,$9B,$86</td>
+<td class="comment-1" rowspan="1">Msg $38: "A NEW POWER UNIT STILL / BEING TESTED / LIGHT FOR FAST DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29952"></span>7500</td>
+<td class="instruction">DEFB $01,$9C</td>
+<td class="comment-1" rowspan="1">Msg $39: "TRIOBATIC"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29954"></span>7502</td>
+<td class="instruction">DEFB $03,$4D,$5E,$61</td>
+<td class="comment-1" rowspan="1">Msg $3A: "MAX POWER 240 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29958"></span>7506</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $3B: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29962"></span>750A</td>
+<td class="instruction">DEFB $08,$87,$88,$22,$64,$9A,$45,$14,$80</td>
+<td class="comment-1" rowspan="1">Msg $3C: "HEAVY DUTY POWER UNIT FOR / BATTLE USE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29971"></span>7513</td>
+<td class="instruction">DEFB $02,$9D,$4A</td>
+<td class="comment-1" rowspan="1">Msg $3D: "CYBONIC MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29974"></span>7516</td>
+<td class="instruction">DEFB $03,$4D,$5F,$61</td>
+<td class="comment-1" rowspan="1">Msg $3E: "MAX POWER 320 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29978"></span>751A</td>
+<td class="instruction">DEFB $03,$4E,$51,$62</td>
+<td class="comment-1" rowspan="1">Msg $3F: "WEIGHT... 30 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29982"></span>751E</td>
+<td class="instruction">DEFB $0B,$92,$1C,$22,$64,$45,$8D,$9A,$87,$22,$45,$8F</td>
+<td class="comment-1" rowspan="1">Msg $40: "HIGH CLASS POWER UNIT / DESIGNED FOR HEAVY POWER / DEMANDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29994"></span>752A</td>
+<td class="instruction">DEFB $02,$9D,$68</td>
+<td class="comment-1" rowspan="1">Msg $41: "CYBONIC MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="29997"></span>752D</td>
+<td class="instruction">DEFB $03,$4D,$60,$61</td>
+<td class="comment-1" rowspan="1">Msg $42: "MAX POWER 400 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30001"></span>7531</td>
+<td class="instruction">DEFB $03,$4E,$52,$62</td>
+<td class="comment-1" rowspan="1">Msg $43: "WEIGHT... 40 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30005"></span>7535</td>
+<td class="instruction">DEFB $0D,$8A,$92,$84,$87,$45,$88,$22,$64,$85,$29,$45,$2E,$86</td>
+<td class="comment-1" rowspan="1">Msg $44: "ROBUST HIGH COST HEAVY / DUTY POWER UNIT FITTED TO / SELECT DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30019"></span>7543</td>
+<td class="instruction">DEFB $01,$9E</td>
+<td class="comment-1" rowspan="1">Msg $45: "DURALITE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30021"></span>7545</td>
+<td class="instruction">DEFB $02,$4B,$9F</td>
+<td class="comment-1" rowspan="1">Msg $46: "POWER REQ NONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30024"></span>7548</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $47: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30028"></span>754C</td>
+<td class="instruction">DEFB $07,$83,$84,$24,$45,$A0,$A1,$A2</td>
+<td class="comment-1" rowspan="1">Msg $48: "LOW COST CHASSIS / REPLACED WHEN DAMAGED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30036"></span>7554</td>
+<td class="instruction">DEFB $02,$A3,$4A</td>
+<td class="comment-1" rowspan="1">Msg $49: "TRIALIUM MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30039"></span>7557</td>
+<td class="instruction">DEFB $02,$4B,$9F</td>
+<td class="comment-1" rowspan="1">Msg $4A: "POWER REQ NONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30042"></span>755A</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $4B: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30046"></span>755E</td>
+<td class="instruction">DEFB $0F,$83,$1C,$24,$85,$45,$29,$83,$1C,$86,$97,$45,$A0,$6D,$68,$64</td>
+<td class="comment-1" rowspan="1">Msg $4C: "LOW CLASS CHASSIS FITTED / TO LOW CLASS DROIDS BEING / REPLACED WITH MK 2 UNIT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30062"></span>756E</td>
+<td class="instruction">DEFB $02,$A3,$68</td>
+<td class="comment-1" rowspan="1">Msg $4D: "TRIALIUM MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30065"></span>7571</td>
+<td class="instruction">DEFB $03,$4B,$4F,$61</td>
+<td class="comment-1" rowspan="1">Msg $4E: "POWER REQ 10 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30069"></span>7575</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $4F: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30073"></span>7579</td>
+<td class="instruction">DEFB $08,$8A,$83,$1C,$24,$45,$6D,$69,$94</td>
+<td class="comment-1" rowspan="1">Msg $50: "ROBUST LOW CLASS CHASSIS / WITH IMPROVED LIFE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30082"></span>7582</td>
+<td class="instruction">DEFB $01,$A4</td>
+<td class="comment-1" rowspan="1">Msg $51: "CHROMITE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30084"></span>7584</td>
+<td class="instruction">DEFB $03,$4B,$50,$61</td>
+<td class="comment-1" rowspan="1">Msg $52: "POWER REQ 20 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30088"></span>7588</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $53: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30092"></span>758C</td>
+<td class="instruction">DEFB $0E,$92,$84,$24,$6E,$45,$A5,$A6,$7F,$37,$45,$80,$6D,$A7,$86</td>
+<td class="comment-1" rowspan="1">Msg $54: "HIGH COST CHASSIS NO / LONGER MADE STILL IN / USE WITH OLD DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30107"></span>759B</td>
+<td class="instruction">DEFB $01,$A8</td>
+<td class="comment-1" rowspan="1">Msg $55: "PLASTEEL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30109"></span>759D</td>
+<td class="instruction">DEFB $03,$4B,$51,$61</td>
+<td class="comment-1" rowspan="1">Msg $56: "POWER REQ 30 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30113"></span>75A1</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $57: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30117"></span>75A5</td>
+<td class="instruction">DEFB $0F,$89,$96,$24,$6D,$A9,$45,$AA,$85,$29,$AB,$45,$AC,$75,$15,$86</td>
+<td class="comment-1" rowspan="1">Msg $58: "A NEW CHASSIS WITH RAM / SHIELDS FITTED TO PROTECT / MEMORY OF LOGIC DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30133"></span>75B5</td>
+<td class="instruction">DEFB $02,$AD,$A8</td>
+<td class="comment-1" rowspan="1">Msg $59: "STRESSED PLASTEEL"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30136"></span>75B8</td>
+<td class="instruction">DEFB $03,$4B,$52,$61</td>
+<td class="comment-1" rowspan="1">Msg $5A: "POWER REQ 40 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30140"></span>75BC</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $5B: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30144"></span>75C0</td>
+<td class="instruction">DEFB $0C,$89,$87,$88,$14,$45,$24,$85,$29,$83,$45,$14,$86</td>
+<td class="comment-1" rowspan="1">Msg $5C: "A HEAVY DUTY BATTLE / CHASSIS FITTED TO LOW / BATTLE DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30157"></span>75CD</td>
+<td class="instruction">DEFB $02,$C8,$4A</td>
+<td class="comment-1" rowspan="1">Msg $5D: "CORALLOY MK 1"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30160"></span>75D0</td>
+<td class="instruction">DEFB $03,$4B,$53,$61</td>
+<td class="comment-1" rowspan="1">Msg $5E: "POWER REQ 50 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30164"></span>75D4</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $5F: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30168"></span>75D8</td>
+<td class="instruction">DEFB $05,$89,$8A,$92,$1C,$24</td>
+<td class="comment-1" rowspan="1">Msg $60: "A ROBUST HIGH CLASS CHASSIS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30174"></span>75DE</td>
+<td class="instruction">DEFB $02,$C8,$68</td>
+<td class="comment-1" rowspan="1">Msg $61: "CORALLOY MK 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30177"></span>75E1</td>
+<td class="instruction">DEFB $03,$4B,$55,$61</td>
+<td class="comment-1" rowspan="1">Msg $62: "POWER REQ 80 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30181"></span>75E5</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $63: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30185"></span>75E9</td>
+<td class="instruction">DEFB $08,$AE,$8A,$24,$45,$85,$29,$2E,$86</td>
+<td class="comment-1" rowspan="1">Msg $64: "LUXURY ROBUST CHASSIS / FITTED TO SELECT DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30194"></span>75F2</td>
+<td class="instruction">DEFB $01,$9F</td>
+<td class="comment-1" rowspan="1">Msg $65: "NONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30196"></span>75F4</td>
+<td class="instruction">DEFB $01,$11</td>
+<td class="comment-1" rowspan="1">Msg $66: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30198"></span>75F6</td>
+<td class="instruction">DEFB $01,$11</td>
+<td class="comment-1" rowspan="1">Msg $67: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30200"></span>75F8</td>
+<td class="instruction">DEFB $01,$11</td>
+<td class="comment-1" rowspan="1">Msg $68: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30202"></span>75FA</td>
+<td class="instruction">DEFB $02,$AF,$B0</td>
+<td class="comment-1" rowspan="1">Msg $69: "PULSE LASER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30205"></span>75FD</td>
+<td class="instruction">DEFB $03,$4B,$4F,$61</td>
+<td class="comment-1" rowspan="1">Msg $6A: "POWER REQ 10 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30209"></span>7601</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $6B: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30213"></span>7605</td>
+<td class="instruction">DEFB $0A,$63,$B0,$9A,$45,$7B,$0D,$B2,$B1,$45,$80</td>
+<td class="comment-1" rowspan="1">Msg $6C: "STANDARD LASER FOR / ANTI DROID AND INDUSTRIAL / USE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30224"></span>7610</td>
+<td class="instruction">DEFB $02,$8B,$B0</td>
+<td class="comment-1" rowspan="1">Msg $6D: "DUAL LASER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30227"></span>7613</td>
+<td class="instruction">DEFB $03,$4B,$50,$61</td>
+<td class="comment-1" rowspan="1">Msg $6E: "POWER REQ 20 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30231"></span>7617</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $6F: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30235"></span>761B</td>
+<td class="instruction">DEFB $0F,$87,$88,$23,$9A,$45,$7B,$0D,$80,$85,$29,$45,$83,$1C,$14,$86</td>
+<td class="comment-1" rowspan="1">Msg $70: "HEAVY DUTY WEAPON FOR / ANTI DROID USE FITTED TO / LOW CLASS BATTLE DROIDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30251"></span>762B</td>
+<td class="instruction">DEFB $01,$B3</td>
+<td class="comment-1" rowspan="1">Msg $71: "DISINTEGRATOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30253"></span>762D</td>
+<td class="instruction">DEFB $03,$4B,$51,$61</td>
+<td class="comment-1" rowspan="1">Msg $72: "POWER REQ 30 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30257"></span>7631</td>
+<td class="instruction">DEFB $03,$4E,$51,$62</td>
+<td class="comment-1" rowspan="1">Msg $73: "WEIGHT... 30 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30261"></span>7635</td>
+<td class="instruction">DEFB $0B,$76,$87,$88,$23,$45,$B4,$6D,$92,$22,$45,$8F</td>
+<td class="comment-1" rowspan="1">Msg $74: "EXTRA HEAVY DUTY WEAPON / DEADLY WITH HIGH POWER / DEMANDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30273"></span>7641</td>
+<td class="instruction">DEFB $01,$B5</td>
+<td class="comment-1" rowspan="1">Msg $75: "AUTOCANNON"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30275"></span>7643</td>
+<td class="instruction">DEFB $03,$4B,$53,$61</td>
+<td class="comment-1" rowspan="1">Msg $76: "POWER REQ 50 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30279"></span>7647</td>
+<td class="instruction">DEFB $03,$4E,$55,$62</td>
+<td class="comment-1" rowspan="1">Msg $77: "WEIGHT... 80 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30283"></span>764B</td>
+<td class="instruction">DEFB $0E,$79,$B6,$B5,$45,$8D,$9A,$B7,$29,$B7,$45,$35,$87,$66,$B4</td>
+<td class="comment-1" rowspan="1">Msg $78: "THE GILLEN AUTOCANNON / DESIGNED FOR SHIP TO SHIP / COMBAT HEAVY BUT DEADLY"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30298"></span>765A</td>
+<td class="instruction">DEFB $01,$B8</td>
+<td class="comment-1" rowspan="1">Msg $79: "DISRUPTOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30300"></span>765C</td>
+<td class="instruction">DEFB $03,$4B,$55,$61</td>
+<td class="comment-1" rowspan="1">Msg $7A: "POWER REQ 80 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30304"></span>7660</td>
+<td class="instruction">DEFB $03,$4E,$53,$62</td>
+<td class="comment-1" rowspan="1">Msg $7B: "WEIGHT... 50 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30308"></span>7664</td>
+<td class="instruction">DEFB $0D,$92,$1C,$23,$8D,$45,$29,$B9,$BA,$BB,$86,$45,$37,$BC</td>
+<td class="comment-1" rowspan="1">Msg $7C: "HIGH CLASS WEAPON DESIGNED / TO TARGET ON ALL DROIDS / IN RANGE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30322"></span>7672</td>
+<td class="instruction">DEFB $01,$9F</td>
+<td class="comment-1" rowspan="1">Msg $7D: "NONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30324"></span>7674</td>
+<td class="instruction">DEFB $01,$11</td>
+<td class="comment-1" rowspan="1">Msg $7E: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30326"></span>7676</td>
+<td class="instruction">DEFB $01,$11</td>
+<td class="comment-1" rowspan="1">Msg $7F: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30328"></span>7678</td>
+<td class="instruction">DEFB $01,$11</td>
+<td class="comment-1" rowspan="1">Msg $80: " "</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30330"></span>767A</td>
+<td class="instruction">DEFB $01,$BD</td>
+<td class="comment-1" rowspan="1">Msg $81: "DETECTOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30332"></span>767C</td>
+<td class="instruction">DEFB $02,$4B,$9F</td>
+<td class="comment-1" rowspan="1">Msg $82: "POWER REQ NONE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30335"></span>767F</td>
+<td class="instruction">DEFB $03,$4E,$4F,$62</td>
+<td class="comment-1" rowspan="1">Msg $83: "WEIGHT... 10 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30339"></span>7683</td>
+<td class="instruction">DEFB $0C,$85,$29,$13,$45,$86,$29,$47,$45,$BE,$BF,$37,$C0</td>
+<td class="comment-1" rowspan="1">Msg $84: "FITTED TO SECURITY / DROIDS TO DISPLAY / ACTIVE LEVELS IN RED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30352"></span>7690</td>
+<td class="instruction">DEFB $01,$C1</td>
+<td class="comment-1" rowspan="1">Msg $85: "OVERDRIVE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30354"></span>7692</td>
+<td class="instruction">DEFB $03,$4B,$55,$61</td>
+<td class="comment-1" rowspan="1">Msg $86: "POWER REQ 80 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30358"></span>7696</td>
+<td class="instruction">DEFB $03,$4C,$52,$62</td>
+<td class="comment-1" rowspan="1">Msg $87: "THRUST... 40 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30362"></span>769A</td>
+<td class="instruction">DEFB $08,$8D,$29,$6F,$45,$6A,$75,$21,$64</td>
+<td class="comment-1" rowspan="1">Msg $88: "DESIGNED TO INCREASE / LOAD OF DRIVE UNIT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30371"></span>76A3</td>
+<td class="instruction">DEFB $02,$22,$C2</td>
+<td class="comment-1" rowspan="1">Msg $89: "POWER BOOST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30374"></span>76A6</td>
+<td class="instruction">DEFB $03,$4D,$55,$61</td>
+<td class="comment-1" rowspan="1">Msg $8A: "MAX POWER 80 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30378"></span>76AA</td>
+<td class="instruction">DEFB $03,$4E,$53,$62</td>
+<td class="comment-1" rowspan="1">Msg $8B: "WEIGHT... 50 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30382"></span>76AE</td>
+<td class="instruction">DEFB $0F,$69,$22,$6B,$45,$6C,$B2,$76,$C3,$45,$6E,$6A,$81,$29,$76,$C4</td>
+<td class="comment-1" rowspan="1">Msg $8C: "IMPROVED POWER CAPACITY / ACHIEVED AND EXTRA WEIGHT / NO LOAD DUE TO EXTRA THRUST"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30398"></span>76BE</td>
+<td class="instruction">DEFB $02,$B0,$AA</td>
+<td class="comment-1" rowspan="1">Msg $8D: "LASER SHIELDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30401"></span>76C1</td>
+<td class="instruction">DEFB $03,$4B,$55,$61</td>
+<td class="comment-1" rowspan="1">Msg $8E: "POWER REQ 80 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30405"></span>76C5</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $8F: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30409"></span>76C9</td>
+<td class="instruction">DEFB $0B,$8D,$29,$AB,$45,$C5,$B0,$35,$45,$92,$22,$8F</td>
+<td class="comment-1" rowspan="1">Msg $90: "DESIGNED TO PROTECT / FROM LASER COMBAT / HIGH POWER DEMANDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30421"></span>76D5</td>
+<td class="instruction">DEFB $02,$B8,$AA</td>
+<td class="comment-1" rowspan="1">Msg $91: "DISRUPTOR SHIELDS"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30424"></span>76D8</td>
+<td class="instruction">DEFB $03,$4B,$5B,$61</td>
+<td class="comment-1" rowspan="1">Msg $92: "POWER REQ 160 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30428"></span>76DC</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $93: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30432"></span>76E0</td>
+<td class="instruction">DEFB $0D,$85,$29,$14,$B2,$45,$92,$1C,$86,$29,$45,$AB,$C5,$B8</td>
+<td class="comment-1" rowspan="1">Msg $94: "FITTED TO BATTLE AND / HIGH CLASS DROIDS TO / PROTECT FROM DISRUPTOR"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30446"></span>76EE</td>
+<td class="instruction">DEFB $02,$A9,$C6</td>
+<td class="comment-1" rowspan="1">Msg $95: "RAM THRUSTER"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30449"></span>76F1</td>
+<td class="instruction">DEFB $03,$4B,$5B,$61</td>
+<td class="comment-1" rowspan="1">Msg $96: "POWER REQ 160 K"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30453"></span>76F5</td>
+<td class="instruction">DEFB $03,$4E,$50,$62</td>
+<td class="comment-1" rowspan="1">Msg $97: "WEIGHT... 20 E"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30457"></span>76F9</td>
+<td class="instruction">DEFB $09,$85,$9A,$7B,$0D,$80,$45,$37,$C7,$35</td>
+<td class="comment-1" rowspan="1">Msg $98: "FITTED FOR ANTI DROID USE / IN CLOSE COMBAT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30467"></span>7703</td>
+<td class="instruction">DEFB $06,$28,$29,$48,$29,$45,$C9</td>
+<td class="comment-1" rowspan="1">Msg $99: "PREPARE TO TRANSPORT TO / THE CITY OF"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30474"></span>770A</td>
+<td class="instruction">DEFB $03,$13,$64,$27</td>
+<td class="comment-1" rowspan="1">Msg $9A: "SECURITY UNIT INTERFACED"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30478"></span>770E</td>
+<td class="instruction">DEFB $03,$27,$39,$CB</td>
+<td class="comment-1" rowspan="1">Msg $9B: "INTERFACED PARTS BURNT OUT"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30482"></span>7712</td>
+<td class="instruction">DEFB $02,$92,$DA</td>
+<td class="comment-1" rowspan="1">Msg $9C: "HIGH SCORE"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30485"></span>7715</td>
+<td class="instruction">DEFB $01,$CA</td>
+<td class="comment-1" rowspan="1">Msg $9D: "WELL DONE KLP 2"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30487"></span>7717</td>
+<td class="instruction">DEFB $12,$86,$DB,$D9,$DC,$45,$DD,$D4,$DE,$DC,$45,$E2,$D4,$DF,$DC,$45</td>
+<td class="comment-1" rowspan="2">Msg $9E: "DROIDS CLEARED 10-50 PTS / LEVEL COMPLETED 500 PTS / CITY COMPLETED 2000 PTS / PRESS FIRE TO START"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30503"></span>7727</td>
+<td class="instruction">DEFB $D8,$29,$E0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30506"></span>772A</td>
+<td class="instruction">DEFB $01,$E1</td>
+<td class="comment-1" rowspan="1">Msg $9F: "INPUT YOUR INITIALS / WITH MOVE AND FIRE"</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28153.html">6DF9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29625">Map</a></td>
+<td class="next">
+Next: <a href="30508.html">772C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

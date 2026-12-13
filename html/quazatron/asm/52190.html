@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CBDE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52178.html">CBD2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52190">Map</a></td>
+<td class="next">
+Next: <a href="52206.html">CBEE</a>
+</td>
+</tr>
+</table>
+<div class="description">CBDE: Plot single Grapple tile glyph at screen address DE</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Plots glyph A at DE via <a href="45563.html">B1FB</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52190"></span>CBDE</td>
+<td class="instruction">LD HL,$CEC1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52193"></span>CBE1</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52194"></span>CBE2</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52195"></span>CBE3</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52198"></span>CBE6</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52199"></span>CBE7</td>
+<td class="instruction">CALL <a href="52847.html">$CE6F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52847.html">CE6F</a> to convert Grapple board Y coordinate D to character row (D &gt;&gt; 3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52202"></span>CBEA</td>
+<td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52205"></span>CBED</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52178.html">CBD2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52190">Map</a></td>
+<td class="next">
+Next: <a href="52206.html">CBEE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

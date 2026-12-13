@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B795</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46973.html">B77D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46997">Map</a></td>
+<td class="next">
+Next: <a href="47032.html">B7B8</a>
+</td>
+</tr>
+</table>
+<div class="description">B795: Unpack BCD score and draw on HUD panel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Unpacks the 3-byte BCD score (<a href="45061.html#45136">B050</a>) into 6 font digits at <a href="45061.html#45140">B054</a> and prints them at 50B8.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46997"></span>B795</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Unpack 3 BCD score bytes into 6 font digits at $B054-$B059 via RLD</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46999"></span>B797</td>
+<td class="instruction">LD HL,<a href="45061.html#45136">$B050</a></td>
+<td class="comment-1" rowspan="1">Point HL at current score (3-byte packed BCD, 6 digits)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47002"></span>B79A</td>
+<td class="instruction">LD DE,<a href="45061.html#45140">$B054</a></td>
+<td class="comment-1" rowspan="1">Point DE at 6-digit unpacked HUD score characters ($B054-$B059)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47005"></span>B79D</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47006"></span>B79E</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47008"></span>B7A0</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47009"></span>B7A1</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47010"></span>B7A2</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47012"></span>B7A4</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47013"></span>B7A5</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47015"></span>B7A7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47016"></span>B7A8</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47017"></span>B7A9</td>
+<td class="instruction">DJNZ <a href="46997.html#47005">$B79D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47019"></span>B7AB</td>
+<td class="instruction">LD HL,<a href="45061.html#45139">$B053</a></td>
+<td class="comment-1" rowspan="1">Point HL at length byte (6) of unpacked HUD score string</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47022"></span>B7AE</td>
+<td class="instruction">LD DE,$50B8</td>
+<td class="comment-1" rowspan="1">Point DE at HUD 6-digit score display ($50B8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47025"></span>B7B1</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47028"></span>B7B4</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47030"></span>B7B6</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47031"></span>B7B7</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46973.html">B77D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46997">Map</a></td>
+<td class="next">
+Next: <a href="47032.html">B7B8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

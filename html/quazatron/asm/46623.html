@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B61F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46614.html">B616</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46623">Map</a></td>
+<td class="next">
+Next: <a href="46731.html">B68B</a>
+</td>
+</tr>
+</table>
+<div class="description">B61F: Read active keyboard or joystick controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Polls the selected control method (<a href="44800.html#44996">AFC4</a>: 1=Keyboard, 2=Cursor/AGF, 3=Sinclair, 4=Kempston port 1F), computes signed directional deltas (<a href="44800.html#45005">AFCD</a>/<a href="44800.html#45006">AFCE</a>) and edge-triggered fire (<a href="44800.html#45002">AFCA</a>), and calls the disabled hex monitor <a href="45812.html">B2F4</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46623"></span>
+<div class="comments">
+<div class="paragraph">
+Poll either the 5 keyboard/joystick port entries (modes 1-3) or Kempston port $1F (mode 4), storing raw 0/1 flags in $AFC6-$AFCA.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46623"></span>B61F</td>
+<td class="instruction">LD HL,(<a href="44800.html#45003">$AFCB</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pointer to active input device scan table (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46626"></span>B622</td>
+<td class="instruction">LD DE,<a href="44800.html#44998">$AFC6</a></td>
+<td class="comment-1" rowspan="1">Point DE at raw input state: Up/Left/Right/Down/Fire ($AFC6-$AFCA)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46629"></span>B625</td>
+<td class="instruction">LD A,(<a href="44800.html#44996">$AFC4</a>)</td>
+<td class="comment-1" rowspan="1">Load A from selected input device (1=Keys, 2=Cursor, 3=Sinclair, 4=Kempston)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46632"></span>B628</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="1">If control device == 4, branch to Kempston port $1F reader at $B645</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46634"></span>B62A</td>
+<td class="instruction">JR Z,<a href="46623.html#46661">$B645</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46636"></span>B62C</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46637"></span>B62D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46638"></span>B62E</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46639"></span>B62F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46640"></span>B630</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read keyboard/joystick port in BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46642"></span>B632</td>
+<td class="instruction">OR (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46643"></span>B633</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46645"></span>B635</td>
+<td class="instruction">JR Z,<a href="46623.html#46651">$B63B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46647"></span>B637</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46649"></span>B639</td>
+<td class="instruction">JR <a href="46623.html#46652">$B63C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46651"></span>B63B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46652"></span>B63C</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46653"></span>B63D</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46654"></span>B63E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46655"></span>B63F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46656"></span>B640</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46657"></span>B641</td>
+<td class="instruction">JR NZ,<a href="46623.html#46636">$B62C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46659"></span>B643</td>
+<td class="instruction">JR <a href="46623.html#46682">$B65A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46661"></span>B645</td>
+<td class="instruction">LD BC,$001F</td>
+<td class="comment-1" rowspan="1">Select I/O port $001F (Kempston joystick (port $1F))</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46664"></span>B648</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read Kempston joystick (port $1F)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46666"></span>B64A</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46667"></span>B64B</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46668"></span>B64C</td>
+<td class="instruction">AND B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46669"></span>B64D</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46671"></span>B64F</td>
+<td class="instruction">JR Z,<a href="46623.html#46675">$B653</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46673"></span>B651</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46675"></span>B653</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46676"></span>B654</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46677"></span>B655</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46678"></span>B656</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46679"></span>B657</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46680"></span>B658</td>
+<td class="instruction">JR NZ,<a href="46623.html#46668">$B64C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46682"></span>
+<div class="comments">
+<div class="paragraph">
+Convert raw directional flags into signed deltas ($AFCD horizontal, $AFCE vertical) and edge-detect the Fire button so held fire triggers only once in $AFCA.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46682"></span>B65A</td>
+<td class="instruction">LD A,(<a href="44800.html#45000">$AFC8</a>)</td>
+<td class="comment-1" rowspan="1">Load A from raw input state: Left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46685"></span>B65D</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46686"></span>B65E</td>
+<td class="instruction">LD A,(<a href="44800.html#45001">$AFC9</a>)</td>
+<td class="comment-1" rowspan="1">Load A from raw input state: Right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46689"></span>B661</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46690"></span>B662</td>
+<td class="instruction">LD (<a href="44800.html#45005">$AFCD</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46693"></span>B665</td>
+<td class="instruction">LD A,(<a href="44800.html#44998">$AFC6</a>)</td>
+<td class="comment-1" rowspan="1">Load A from raw input state: Up/Left/Right/Down/Fire ($AFC6-$AFCA)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46696"></span>B668</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46697"></span>B669</td>
+<td class="instruction">LD A,(<a href="44800.html#44999">$AFC7</a>)</td>
+<td class="comment-1" rowspan="1">Load A from raw input state: Down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46700"></span>B66C</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46701"></span>B66D</td>
+<td class="instruction">LD (<a href="44800.html#45006">$AFCE</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46704"></span>B670</td>
+<td class="instruction">LD A,(<a href="44800.html#44997">$AFC5</a>)</td>
+<td class="comment-1" rowspan="1">Edge-detect Fire so holding Fire only triggers $AFCA on the first frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46707"></span>B673</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46708"></span>B674</td>
+<td class="instruction">LD A,(<a href="44800.html#45002">$AFCA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46711"></span>B677</td>
+<td class="instruction">LD (<a href="44800.html#44997">$AFC5</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in previous-frame fire button state (for edge detection)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46714"></span>B67A</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46715"></span>B67B</td>
+<td class="instruction">JR Z,<a href="46623.html#46727">$B687</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46717"></span>B67D</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46718"></span>B67E</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46719"></span>B67F</td>
+<td class="instruction">JR Z,<a href="46623.html#46727">$B687</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46721"></span>B681</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46722"></span>B682</td>
+<td class="instruction">LD (<a href="44800.html#45002">$AFCA</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46725"></span>B685</td>
+<td class="instruction">JR <a href="46623.html#46727">$B687</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46727"></span>B687</td>
+<td class="instruction">CALL <a href="45812.html">$B2F4</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45812.html">B2F4</a> to run hidden developer hex memory monitor (disabled by RET at $B303)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46730"></span>B68A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46614.html">B616</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46623">Map</a></td>
+<td class="next">
+Next: <a href="46731.html">B68B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

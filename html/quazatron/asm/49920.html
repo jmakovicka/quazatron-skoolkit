@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at C300</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49836.html">C2AC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49920">Map</a></td>
+<td class="next">
+Next: <a href="50479.html">C52F</a>
+</td>
+</tr>
+</table>
+<div class="description">C300: Update entity 3D movement, ramp height and wall collision</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+3D isometric physics engine handling velocity, map bounds, ramp slope elevation, and wall/cliff collisions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49920"></span>
+<div class="comments">
+<div class="paragraph">
+Apply velocity ($AF7B, $AF7C) to world coordinates ($AF78, $AF79), test 16x16 map boundaries, and handle ramp height interpolation and cliff/wall collisions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49920"></span>C300</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49921"></span>C301</td>
+<td class="instruction">LD (<a href="44800.html#44983">$AFB7</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49924"></span>C304</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49927"></span>C307</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49929"></span>C309</td>
+<td class="instruction">JR Z,<a href="49920.html#49935">$C30F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49931"></span>C30B</td>
+<td class="instruction">CP $30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49933"></span>C30D</td>
+<td class="instruction">JR NC,<a href="49920.html#49942">$C316</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49935"></span>C30F</td>
+<td class="instruction">LD A,(<a href="44800.html#44843">$AF2B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49938"></span>C312</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49939"></span>C313</td>
+<td class="instruction">JP NZ,<a href="50487.html#50758">$C646</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49942"></span>C316</td>
+<td class="instruction">LD A,(<a href="44800.html#44922">$AF7A</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity ramp/knockback state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49945"></span>C319</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49946"></span>C31A</td>
+<td class="instruction">JP NZ,<a href="49920.html#50257">$C451</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49949"></span>C31D</td>
+<td class="instruction">LD A,(<a href="44800.html#44923">$AF7B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49952"></span>C320</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49953"></span>C321</td>
+<td class="instruction">LD A,(<a href="44800.html#44924">$AF7C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49956"></span>C324</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49957"></span>C325</td>
+<td class="instruction">LD D,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49958"></span>C326</td>
+<td class="instruction">LD A,(<a href="44800.html#44920">$AF78</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49961"></span>C329</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49962"></span>C32A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49963"></span>C32B</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49964"></span>C32C</td>
+<td class="instruction">SBC A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49965"></span>C32D</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49966"></span>C32E</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49968"></span>C330</td>
+<td class="instruction">LD L,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49969"></span>C331</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49970"></span>C332</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49971"></span>C333</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49972"></span>C334</td>
+<td class="instruction">JR Z,<a href="49920.html#49997">$C34D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49974"></span>C336</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49977"></span>C339</td>
+<td class="instruction">CP $15</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49979"></span>C33B</td>
+<td class="instruction">JR C,<a href="49920.html#49989">$C345</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49981"></span>C33D</td>
+<td class="instruction">CP $50</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49983"></span>C33F</td>
+<td class="instruction">JP C,<a href="50487.html#50699">$C60B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49986"></span>C342</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49987"></span>C343</td>
+<td class="instruction">JR <a href="49920.html#49992">$C348</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49989"></span>C345</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49990"></span>C346</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49992"></span>C348</td>
+<td class="instruction">LD (<a href="44800.html#44924">$AF7C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49995"></span>C34B</td>
+<td class="instruction">JR <a href="49920.html#49998">$C34E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49997"></span>C34D</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49998"></span>C34E</td>
+<td class="instruction">LD C,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49999"></span>C34F</td>
+<td class="instruction">LD A,(<a href="44800.html#44919">$AF77</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50002"></span>C352</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50003"></span>C353</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50004"></span>C354</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50005"></span>C355</td>
+<td class="instruction">SBC A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50006"></span>C356</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50007"></span>C357</td>
+<td class="instruction">LD L,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50008"></span>C358</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50009"></span>C359</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50010"></span>C35A</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50011"></span>C35B</td>
+<td class="instruction">JR Z,<a href="49920.html#50036">$C374</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50013"></span>C35D</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50016"></span>C360</td>
+<td class="instruction">CP $15</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50018"></span>C362</td>
+<td class="instruction">JR C,<a href="49920.html#50028">$C36C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50020"></span>C364</td>
+<td class="instruction">CP $50</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50022"></span>C366</td>
+<td class="instruction">JP C,<a href="50487.html#50699">$C60B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50025"></span>C369</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50026"></span>C36A</td>
+<td class="instruction">JR <a href="49920.html#50031">$C36F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50028"></span>C36C</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50029"></span>C36D</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50031"></span>C36F</td>
+<td class="instruction">LD (<a href="44800.html#44923">$AF7B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50034"></span>C372</td>
+<td class="instruction">JR <a href="49920.html#50037">$C375</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50036"></span>C374</td>
+<td class="instruction">LD D,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50037"></span>C375</td>
+<td class="instruction">LD A,(<a href="44800.html#44923">$AF7B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50040"></span>C378</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50041"></span>C379</td>
+<td class="instruction">LD A,(<a href="44800.html#44924">$AF7C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50044"></span>C37C</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50045"></span>C37D</td>
+<td class="instruction">LD A,(<a href="44800.html#44983">$AFB7</a>)</td>
+<td class="comment-1" rowspan="1">Load A from physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50048"></span>C380</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50049"></span>C381</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50050"></span>C382</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50051"></span>C383</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50053"></span>C385</td>
+<td class="instruction">JR C,<a href="49920.html#50059">$C38B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50055"></span>C387</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50056"></span>C388</td>
+<td class="instruction">OR $20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50058"></span>C38A</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50059"></span>C38B</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50060"></span>C38C</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50061"></span>C38D</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50063"></span>C38F</td>
+<td class="instruction">JR C,<a href="49920.html#50069">$C395</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50065"></span>C391</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50066"></span>C392</td>
+<td class="instruction">OR $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50068"></span>C394</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50069"></span>C395</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50070"></span>C396</td>
+<td class="instruction">LD (<a href="44800.html#44983">$AFB7</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50073"></span>C399</td>
+<td class="instruction">CALL <a href="50872.html">$C6B8</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50872.html">C6B8</a> to read level map tile byte at world coordinates (D, E)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50076"></span>C39C</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50077"></span>C39D</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50080"></span>C3A0</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50082"></span>C3A2</td>
+<td class="instruction">JR Z,<a href="49920.html#50101">$C3B5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50084"></span>C3A4</td>
+<td class="instruction">CP $21</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50086"></span>C3A6</td>
+<td class="instruction">JR C,<a href="49920.html#50105">$C3B9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50088"></span>C3A8</td>
+<td class="instruction">LD A,(<a href="44800.html#44921">$AF79</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50091"></span>C3AB</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50093"></span>C3AD</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50095"></span>C3AF</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50096"></span>C3B0</td>
+<td class="instruction">JP C,<a href="50487.html#50706">$C612</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50099"></span>C3B3</td>
+<td class="instruction">JR <a href="49920.html#50201">$C419</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50101"></span>C3B5</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50102"></span>C3B6</td>
+<td class="instruction">LD (<a href="44800.html#44950">$AF96</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in map tile byte currently beneath KLP 2</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50105"></span>C3B9</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50106"></span>C3BA</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50108"></span>C3BC</td>
+<td class="instruction">JR Z,<a href="49920.html#50116">$C3C4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50110"></span>C3BE</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50112"></span>C3C0</td>
+<td class="instruction">JR Z,<a href="49920.html#50151">$C3E7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50114"></span>C3C2</td>
+<td class="instruction">JR <a href="49920.html#50181">$C405</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50116"></span>C3C4</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50117"></span>C3C5</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50118"></span>C3C6</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50120"></span>C3C8</td>
+<td class="instruction">SUB $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50122"></span>C3CA</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50123"></span>C3CB</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50124"></span>C3CC</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50127"></span>C3CF</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50129"></span>C3D1</td>
+<td class="instruction">JR NZ,<a href="49920.html#50181">$C405</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50131"></span>C3D3</td>
+<td class="instruction">LD A,(<a href="44800.html#44923">$AF7B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50134"></span>C3D6</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50135"></span>C3D7</td>
+<td class="instruction">JR Z,<a href="49920.html#50141">$C3DD</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50137"></span>C3D9</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50139"></span>C3DB</td>
+<td class="instruction">JR C,<a href="49920.html#50145">$C3E1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50141"></span>C3DD</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50142"></span>C3DE</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50143"></span>C3DF</td>
+<td class="instruction">JR <a href="49920.html#50146">$C3E2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50145"></span>C3E1</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50146"></span>C3E2</td>
+<td class="instruction">LD (<a href="44800.html#44923">$AF7B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50149"></span>C3E5</td>
+<td class="instruction">JR <a href="49920.html#50181">$C405</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50151"></span>C3E7</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50152"></span>C3E8</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50153"></span>C3E9</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50155"></span>C3EB</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50157"></span>C3ED</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50158"></span>C3EE</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50159"></span>C3EF</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50162"></span>C3F2</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50164"></span>C3F4</td>
+<td class="instruction">JR NZ,<a href="49920.html#50181">$C405</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50166"></span>C3F6</td>
+<td class="instruction">LD A,(<a href="44800.html#44924">$AF7C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50169"></span>C3F9</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50171"></span>C3FB</td>
+<td class="instruction">JR C,<a href="49920.html#50176">$C400</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50173"></span>C3FD</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50174"></span>C3FE</td>
+<td class="instruction">JR Z,<a href="49920.html#50178">$C402</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50176"></span>C400</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50177"></span>C401</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50178"></span>C402</td>
+<td class="instruction">LD (<a href="44800.html#44924">$AF7C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity Y velocity</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50181"></span>C405</td>
+<td class="instruction">LD A,(<a href="44800.html#44921">$AF79</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50184"></span>C408</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50185"></span>C409</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50187"></span>C40B</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50189"></span>C40D</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50190"></span>C40E</td>
+<td class="instruction">CP $09</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50192"></span>C410</td>
+<td class="instruction">JR NC,<a href="49920.html#50212">$C424</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50194"></span>C412</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50195"></span>C413</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50197"></span>C415</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50198"></span>C416</td>
+<td class="instruction">LD (<a href="44800.html#44921">$AF79</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50201"></span>C419</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50202"></span>C41A</td>
+<td class="instruction">LD (<a href="44800.html#44919">$AF77</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50205"></span>C41D</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50206"></span>C41E</td>
+<td class="instruction">LD (<a href="44800.html#44920">$AF78</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50209"></span>C421</td>
+<td class="instruction">JP <a href="49920.html#50346">$C4AA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50212"></span>C424</td>
+<td class="instruction">LD A,(<a href="44800.html#44921">$AF79</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50215"></span>C427</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50217"></span>C429</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50218"></span>C42A</td>
+<td class="instruction">JP C,<a href="50487.html#50655">$C5DF</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50221"></span>C42D</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50222"></span>C42E</td>
+<td class="instruction">LD (<a href="44800.html#44919">$AF77</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50225"></span>C431</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50226"></span>C432</td>
+<td class="instruction">LD (<a href="44800.html#44920">$AF78</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50229"></span>C435</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50232"></span>C438</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50234"></span>C43A</td>
+<td class="instruction">JR Z,<a href="49920.html#50246">$C446</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50236"></span>C43C</td>
+<td class="instruction">LD A,(<a href="44800.html#44921">$AF79</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50239"></span>C43F</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50241"></span>C441</td>
+<td class="instruction">JP C,<a href="50487.html#50655">$C5DF</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50244"></span>C444</td>
+<td class="instruction">JR <a href="49920.html#50256">$C450</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50246"></span>C446</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50248"></span>C448</td>
+<td class="instruction">LD (<a href="44800.html#44965">$AFA5</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 movement/collision status flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50251"></span>C44B</td>
+<td class="instruction">LD A,$0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50253"></span>C44D</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request SFX #15 (lift descending step tone) via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50256"></span>C450</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50257"></span>C451</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50258"></span>C452</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50260"></span>C454</td>
+<td class="instruction">JR NC,<a href="49920.html#50265">$C459</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50262"></span>C456</td>
+<td class="instruction">LD (<a href="44800.html#44922">$AF7A</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity ramp/knockback state</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50265"></span>C459</td>
+<td class="instruction">LD A,(<a href="44800.html#44919">$AF77</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50268"></span>C45C</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50269"></span>C45D</td>
+<td class="instruction">LD A,(<a href="44800.html#44920">$AF78</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50272"></span>C460</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50273"></span>C461</td>
+<td class="instruction">CALL <a href="50872.html">$C6B8</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50872.html">C6B8</a> to read level map tile byte at world coordinates (D, E)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50276"></span>C464</td>
+<td class="instruction">LD A,(<a href="44800.html#44922">$AF7A</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity ramp/knockback state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50279"></span>C467</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50280"></span>C468</td>
+<td class="instruction">LD A,(<a href="44800.html#44976">$AFB0</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current tile elevation * 8 (pixels)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50283"></span>C46B</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50284"></span>C46C</td>
+<td class="instruction">LD A,(<a href="44800.html#44921">$AF79</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50287"></span>C46F</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50288"></span>C470</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50290"></span>C472</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50291"></span>C473</td>
+<td class="instruction">JR C,<a href="49920.html#50319">$C48F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50293"></span>C475</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50294"></span>C476</td>
+<td class="instruction">JR C,<a href="49920.html#50319">$C48F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50296"></span>C478</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50297"></span>C479</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50298"></span>C47A</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50300"></span>C47C</td>
+<td class="instruction">OR E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50301"></span>C47D</td>
+<td class="instruction">LD (<a href="44800.html#44921">$AF79</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50304"></span>C480</td>
+<td class="instruction">LD A,(<a href="44800.html#44926">$AF7E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity facing / animation speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50307"></span>C483</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50308"></span>C484</td>
+<td class="instruction">JR Z,<a href="49920.html#50312">$C488</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50310"></span>C486</td>
+<td class="instruction">JR NC,<a href="49920.html#50314">$C48A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50312"></span>C488</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50314"></span>C48A</td>
+<td class="instruction">LD (<a href="44800.html#44926">$AF7E</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity facing / animation speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50317"></span>C48D</td>
+<td class="instruction">JR <a href="49920.html#50346">$C4AA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50319"></span>C48F</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50321"></span>C491</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request SFX #10 (disruptor weapon fire) via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50324"></span>C494</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50325"></span>C495</td>
+<td class="instruction">LD (<a href="44800.html#44922">$AF7A</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity ramp/knockback state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50328"></span>C498</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50329"></span>C499</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50331"></span>C49B</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50332"></span>C49C</td>
+<td class="instruction">LD (<a href="44800.html#44921">$AF79</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50335"></span>C49F</td>
+<td class="instruction">LD A,(<a href="44800.html#44926">$AF7E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity facing / animation speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50338"></span>C4A2</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50340"></span>C4A4</td>
+<td class="instruction">JR NZ,<a href="49920.html#50346">$C4AA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50342"></span>C4A6</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50343"></span>C4A7</td>
+<td class="instruction">LD (<a href="44800.html#44926">$AF7E</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity facing / animation speed</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50346"></span>C4AA</td>
+<td class="instruction">LD A,(<a href="44800.html#44923">$AF7B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50349"></span>C4AD</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50350"></span>C4AE</td>
+<td class="instruction">LD A,(<a href="44800.html#44924">$AF7C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50353"></span>C4B1</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50354"></span>C4B2</td>
+<td class="instruction">LD A,(<a href="44800.html#44918">$AF76</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50357"></span>C4B5</td>
+<td class="instruction">CP $21</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50359"></span>C4B7</td>
+<td class="instruction">JR C,<a href="50487.html">$C537</a></td>
+<td class="comment-1" rowspan="1">If carry, jump to <a href="50487.html">C537</a> (handle enemy droid patrol, wall turning and weapon firing)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50361"></span>C4B9</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50363"></span>C4BB</td>
+<td class="instruction">JP NZ,<a href="50487.html#50750">$C63E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50366"></span>C4BE</td>
+<td class="instruction">LD A,(<a href="44800.html#45005">$AFCD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50369"></span>C4C1</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50370"></span>C4C2</td>
+<td class="instruction">JR NZ,<a href="49920.html#50384">$C4D0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50372"></span>C4C4</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50373"></span>C4C5</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50375"></span>C4C7</td>
+<td class="instruction">JR Z,<a href="49920.html#50381">$C4CD</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50377"></span>C4C9</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50379"></span>C4CB</td>
+<td class="instruction">JR <a href="49920.html#50402">$C4E2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50381"></span>C4CD</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50382"></span>C4CE</td>
+<td class="instruction">JR <a href="49920.html#50402">$C4E2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50384"></span>C4D0</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50386"></span>C4D2</td>
+<td class="instruction">LD A,(<a href="44800.html#44966">$AFA6</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 movement speed (3-6, calculated by $BA84)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50389"></span>C4D5</td>
+<td class="instruction">JR C,<a href="49920.html#50398">$C4DE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50391"></span>C4D7</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50393"></span>C4D9</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50394"></span>C4DA</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50396"></span>C4DC</td>
+<td class="instruction">JR <a href="49920.html#50402">$C4E2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50398"></span>C4DE</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50399"></span>C4DF</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50400"></span>C4E0</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50402"></span>C4E2</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50403"></span>C4E3</td>
+<td class="instruction">LD A,(<a href="44800.html#45006">$AFCE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50406"></span>C4E6</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50407"></span>C4E7</td>
+<td class="instruction">JR NZ,<a href="49920.html#50421">$C4F5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50409"></span>C4E9</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50410"></span>C4EA</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50412"></span>C4EC</td>
+<td class="instruction">JR Z,<a href="49920.html#50418">$C4F2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50414"></span>C4EE</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50416"></span>C4F0</td>
+<td class="instruction">JR <a href="49920.html#50442">$C50A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50418"></span>C4F2</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50419"></span>C4F3</td>
+<td class="instruction">JR <a href="49920.html#50442">$C50A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50421"></span>C4F5</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50423"></span>C4F7</td>
+<td class="instruction">JR C,<a href="49920.html#50435">$C503</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50425"></span>C4F9</td>
+<td class="instruction">LD A,(<a href="44800.html#44966">$AFA6</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 movement speed (3-6, calculated by $BA84)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50428"></span>C4FC</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50430"></span>C4FE</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50431"></span>C4FF</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50433"></span>C501</td>
+<td class="instruction">JR <a href="49920.html#50442">$C50A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50435"></span>C503</td>
+<td class="instruction">LD A,(<a href="44800.html#44966">$AFA6</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 movement speed (3-6, calculated by $BA84)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50438"></span>C506</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50439"></span>C507</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50440"></span>C508</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50442"></span>C50A</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50443"></span>C50B</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50444"></span>C50C</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50446"></span>C50E</td>
+<td class="instruction">JR C,<a href="49920.html#50450">$C512</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50448"></span>C510</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50450"></span>C512</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50452"></span>C514</td>
+<td class="instruction">JR C,<a href="49920.html#50460">$C51C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50454"></span>C516</td>
+<td class="instruction">SRA C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50456"></span>C518</td>
+<td class="instruction">SRA B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50458"></span>C51A</td>
+<td class="instruction">JR <a href="49920.html#50476">$C52C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50460"></span>C51C</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50461"></span>C51D</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50462"></span>C51E</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50464"></span>C520</td>
+<td class="instruction">JR C,<a href="49920.html#50468">$C524</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50466"></span>C522</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50468"></span>C524</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50470"></span>C526</td>
+<td class="instruction">JR C,<a href="49920.html#50476">$C52C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50472"></span>C528</td>
+<td class="instruction">SRA C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50474"></span>C52A</td>
+<td class="instruction">SRA B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="50476"></span>C52C</td>
+<td class="instruction">JP <a href="50487.html#50750">$C63E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49836.html">C2AC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49920">Map</a></td>
+<td class="next">
+Next: <a href="50479.html">C52F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

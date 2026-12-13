@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at DA9A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55954.html">DA92</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55962">Map</a></td>
+<td class="next">
+Next: <a href="56141.html">DB4D</a>
+</td>
+</tr>
+</table>
+<div class="description">DA9A: Update KLP 2 turret orientation and weapon animation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Selects KLP 2's chassis/turret sprite from A413/A42B based on installed weapon and facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55962"></span>DA9A</td>
+<td class="instruction">LD A,(<a href="44800.html#44962">$AFA2</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 current facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55965"></span>DA9D</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55966"></span>DA9E</td>
+<td class="instruction">JR NZ,<a href="55962.html#55994">$DABA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55968"></span>DAA0</td>
+<td class="instruction">LD HL,<a href="41987.html#42003">$A413</a></td>
+<td class="comment-1" rowspan="1">Point HL at KLP 2 turret/head sprite pointer sub-table ($A413)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55971"></span>DAA3</td>
+<td class="instruction">LD A,(<a href="44800.html#44965">$AFA5</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 movement/collision status flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55974"></span>DAA6</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55975"></span>DAA7</td>
+<td class="instruction">JR Z,<a href="55962.html#56007">$DAC7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55977"></span>DAA9</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55978"></span>DAAA</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55979"></span>DAAB</td>
+<td class="instruction">JR Z,<a href="55962.html#56010">$DACA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55981"></span>DAAD</td>
+<td class="instruction">LD (<a href="44800.html#44965">$AFA5</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 movement/collision status flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55984"></span>DAB0</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55986"></span>DAB2</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55987"></span>DAB3</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55988"></span>DAB4</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55990"></span>DAB6</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55991"></span>DAB7</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55992"></span>DAB8</td>
+<td class="instruction">JR <a href="55962.html#56007">$DAC7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="55994"></span>DABA</td>
+<td class="instruction">LD HL,<a href="41987.html#42027">$A42B</a></td>
+<td class="comment-1" rowspan="1">Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55997"></span>DABD</td>
+<td class="instruction">LD A,(<a href="44800.html#44943">$AF8F</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56000"></span>DAC0</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56001"></span>DAC1</td>
+<td class="instruction">JR NZ,<a href="55962.html#56007">$DAC7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56003"></span>DAC3</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56004"></span>DAC4</td>
+<td class="instruction">LD (<a href="44800.html#44965">$AFA5</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 movement/collision status flag</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56007"></span>DAC7</td>
+<td class="instruction">LD (<a href="44800.html#44956">$AF9C</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in KLP 2 turret overlay sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56010"></span>DACA</td>
+<td class="instruction">LD A,(<a href="44800.html#44950">$AF96</a>)</td>
+<td class="comment-1" rowspan="1">Load A from map tile byte currently beneath KLP 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56013"></span>DACD</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56015"></span>DACF</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56017"></span>DAD1</td>
+<td class="instruction">JR Z,<a href="55962.html#56029">$DADD</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56019"></span>DAD3</td>
+<td class="instruction">LD A,(<a href="44800.html#45005">$AFCD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56022"></span>DAD6</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56023"></span>DAD7</td>
+<td class="instruction">LD A,(<a href="44800.html#45006">$AFCE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56026"></span>DADA</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56027"></span>DADB</td>
+<td class="instruction">JR Z,<a href="55962.html#56052">$DAF4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56029"></span>DADD</td>
+<td class="instruction">LD A,(<a href="44800.html#44964">$AFA4</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 visual turn/angle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56032"></span>DAE0</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56033"></span>DAE1</td>
+<td class="instruction">JR Z,<a href="55962.html#56065">$DB01</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56035"></span>DAE3</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56036"></span>DAE4</td>
+<td class="instruction">JR NZ,<a href="55962.html#56060">$DAFC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56038"></span>DAE6</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56040"></span>DAE8</td>
+<td class="instruction">LD (<a href="44800.html#44953">$AF99</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 turret sprite index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56043"></span>DAEB</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56044"></span>DAEC</td>
+<td class="instruction">LD (<a href="44800.html#44952">$AF98</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon recoil / turret state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56047"></span>DAEF</td>
+<td class="instruction">LD (<a href="44800.html#44951">$AF97</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 turret animation flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56050"></span>DAF2</td>
+<td class="instruction">JR <a href="55962.html#56060">$DAFC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56052"></span>DAF4</td>
+<td class="instruction">LD A,(<a href="44800.html#44964">$AFA4</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 visual turn/angle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56055"></span>DAF7</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56057"></span>DAF9</td>
+<td class="instruction">JR Z,<a href="55962.html#56104">$DB28</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56059"></span>DAFB</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56060"></span>DAFC</td>
+<td class="instruction">LD (<a href="44800.html#44964">$AFA4</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 visual turn/angle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56063"></span>DAFF</td>
+<td class="instruction">JR <a href="55962.html#56104">$DB28</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56065"></span>DB01</td>
+<td class="instruction">LD A,(<a href="44800.html#44952">$AF98</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 weapon recoil / turret state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56068"></span>DB04</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56069"></span>DB05</td>
+<td class="instruction">JR NZ,<a href="55962.html#56114">$DB32</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56071"></span>DB07</td>
+<td class="instruction">LD A,(<a href="44800.html#44963">$AFA3</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 target facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56074"></span>DB0A</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56075"></span>DB0B</td>
+<td class="instruction">LD A,(<a href="44800.html#44962">$AFA2</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 current facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56078"></span>DB0E</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56079"></span>DB0F</td>
+<td class="instruction">JR NZ,<a href="56204.html">$DB8C</a></td>
+<td class="comment-1" rowspan="1">If non-zero, jump to <a href="56204.html">DB8C</a> (draw Z-sorted sprites ($A320), shadows and stamped droid designations)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56081"></span>DB11</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56084"></span>DB14</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56085"></span>DB15</td>
+<td class="instruction">LD A,(<a href="44800.html#44951">$AF97</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 turret animation flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56088"></span>DB18</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56089"></span>DB19</td>
+<td class="instruction">JR Z,<a href="56149.html">$DB55</a></td>
+<td class="comment-1" rowspan="1">If zero, jump to <a href="56149.html">DB55</a> (select random turret spark / thruster animation frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56091"></span>DB1B</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56092"></span>DB1C</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56094"></span>DB1E</td>
+<td class="instruction">JR C,<a href="55962.html#56109">$DB2D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56096"></span>DB20</td>
+<td class="instruction">CP $20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56098"></span>DB22</td>
+<td class="instruction">JR NC,<a href="55962.html#56114">$DB32</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56100"></span>DB24</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56102"></span>DB26</td>
+<td class="instruction">JR <a href="55962.html#56111">$DB2F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56104"></span>DB28</td>
+<td class="instruction">LD HL,<a href="41987.html#42027">$A42B</a></td>
+<td class="comment-1" rowspan="1">Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56107"></span>DB2B</td>
+<td class="instruction">JR <a href="56204.html#56218">$DB9A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56109"></span>DB2D</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56111"></span>DB2F</td>
+<td class="instruction">LD (<a href="44800.html#44952">$AF98</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon recoil / turret state</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56114"></span>DB32</td>
+<td class="instruction">LD A,(<a href="44800.html#44952">$AF98</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 weapon recoil / turret state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56117"></span>DB35</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56118"></span>DB36</td>
+<td class="instruction">LD A,(<a href="44800.html#44951">$AF97</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 turret animation flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56121"></span>DB39</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56122"></span>DB3A</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56124"></span>DB3C</td>
+<td class="instruction">LD (<a href="44800.html#44951">$AF97</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 turret animation flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56127"></span>DB3F</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56128"></span>DB40</td>
+<td class="instruction">JR NZ,<a href="55962.html#56136">$DB48</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56130"></span>DB42</td>
+<td class="instruction">LD (<a href="44800.html#44952">$AF98</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon recoil / turret state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56133"></span>DB45</td>
+<td class="instruction">LD (<a href="44800.html#44953">$AF99</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 turret sprite index</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56136"></span>DB48</td>
+<td class="instruction">LD HL,<a href="56141.html">$DB4D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56139"></span>DB4B</td>
+<td class="instruction">JR <a href="56204.html#56208">$DB90</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55954.html">DA92</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55962">Map</a></td>
+<td class="next">
+Next: <a href="56141.html">DB4D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

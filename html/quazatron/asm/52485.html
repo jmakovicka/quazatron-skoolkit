@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CD05</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52471.html">CCF7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52485">Map</a></td>
+<td class="next">
+Next: <a href="52847.html">CE6F</a>
+</td>
+</tr>
+</table>
+<div class="description">CD05: Draw active Grapple pulse wave along circuit rail</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Animates a launched electrical pulse travelling into the central nodes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52485"></span>CD05</td>
+<td class="instruction">LD HL,($CED5)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple active rail screen address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52488"></span>CD08</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52490"></span>CD0A</td>
+<td class="instruction">LD ($CEB9),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52493"></span>CD0D</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52495"></span>CD0F</td>
+<td class="instruction">LD (<a href="52914.html#52922">$CEBA</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52498"></span>CD12</td>
+<td class="instruction">LD ($CEB8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52501"></span>CD15</td>
+<td class="instruction">CALL <a href="52206.html">$CBEE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52206.html">CBEE</a> to evaluate Grapple circuit signal propagation across logic gates</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52504"></span>CD18</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52505"></span>CD19</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52507"></span>CD1B</td>
+<td class="instruction">JR C,<a href="52485.html#52545">$CD41</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52509"></span>CD1D</td>
+<td class="instruction">LD A,($CEDB)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52512"></span>CD20</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52513"></span>CD21</td>
+<td class="instruction">JR Z,<a href="52485.html#52522">$CD2A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52515"></span>CD23</td>
+<td class="instruction">LD A,($CECC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52518"></span>CD26</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52520"></span>CD28</td>
+<td class="instruction">JR NZ,<a href="52485.html#52530">$CD32</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52522"></span>CD2A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52523"></span>CD2B</td>
+<td class="instruction">SUB $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52525"></span>CD2D</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52526"></span>CD2E</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52528"></span>CD30</td>
+<td class="instruction">JR Z,<a href="52485.html#52536">$CD38</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52530"></span>CD32</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52531"></span>CD33</td>
+<td class="instruction">LD A,($CECD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52534"></span>CD36</td>
+<td class="instruction">JR <a href="52485.html#52593">$CD71</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52536"></span>CD38</td>
+<td class="instruction">LD C,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52538"></span>CD3A</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52539"></span>CD3B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52540"></span>CD3C</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52542"></span>CD3E</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52543"></span>CD3F</td>
+<td class="instruction">JR <a href="52485.html#52553">$CD49</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52545"></span>CD41</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52546"></span>CD42</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52547"></span>CD43</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52548"></span>CD44</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52550"></span>CD46</td>
+<td class="instruction">JP NC,<a href="52485.html#52717">$CDED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52553"></span>CD49</td>
+<td class="instruction">LD ($CED0),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52556"></span>CD4C</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52558"></span>CD4E</td>
+<td class="instruction">LD A,$78</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52560"></span>CD50</td>
+<td class="instruction">JR Z,<a href="52485.html#52565">$CD55</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52562"></span>CD52</td>
+<td class="instruction">LD A,($CED1)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52565"></span>CD55</td>
+<td class="instruction">LD ($CECF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52568"></span>CD58</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52569"></span>CD59</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52571"></span>CD5B</td>
+<td class="instruction">JR NZ,<a href="52485.html#52602">$CD7A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52573"></span>CD5D</td>
+<td class="instruction">LD BC,$FFF8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52576"></span>CD60</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52577"></span>CD61</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52578"></span>CD62</td>
+<td class="instruction">CP $90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52580"></span>CD64</td>
+<td class="instruction">JR Z,<a href="52485.html#52602">$CD7A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52582"></span>CD66</td>
+<td class="instruction">LD BC,$0010</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52585"></span>CD69</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52586"></span>CD6A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52587"></span>CD6B</td>
+<td class="instruction">CP $90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52589"></span>CD6D</td>
+<td class="instruction">JR Z,<a href="52485.html#52602">$CD7A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52591"></span>CD6F</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52593"></span>CD71</td>
+<td class="instruction">LD ($CED0),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52596"></span>CD74</td>
+<td class="instruction">LD A,($CED1)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52599"></span>CD77</td>
+<td class="instruction">LD ($CECF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52602"></span>CD7A</td>
+<td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52605"></span>CD7D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52606"></span>CD7E</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52608"></span>CD80</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52610"></span>CD82</td>
+<td class="instruction">JR Z,<a href="52485.html#52618">$CD8A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52612"></span>CD84</td>
+<td class="instruction">LD HL,($CEBC)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple screen pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52615"></span>CD87</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52616"></span>CD88</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52617"></span>CD89</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52618"></span>CD8A</td>
+<td class="instruction">LD ($CEBE),DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52622"></span>CD8E</td>
+<td class="instruction">LD (<a href="52914.html#52946">$CED2</a>),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52625"></span>CD91</td>
+<td class="instruction">LD A,($CECF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52628"></span>CD94</td>
+<td class="instruction">CALL <a href="52190.html">$CBDE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52190.html">CBDE</a> to plot single Grapple tile glyph A at screen address DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52631"></span>CD97</td>
+<td class="instruction">LD A,($CED0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52634"></span>CD9A</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52635"></span>CD9B</td>
+<td class="instruction">LD DE,($CEBE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52639"></span>CD9F</td>
+<td class="instruction">LD HL,($CEBC)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple screen pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52642"></span>CDA2</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52643"></span>CDA3</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52644"></span>CDA4</td>
+<td class="instruction">LD A,(<a href="52914.html#52946">$CED2</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52647"></span>CDA7</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52648"></span>CDA8</td>
+<td class="instruction">JR NZ,<a href="52485.html#52618">$CD8A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52650"></span>CDAA</td>
+<td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52653"></span>CDAD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52654"></span>CDAE</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52655"></span>CDAF</td>
+<td class="instruction">LD A,($CED0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52658"></span>CDB2</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52659"></span>CDB3</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52660"></span>CDB4</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52661"></span>CDB5</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52663"></span>CDB7</td>
+<td class="instruction">JR Z,<a href="52485.html#52680">$CDC8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52665"></span>CDB9</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52667"></span>CDBB</td>
+<td class="instruction">JR Z,<a href="52485.html#52700">$CDDC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52669"></span>CDBD</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52671"></span>CDBF</td>
+<td class="instruction">JR Z,<a href="52485.html#52711">$CDE7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52673"></span>CDC1</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52674"></span>CDC2</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52676"></span>CDC4</td>
+<td class="instruction">OR D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52677"></span>CDC5</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52678"></span>CDC6</td>
+<td class="instruction">JR <a href="52485.html#52717">$CDED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52680"></span>CDC8</td>
+<td class="instruction">LD BC,$FFF8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52683"></span>CDCB</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52684"></span>CDCC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52685"></span>CDCD</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52687"></span>CDCF</td>
+<td class="instruction">OR D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52688"></span>CDD0</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52689"></span>CDD1</td>
+<td class="instruction">LD BC,$0010</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52692"></span>CDD4</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52693"></span>CDD5</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52694"></span>CDD6</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52696"></span>CDD8</td>
+<td class="instruction">OR D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52697"></span>CDD9</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52698"></span>CDDA</td>
+<td class="instruction">JR <a href="52485.html#52717">$CDED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52700"></span>CDDC</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52701"></span>CDDD</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52703"></span>CDDF</td>
+<td class="instruction">JR Z,<a href="52485.html#52708">$CDE4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52705"></span>CDE1</td>
+<td class="instruction">LD A,($CECE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52708"></span>CDE4</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52709"></span>CDE5</td>
+<td class="instruction">JR <a href="52485.html#52717">$CDED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52711"></span>CDE7</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52712"></span>CDE8</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52714"></span>CDEA</td>
+<td class="instruction">JR Z,<a href="52485.html#52717">$CDED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52716"></span>CDEC</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52717"></span>CDED</td>
+<td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52720"></span>CDF0</td>
+<td class="instruction">LD DE,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52723"></span>CDF3</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52724"></span>CDF4</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52727"></span>CDF7</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52728"></span>CDF8</td>
+<td class="instruction">JP NZ,<a href="52485.html#52495">$CD0F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52731"></span>CDFB</td>
+<td class="instruction">LD DE,$FFA2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52734"></span>CDFE</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52735"></span>CDFF</td>
+<td class="instruction">LD A,($CEB9)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52738"></span>CE02</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52739"></span>CE03</td>
+<td class="instruction">JP NZ,<a href="52485.html#52490">$CD0A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52742"></span>CE06</td>
+<td class="instruction">LD (<a href="44800.html#44973">$AFAD</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in grapple / part-selection state flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52745"></span>CE09</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52747"></span>CE0B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52748"></span>CE0C</td>
+<td class="instruction">LD DE,$58CF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52751"></span>CE0F</td>
+<td class="instruction">LD ($CEB8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52754"></span>CE12</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52755"></span>CE13</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52756"></span>CE14</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52758"></span>CE16</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52760"></span>CE18</td>
+<td class="instruction">JR Z,<a href="52485.html#52774">$CE26</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52762"></span>CE1A</td>
+<td class="instruction">CP $16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52764"></span>CE1C</td>
+<td class="instruction">LD A,$30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52766"></span>CE1E</td>
+<td class="instruction">JR Z,<a href="52485.html#52770">$CE22</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52768"></span>CE20</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52770"></span>CE22</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52771"></span>CE23</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52772"></span>CE24</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52773"></span>CE25</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52774"></span>CE26</td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52776"></span>CE28</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52777"></span>CE29</td>
+<td class="instruction">CP $30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52779"></span>CE2B</td>
+<td class="instruction">JR Z,<a href="52485.html#52783">$CE2F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52781"></span>CE2D</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52783"></span>CE2F</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52786"></span>CE32</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52787"></span>CE33</td>
+<td class="instruction">JR Z,<a href="52485.html#52793">$CE39</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52789"></span>CE35</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52790"></span>CE36</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52792"></span>CE38</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52793"></span>CE39</td>
+<td class="instruction">LD A,(<a href="44800.html#44973">$AFAD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from grapple / part-selection state flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52796"></span>CE3C</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52797"></span>CE3D</td>
+<td class="instruction">LD (<a href="44800.html#44973">$AFAD</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in grapple / part-selection state flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52800"></span>CE40</td>
+<td class="instruction">LD BC,$0020</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52803"></span>CE43</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52804"></span>CE44</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52805"></span>CE45</td>
+<td class="instruction">LD BC,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52808"></span>CE48</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52809"></span>CE49</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52812"></span>CE4C</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52813"></span>CE4D</td>
+<td class="instruction">JR NZ,<a href="52485.html#52751">$CE0F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52815"></span>CE4F</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52818"></span>CE52</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52819"></span>CE53</td>
+<td class="instruction">LD A,(<a href="44800.html#44973">$AFAD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from grapple / part-selection state flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52822"></span>CE56</td>
+<td class="instruction">JR Z,<a href="52485.html#52826">$CE5A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52824"></span>CE58</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52826"></span>CE5A</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52827"></span>CE5B</td>
+<td class="instruction">JR Z,<a href="52485.html#52837">$CE65</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52829"></span>CE5D</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52831"></span>CE5F</td>
+<td class="instruction">LD A,$30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52833"></span>CE61</td>
+<td class="instruction">JR C,<a href="52485.html#52837">$CE65</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52835"></span>CE63</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52837"></span>CE65</td>
+<td class="instruction">LD ($CF05),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52840"></span>CE68</td>
+<td class="instruction">LD HL,$CF01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52843"></span>CE6B</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52846"></span>CE6E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52471.html">CCF7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52485">Map</a></td>
+<td class="next">
+Next: <a href="52847.html">CE6F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

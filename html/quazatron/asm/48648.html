@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at BE08</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48637.html">BDFD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48648">Map</a></td>
+<td class="next">
+Next: <a href="48696.html">BE38</a>
+</td>
+</tr>
+</table>
+<div class="description">BE08: Plot architectural half-tile sprite at current column Y</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Clips Y (<a href="44800.html#44841">AF29</a>), selects left/right half-tile sprite from <a href="38403.html">9603</a>, and plots via <a href="45181.html">B07D</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Base 1-based tile sprite index in $9603</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48648"></span>BE08</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48649"></span>BE09</td>
+<td class="instruction">LD HL,(<a href="44800.html#44841">$AF29</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48652"></span>BE0C</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48653"></span>BE0D</td>
+<td class="instruction">LD (<a href="44800.html#44816">$AF10</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48656"></span>BE10</td>
+<td class="instruction">LD DE,$0010</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48659"></span>BE13</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48660"></span>BE14</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48661"></span>BE15</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48662"></span>BE16</td>
+<td class="instruction">JR NZ,<a href="48648.html#48689">$BE31</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48664"></span>BE18</td>
+<td class="instruction">LD A,(<a href="44800.html#44846">$AF2E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport bottom Y pixel clip boundary</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48667"></span>BE1B</td>
+<td class="instruction">CP L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48668"></span>BE1C</td>
+<td class="instruction">JR C,<a href="48648.html#48690">$BE32</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48670"></span>BE1E</td>
+<td class="instruction">LD A,(<a href="44800.html#44909">$AF6D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48673"></span>BE21</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48674"></span>BE22</td>
+<td class="instruction">AND $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48676"></span>BE24</td>
+<td class="instruction">XOR $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48678"></span>BE26</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48679"></span>BE27</td>
+<td class="instruction">CALL <a href="46321.html">$B4F1</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46321.html">B4F1</a> to look up sprite pointer A in active table ($AFC2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48682"></span>BE2A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48683"></span>BE2B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48684"></span>BE2C</td>
+<td class="instruction">LD H,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48685"></span>BE2D</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48686"></span>BE2E</td>
+<td class="instruction">CALL <a href="45181.html">$B07D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45181.html">B07D</a> to plot strip-encoded sprite into offscreen buffer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48689"></span>BE31</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48690"></span>BE32</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48692"></span>BE34</td>
+<td class="instruction">LD (<a href="44800.html#44905">$AF69</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in column clipped below viewport flag ($FF = stop column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48695"></span>BE37</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48637.html">BDFD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48648">Map</a></td>
+<td class="next">
+Next: <a href="48696.html">BE38</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

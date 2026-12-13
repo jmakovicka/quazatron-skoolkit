@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at 772C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29625.html">73B9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30508">Map</a></td>
+<td class="next">
+Next: <a href="30656.html">77C0</a>
+</td>
+</tr>
+</table>
+<div class="description">772C: Beeper sound effects table (16 effects)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+16 eight-byte sound effect parameter records (referenced via <a href="25004.html#25024">61C0</a> and played by the IM2 interrupt handler at <a href="48429.html">BD2D</a>). Sound effect 11 (17) is generated procedurally as white noise. See the <a href="../SoundEffects.html">Sound Effects page</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30508"></span>772C</td>
+<td class="instruction">DEFB $01,$FF,$02,$3B,$03,$04,$03,$00</td>
+<td class="comment-1" rowspan="1">SFX #01 ($01): ambient hum tick</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30516"></span>7734</td>
+<td class="instruction">DEFB $10,$05,$08,$02,$00,$20,$04,$00</td>
+<td class="comment-1" rowspan="1">SFX #02 ($02): pulse laser fire</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30524"></span>773C</td>
+<td class="instruction">DEFB $F8,$06,$18,$01,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">SFX #03 ($03): heavy/dual laser fire</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30532"></span>7744</td>
+<td class="instruction">DEFB $5A,$0A,$10,$03,$03,$43,$08,$00</td>
+<td class="comment-1" rowspan="1">SFX #04 ($04): droid/shield impact</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30540"></span>774C</td>
+<td class="instruction">DEFB $B0,$0A,$20,$01,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">SFX #05 ($05): grapple pulse launch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30548"></span>7754</td>
+<td class="instruction">DEFB $21,$0F,$09,$01,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">SFX #06 ($06): grapple node capture / flash</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30556"></span>775C</td>
+<td class="instruction">DEFB $C0,$F4,$08,$07,$01,$39,$02,$00</td>
+<td class="comment-1" rowspan="1">SFX #07 ($07): menu click</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30564"></span>7764</td>
+<td class="instruction">DEFB $40,$08,$01,$04,$20,$43,$08,$00</td>
+<td class="comment-1" rowspan="1">SFX #08 ($08): interface/component beep</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30572"></span>776C</td>
+<td class="instruction">DEFB $26,$00,$01,$2F,$02,$11,$01,$00</td>
+<td class="comment-1" rowspan="1">SFX #09 ($09): power/grapple warning tone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30580"></span>7774</td>
+<td class="instruction">DEFB $E8,$03,$04,$05,$00,$20,$04,$00</td>
+<td class="comment-1" rowspan="1">SFX #10 ($0A): disruptor weapon fire</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30588"></span>777C</td>
+<td class="instruction">DEFB $36,$2A,$50,$01,$03,$43,$17,$00</td>
+<td class="comment-1" rowspan="1">SFX #11 ($0B): energy recharger tick</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30596"></span>7784</td>
+<td class="instruction">DEFB $26,$97,$03,$2F,$02,$11,$02,$00</td>
+<td class="comment-1" rowspan="1">SFX #12 ($0C): collision thud</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30604"></span>778C</td>
+<td class="instruction">DEFB $91,$80,$20,$01,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">SFX #13 ($0D): terminal/level access chime</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30612"></span>7794</td>
+<td class="instruction">DEFB $26,$00,$01,$1F,$01,$50,$01,$00</td>
+<td class="comment-1" rowspan="1">SFX #14 ($0E): lift ascending step tone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30620"></span>779C</td>
+<td class="instruction">DEFB $26,$00,$01,$1F,$02,$31,$01,$00</td>
+<td class="comment-1" rowspan="1">SFX #15 ($0F): lift descending step tone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30628"></span>77A4</td>
+<td class="instruction">DEFB $0D,$03,$11,$01,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">SFX #16 ($10): city/level complete fanfare tick</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29625.html">73B9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30508">Map</a></td>
+<td class="next">
+Next: <a href="30656.html">77C0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

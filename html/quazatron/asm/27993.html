@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at 6D59</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27952.html">6D30</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27993">Map</a></td>
+<td class="next">
+Next: <a href="28153.html">6DF9</a>
+</td>
+</tr>
+</table>
+<div class="description">6D59: Droid component stats and encyclopedia table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+40 four-byte records (5 categories x 8 tiers, referenced via <a href="25004.html#25018">61BA</a>): Drives (6D59-6D78), Power units (6D79-6D98), Chassis (6D99-6DB8), Weapons (6DB9-6DD8), and Devices (6DD9-6DF8). Byte 0 = signed thrust/weight delta; Byte 1 = signed power delta; Byte 2 = class/graphic flags; Byte 3 = starting sentence index in <a href="29625.html">73B9</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27993"></span>6D59</td>
+<td class="instruction">DEFB $06,$FF,$00,$05</td>
+<td class="comment-1" rowspan="8">Drive units (tiers 0-7: Linear Mk 1 through Ultragrav)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27997"></span>6D5D</td>
+<td class="instruction">DEFB $07,$FF,$01,$09</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28001"></span>6D61</td>
+<td class="instruction">DEFB $08,$FE,$02,$0D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28005"></span>6D65</td>
+<td class="instruction">DEFB $09,$FD,$03,$11</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28009"></span>6D69</td>
+<td class="instruction">DEFB $0A,$FD,$04,$15</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28013"></span>6D6D</td>
+<td class="instruction">DEFB $0C,$F8,$04,$19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28017"></span>6D71</td>
+<td class="instruction">DEFB $0D,$F0,$05,$1D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28021"></span>6D75</td>
+<td class="instruction">DEFB $0F,$E8,$05,$21</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28025"></span>6D79</td>
+<td class="instruction">DEFB $FF,$02,$00,$25</td>
+<td class="comment-1" rowspan="8">Power units (tiers 0-7: Chemifax Mk 1 through Cybonic)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28029"></span>6D7D</td>
+<td class="instruction">DEFB $FF,$04,$01,$29</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28033"></span>6D81</td>
+<td class="instruction">DEFB $FF,$06,$02,$2D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28037"></span>6D85</td>
+<td class="instruction">DEFB $FF,$0A,$03,$31</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28041"></span>6D89</td>
+<td class="instruction">DEFB $01,$10,$04,$35</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28045"></span>6D8D</td>
+<td class="instruction">DEFB $FE,$18,$04,$39</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28049"></span>6D91</td>
+<td class="instruction">DEFB $FD,$20,$05,$3D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28053"></span>6D95</td>
+<td class="instruction">DEFB $FC,$28,$05,$41</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28057"></span>6D99</td>
+<td class="instruction">DEFB $FF,$00,$00,$45</td>
+<td class="comment-1" rowspan="8">Chassis units (tiers 0-7: Duralite through Coralloy Mk 2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28061"></span>6D9D</td>
+<td class="instruction">DEFB $FF,$00,$01,$49</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28065"></span>6DA1</td>
+<td class="instruction">DEFB $FF,$FF,$02,$4D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28069"></span>6DA5</td>
+<td class="instruction">DEFB $FF,$FE,$03,$51</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28073"></span>6DA9</td>
+<td class="instruction">DEFB $FF,$FD,$03,$55</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28077"></span>6DAD</td>
+<td class="instruction">DEFB $FE,$FC,$04,$59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28081"></span>6DB1</td>
+<td class="instruction">DEFB $FE,$FA,$04,$5D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28085"></span>6DB5</td>
+<td class="instruction">DEFB $FE,$F8,$05,$61</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28089"></span>6DB9</td>
+<td class="instruction">DEFB $00,$00,$07,$65</td>
+<td class="comment-1" rowspan="8">Weapon units (tiers 0-7: None through Disruptor)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28093"></span>6DBD</td>
+<td class="instruction">DEFB $FF,$FF,$03,$69</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28097"></span>6DC1</td>
+<td class="instruction">DEFB $FE,$FE,$04,$6D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28101"></span>6DC5</td>
+<td class="instruction">DEFB $FD,$FD,$04,$71</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28105"></span>6DC9</td>
+<td class="instruction">DEFB $F8,$FA,$05,$75</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28109"></span>6DCD</td>
+<td class="instruction">DEFB $FB,$F8,$05,$79</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28113"></span>6DD1</td>
+<td class="instruction">DEFB $00,$00,$07,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28117"></span>6DD5</td>
+<td class="instruction">DEFB $00,$00,$07,$01</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28121"></span>6DD9</td>
+<td class="instruction">DEFB $00,$00,$07,$7D</td>
+<td class="comment-1" rowspan="8">Device units (tiers 0-7: None through Ram Thruster)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28125"></span>6DDD</td>
+<td class="instruction">DEFB $FF,$00,$03,$81</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28129"></span>6DE1</td>
+<td class="instruction">DEFB $04,$F8,$04,$85</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28133"></span>6DE5</td>
+<td class="instruction">DEFB $00,$08,$05,$89</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28137"></span>6DE9</td>
+<td class="instruction">DEFB $FF,$F8,$05,$8D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28141"></span>6DED</td>
+<td class="instruction">DEFB $FF,$F0,$05,$91</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28145"></span>6DF1</td>
+<td class="instruction">DEFB $FF,$F0,$05,$95</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28149"></span>6DF5</td>
+<td class="instruction">DEFB $00,$00,$FF,$01</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27952.html">6D30</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27993">Map</a></td>
+<td class="next">
+Next: <a href="28153.html">6DF9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

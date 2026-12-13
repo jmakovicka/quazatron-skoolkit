@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B3F5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45812.html">B2F4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46069">Map</a></td>
+<td class="next">
+Next: <a href="46081.html">B401</a>
+</td>
+</tr>
+</table>
+<div class="description">B3F5: Convert byte at (HL) to two hex digit glyphs</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Uses Z80 RLD instructions to unpack the high and low nibbles of (HL) into two custom font digit bytes (0-15) written to (DE) and (DE+1).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of byte to format</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Output buffer address</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46069"></span>B3F5</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Use RLD to unpack high and low nibbles of (HL) into two font digit bytes at (DE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46070"></span>B3F6</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46072"></span>B3F8</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46073"></span>B3F9</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46074"></span>B3FA</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46076"></span>B3FC</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46077"></span>B3FD</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46078"></span>B3FE</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46080"></span>B400</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45812.html">B2F4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46069">Map</a></td>
+<td class="next">
+Next: <a href="46081.html">B401</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

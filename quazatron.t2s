@@ -1,0 +1,8 @@
+; tap2sna.py file for Quazatron (Hewson Consultants, 1986). Run:
+;
+;   $ tap2sna.py @quazatron/quazatron.t2s
+;
+; to create quazatron/quazatron.z80 from Quazatron.1986.Hewson.tzx.
+
+../Quazatron.1986.Hewson.tzx
+quazatron.z80

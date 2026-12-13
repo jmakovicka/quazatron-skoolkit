@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Changelog</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Changelog">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Changelog</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#20261213">20261213</a></li>
+</ul>
+<div><span id="20261213"></span></div>
+<div class="list-entry list-entry-1">
+<div class="list-entry-title">20261213</div>
+<div class="list-entry-desc">Initial complete SkoolKit disassembly of Quazatron (1986, Hewson Consultants).</div>
+<ul class="list-entry">
+<li>- Disassembled and annotated all 89 Z80 code routines (<a href="../asm/45168.html">B070</a>–<a href="../asm/59077.html#59094">E6D6</a>) and all data blocks (4000–FFFF) with byte-exact reassembly verified via <code>skool2bin.py</code>.</li>
+<li>- Decoded Quazatron's custom non-ASCII font (<a href="../asm/28153.html">6DF9</a>, 184 glyphs including double-width M/W pairs), 226-word dictionary (<a href="../asm/30656.html">77C0</a>), 159 encyclopedia messages (<a href="../asm/29625.html">73B9</a>), and 3-page loading dossier (<a href="../asm/32512.html">7F00</a>).</li>
+<li>- Implemented custom <code>QuazatronHtmlWriter</code> extractors for all 8 full 3D isometric city level maps, 2D elevation/feature maps, 21 lifts, 46 isometric tiles, 85 entity sprites, 33 droid classes, 40 components, and 16+1 sound effects.</li>
+<li>- Documented Steve Turner's hidden Hex Memory Monitor (<a href="../asm/45812.html">B2F4</a>), developer Easter-egg droids (ST = PROGRAMMER, AB = ANDREWOID), bugs, trivia, and verified POKEs.</li>
+</ul>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

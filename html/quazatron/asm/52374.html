@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CC96</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52344.html">CC78</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52374">Map</a></td>
+<td class="next">
+Next: <a href="52414.html">CCBE</a>
+</td>
+</tr>
+</table>
+<div class="description">CC96: Update Grapple score bar and central node indicators</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Counts controlled central nodes and updates the majority indicator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52374"></span>CC96</td>
+<td class="instruction">LD A,($CEB7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52377"></span>CC99</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52378"></span>CC9A</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52379"></span>CC9B</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52382"></span>CC9E</td>
+<td class="instruction">XOR B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52383"></span>CC9F</td>
+<td class="instruction">LD HL,$CEC4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52386"></span>CCA2</td>
+<td class="instruction">JR NZ,<a href="52374.html#52391">$CCA7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52388"></span>CCA4</td>
+<td class="instruction">LD HL,$CEC6</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52391"></span>CCA7</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52392"></span>CCA8</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52393"></span>CCA9</td>
+<td class="instruction">JR NZ,<a href="52374.html#52399">$CCAF</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52395"></span>CCAB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52396"></span>CCAC</td>
+<td class="instruction">LD (HL),$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52398"></span>CCAE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52399"></span>CCAF</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52400"></span>CCB0</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52401"></span>CCB1</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52403"></span>CCB3</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52405"></span>CCB5</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52407"></span>CCB7</td>
+<td class="instruction">CALL <a href="52414.html">$CCBE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52414.html">CCBE</a> to update Grapple pulse cursor position and side pointers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52410"></span>CCBA</td>
+<td class="instruction">CALL <a href="52344.html">$CC78</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52344.html">CC78</a> to assign player and enemy Grapple colours (Green/Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52413"></span>CCBD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52344.html">CC78</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52374">Map</a></td>
+<td class="next">
+Next: <a href="52414.html">CCBE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

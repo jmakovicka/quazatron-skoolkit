@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CB7E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52061.html">CB5D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52094">Map</a></td>
+<td class="next">
+Next: <a href="52178.html">CBD2</a>
+</td>
+</tr>
+</table>
+<div class="description">CB7E: Compute remaining Grapple board rows</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Computes 12 - ($CED7) into A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52094"></span>CB7E</td>
+<td class="instruction">LD A,($CED7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52097"></span>CB81</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52098"></span>CB82</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52100"></span>CB84</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52101"></span>CB85</td>
+<td class="instruction">LD ($CEB8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52104"></span>CB88</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52106"></span>CB8A</td>
+<td class="instruction">LD ($CEB9),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52109"></span>CB8D</td>
+<td class="instruction">CALL <a href="52206.html">$CBEE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52206.html">CBEE</a> to evaluate Grapple circuit signal propagation across logic gates</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52112"></span>CB90</td>
+<td class="instruction">LD A,($CED7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52115"></span>CB93</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52116"></span>CB94</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52118"></span>CB96</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52119"></span>CB97</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52120"></span>CB98</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52121"></span>CB99</td>
+<td class="instruction">LD BC,($CED5)</td>
+<td class="comment-1" rowspan="1">Load BC from Grapple active rail screen address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52125"></span>CB9D</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52126"></span>CB9E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52127"></span>CB9F</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52129"></span>CBA1</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52130"></span>CBA2</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52132"></span>CBA4</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request SFX #16 (city/level complete fanfare tick) via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52135"></span>CBA7</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52137"></span>CBA9</td>
+<td class="instruction">OR $C0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52139"></span>CBAB</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52140"></span>CBAC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52141"></span>CBAD</td>
+<td class="instruction">LD A,($CECD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52144"></span>CBB0</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52145"></span>CBB1</td>
+<td class="instruction">LD A,($CED4)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52148"></span>CBB4</td>
+<td class="instruction">CALL <a href="52178.html">$CBD2</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52178.html">CBD2</a> to look up and plot Grapple circuit node glyph</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52151"></span>CBB7</td>
+<td class="instruction">LD A,($CECD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52154"></span>CBBA</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52155"></span>CBBB</td>
+<td class="instruction">LD HL,($CEBE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52158"></span>CBBE</td>
+<td class="instruction">LD DE,($CEBC)</td>
+<td class="comment-1" rowspan="1">Load DE from Grapple screen pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52162"></span>CBC2</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52163"></span>CBC3</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52165"></span>CBC5</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52166"></span>CBC6</td>
+<td class="instruction">LD A,$78</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52168"></span>CBC8</td>
+<td class="instruction">CALL <a href="52190.html">$CBDE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52190.html">CBDE</a> to plot single Grapple tile glyph A at screen address DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52171"></span>CBCB</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52173"></span>CBCD</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52174"></span>CBCE</td>
+<td class="instruction">CALL <a href="52374.html">$CC96</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52374.html">CC96</a> to update Grapple score bar and central node majority indicator</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52177"></span>CBD1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52061.html">CB5D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52094">Map</a></td>
+<td class="next">
+Next: <a href="52178.html">CBD2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

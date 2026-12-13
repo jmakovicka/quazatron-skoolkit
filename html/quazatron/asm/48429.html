@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at BD2D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48379.html">BCFB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48429">Map</a></td>
+<td class="next">
+Next: <a href="48637.html">BDFD</a>
+</td>
+</tr>
+</table>
+<div class="description">BD2D: IM2 interrupt handler and beeper sound effects engine</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+50 Hz IM 2 handler driving 16 tonal/sweep SFX from <a href="30508.html">772C</a> plus procedural white-noise explosion SFX 17 (BD63) on port FE.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48429"></span>
+<div class="comments">
+<div class="paragraph">
+Save alternate registers and check $B060 for a newly requested sound effect (1-16 tonal, 17 procedural white-noise explosion).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48429"></span>BD2D</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48430"></span>BD2E</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48431"></span>BD2F</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48432"></span>BD30</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48433"></span>BD31</td>
+<td class="instruction">LD A,(<a href="45061.html#45152">$B060</a>)</td>
+<td class="comment-1" rowspan="1">Load A from requested sound effect ID (1-17, played by IM2 $BD2D)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48436"></span>BD34</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48437"></span>BD35</td>
+<td class="instruction">JR Z,<a href="48429.html#48470">$BD56</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48439"></span>BD37</td>
+<td class="instruction">LD (<a href="45061.html#45157">$B065</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in currently playing sound effect ID (0 = silent)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48442"></span>BD3A</td>
+<td class="instruction">CP $11</td>
+<td class="comment-1" rowspan="1">Check for SFX $11 (17): procedural white-noise explosion</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48444"></span>BD3C</td>
+<td class="instruction">JR Z,<a href="48429.html#48483">$BD63</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48446"></span>BD3E</td>
+<td class="instruction">LD HL,(<a href="25004.html#25024">$61C0</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 16 beeper sound effects ($772C)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48449"></span>BD41</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48450"></span>BD42</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48451"></span>BD43</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48452"></span>BD44</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48453"></span>BD45</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48454"></span>BD46</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48455"></span>BD47</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Clear pending SFX request (<a href="45061.html#45152">B060</a> = 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48458"></span>BD4A</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48459"></span>BD4B</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48460"></span>BD4C</td>
+<td class="instruction">LD BC,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48463"></span>BD4F</td>
+<td class="instruction">LD DE,<a href="48637.html">$BDFD</a></td>
+<td class="comment-1" rowspan="1">Copy 8-byte SFX descriptor from $772C + (A-1)*8 into active channel $BDFD</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48466"></span>BD52</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48468"></span>BD54</td>
+<td class="instruction">JR <a href="48429.html#48522">$BD8A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48470"></span>BD56</td>
+<td class="instruction">LD A,(<a href="45061.html#45157">$B065</a>)</td>
+<td class="comment-1" rowspan="1">Load A from currently playing sound effect ID (0 = silent)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48473"></span>BD59</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48474"></span>BD5A</td>
+<td class="instruction">JP Z,<a href="48429.html#48632">$BDF8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48477"></span>BD5D</td>
+<td class="instruction">CP $11</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48479"></span>BD5F</td>
+<td class="instruction">JR NZ,<a href="48429.html#48522">$BD8A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48481"></span>BD61</td>
+<td class="instruction">JR <a href="48429.html#48492">$BD6C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48483"></span>
+<div class="comments">
+<div class="paragraph">
+Procedural SFX $11 (17): play 16 frames of PRNG-driven white-noise explosion toggles on port $FE.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48483"></span>BD63</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48485"></span>BD65</td>
+<td class="instruction">LD ($BE00),A</td>
+<td class="comment-1" rowspan="1">Store A in active SFX frame counter / explosion timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48488"></span>BD68</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48489"></span>BD69</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Clear pending SFX request (<a href="45061.html#45152">B060</a> = 0)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48492"></span>BD6C</td>
+<td class="instruction">LD B,$30</td>
+<td class="comment-1" rowspan="1">Toggle beeper 48 times using random bits from PRNG ($B5A3) for white noise</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48494"></span>BD6E</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48497"></span>BD71</td>
+<td class="instruction">AND $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48499"></span>BD73</td>
+<td class="instruction">OR $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48501"></span>BD75</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Write border colour / beeper bit to ULA port $FE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48503"></span>BD77</td>
+<td class="instruction">LD C,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48505"></span>BD79</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48506"></span>BD7A</td>
+<td class="instruction">JR NZ,<a href="48429.html#48505">$BD79</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48508"></span>BD7C</td>
+<td class="instruction">DJNZ <a href="48429.html#48494">$BD6E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48510"></span>BD7E</td>
+<td class="instruction">LD HL,$BE00</td>
+<td class="comment-1" rowspan="1">Point HL at active SFX frame counter / explosion timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48513"></span>BD81</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48514"></span>BD82</td>
+<td class="instruction">JR NZ,<a href="48429.html#48632">$BDF8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48516"></span>BD84</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48517"></span>BD85</td>
+<td class="instruction">LD (<a href="45061.html#45157">$B065</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in currently playing sound effect ID (0 = silent)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48520"></span>BD88</td>
+<td class="instruction">JR <a href="48429.html#48632">$BDF8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48522"></span>
+<div class="comments">
+<div class="paragraph">
+Play one frame of the active tonal/pitch-sweep sound effect from the 8-byte buffer at $BDFD.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48522"></span>BD8A</td>
+<td class="instruction">LD A,(<a href="48637.html">$BDFD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active SFX channel 8-byte parameter buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48525"></span>BD8D</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48526"></span>BD8E</td>
+<td class="instruction">LD A,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48528"></span>BD90</td>
+<td class="instruction">LD D,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48530"></span>BD92</td>
+<td class="instruction">LD E,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48531"></span>BD93</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Write border colour / beeper bit to ULA port $FE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48533"></span>BD95</td>
+<td class="instruction">XOR $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48535"></span>BD97</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48536"></span>BD98</td>
+<td class="instruction">JR Z,<a href="48429.html#48543">$BD9F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48538"></span>BD9A</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48539"></span>BD9B</td>
+<td class="instruction">JR NZ,<a href="48429.html#48535">$BD97</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48541"></span>BD9D</td>
+<td class="instruction">JR <a href="48429.html#48530">$BD92</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48543"></span>BD9F</td>
+<td class="instruction">LD A,($BDFE)</td>
+<td class="comment-1" rowspan="1">Load A from active SFX frequency / pitch byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48546"></span>BDA2</td>
+<td class="instruction">ADD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48547"></span>BDA3</td>
+<td class="instruction">LD (<a href="48637.html">$BDFD</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active SFX channel 8-byte parameter buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48550"></span>BDA6</td>
+<td class="instruction">LD HL,$BDFF</td>
+<td class="comment-1" rowspan="1">Point HL at active SFX duration / repeat byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48553"></span>BDA9</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48554"></span>BDAA</td>
+<td class="instruction">JP NZ,<a href="48429.html#48632">$BDF8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48557"></span>BDAD</td>
+<td class="instruction">LD HL,$BE00</td>
+<td class="comment-1" rowspan="1">Point HL at active SFX frame counter / explosion timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48560"></span>BDB0</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48561"></span>BDB1</td>
+<td class="instruction">JR NZ,<a href="48429.html#48580">$BDC4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48563"></span>BDB3</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48564"></span>BDB4</td>
+<td class="instruction">LD (<a href="45061.html#45157">$B065</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in currently playing sound effect ID (0 = silent)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48567"></span>BDB7</td>
+<td class="instruction">LD A,($BE04)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48570"></span>BDBA</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48571"></span>BDBB</td>
+<td class="instruction">JP Z,<a href="48429.html#48632">$BDF8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48574"></span>BDBE</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request sound effect ID in A via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48577"></span>BDC1</td>
+<td class="instruction">JP <a href="48429.html#48632">$BDF8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48580"></span>BDC4</td>
+<td class="instruction">LD A,($BE02)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48583"></span>BDC7</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48584"></span>BDC8</td>
+<td class="instruction">LD A,($BE01)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48587"></span>BDCB</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48588"></span>BDCC</td>
+<td class="instruction">JR Z,<a href="48429.html#48622">$BDEE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48590"></span>BDCE</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48591"></span>BDCF</td>
+<td class="instruction">JR Z,<a href="48429.html#48614">$BDE6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48593"></span>BDD1</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48594"></span>BDD2</td>
+<td class="instruction">JR Z,<a href="48429.html#48606">$BDDE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48596"></span>BDD4</td>
+<td class="instruction">LD A,($BDFE)</td>
+<td class="comment-1" rowspan="1">Load A from active SFX frequency / pitch byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48599"></span>BDD7</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48601"></span>BDD9</td>
+<td class="instruction">LD ($BDFE),A</td>
+<td class="comment-1" rowspan="1">Store A in active SFX frequency / pitch byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48604"></span>BDDC</td>
+<td class="instruction">JR <a href="48429.html#48626">$BDF2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48606"></span>BDDE</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48607"></span>BDDF</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48608"></span>BDE0</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48609"></span>BDE1</td>
+<td class="instruction">LD ($BE02),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48612"></span>BDE4</td>
+<td class="instruction">JR <a href="48429.html#48622">$BDEE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48614"></span>BDE6</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48615"></span>BDE7</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48616"></span>BDE8</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48617"></span>BDE9</td>
+<td class="instruction">LD ($BE02),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48620"></span>BDEC</td>
+<td class="instruction">JR <a href="48429.html#48622">$BDEE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48622"></span>BDEE</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48623"></span>BDEF</td>
+<td class="instruction">LD (<a href="48637.html">$BDFD</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active SFX channel 8-byte parameter buffer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48626"></span>BDF2</td>
+<td class="instruction">LD A,($BE03)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48629"></span>BDF5</td>
+<td class="instruction">LD ($BDFF),A</td>
+<td class="comment-1" rowspan="1">Store A in active SFX duration / repeat byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48632"></span>BDF8</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48633"></span>BDF9</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48634"></span>BDFA</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48635"></span>BDFB</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48636"></span>BDFC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48379.html">BCFB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48429">Map</a></td>
+<td class="next">
+Next: <a href="48637.html">BDFD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

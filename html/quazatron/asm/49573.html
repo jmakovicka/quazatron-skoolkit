@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at C1A5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49562.html">C19A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49573">Map</a></td>
+<td class="next">
+Next: <a href="49677.html">C20D</a>
+</td>
+</tr>
+</table>
+<div class="description">C1A5: Copy rendered column strip into linear viewport buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Transfers a rendered 4-byte-wide column strip from 8080 into 8300-95FF.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49573"></span>C1A5</td>
+<td class="instruction">LD A,(<a href="44800.html#44820">$AF14</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination screen column (0-31)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49576"></span>C1A8</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49577"></span>C1A9</td>
+<td class="instruction">LD A,(<a href="44800.html#44821">$AF15</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination pixel Y (0-151)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49580"></span>C1AC</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49582"></span>C1AE</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49583"></span>C1AF</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49584"></span>C1B0</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49585"></span>C1B1</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49586"></span>C1B2</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49587"></span>C1B3</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49588"></span>C1B4</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49590"></span>C1B6</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49591"></span>C1B7</td>
+<td class="instruction">LD DE,$8300</td>
+<td class="comment-1" rowspan="1">Point DE at linear offscreen isometric viewport backbuffer ($8300-$95FF)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49594"></span>C1BA</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49595"></span>C1BB</td>
+<td class="instruction">LD DE,(<a href="44800.html#44818">$AF12</a>)</td>
+<td class="comment-1" rowspan="1">Load DE from offscreen target buffer address (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49599"></span>C1BF</td>
+<td class="instruction">LD A,(<a href="44800.html#44823">$AF17</a>)</td>
+<td class="comment-1" rowspan="1">Load A from sprite/buffer height in pixel rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49602"></span>C1C2</td>
+<td class="instruction">LD (<a href="44800.html#44806">$AF06</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49605"></span>C1C5</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49606"></span>C1C6</td>
+<td class="instruction">LD A,(<a href="44800.html#44821">$AF15</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination pixel Y (0-151)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49609"></span>C1C9</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49610"></span>C1CA</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49611"></span>C1CB</td>
+<td class="instruction">LD A,(<a href="44800.html#44845">$AF2D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from single-column vs full-viewport render mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49614"></span>C1CE</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49616"></span>C1D0</td>
+<td class="instruction">JR NZ,<a href="49573.html#49648">$C1F0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49618"></span>C1D2</td>
+<td class="instruction">LD BC,$001F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49621"></span>C1D5</td>
+<td class="instruction">LD A,(<a href="44800.html#44843">$AF2B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49624"></span>C1D8</td>
+<td class="instruction">CP $0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49626"></span>C1DA</td>
+<td class="instruction">JR NZ,<a href="49573.html#49628">$C1DC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49628"></span>C1DC</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49629"></span>C1DD</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49630"></span>C1DE</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49631"></span>C1DF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49632"></span>C1E0</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49633"></span>C1E1</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49634"></span>C1E2</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49635"></span>C1E3</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49636"></span>C1E4</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49637"></span>C1E5</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49638"></span>C1E6</td>
+<td class="instruction">LD A,(<a href="44800.html#44806">$AF06</a>)</td>
+<td class="comment-1" rowspan="1">Load A from general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49641"></span>C1E9</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49642"></span>C1EA</td>
+<td class="instruction">LD (<a href="44800.html#44806">$AF06</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49645"></span>C1ED</td>
+<td class="instruction">JR NZ,<a href="49573.html#49628">$C1DC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49647"></span>C1EF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49648"></span>C1F0</td>
+<td class="instruction">LD BC,$001D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49651"></span>C1F3</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49652"></span>C1F4</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49653"></span>C1F5</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49654"></span>C1F6</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49655"></span>C1F7</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49656"></span>C1F8</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49657"></span>C1F9</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49658"></span>C1FA</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49659"></span>C1FB</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49660"></span>C1FC</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49661"></span>C1FD</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49662"></span>C1FE</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49663"></span>C1FF</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49664"></span>C200</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49665"></span>C201</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49666"></span>C202</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49667"></span>C203</td>
+<td class="instruction">LD A,(<a href="44800.html#44806">$AF06</a>)</td>
+<td class="comment-1" rowspan="1">Load A from general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49670"></span>C206</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49671"></span>C207</td>
+<td class="instruction">LD (<a href="44800.html#44806">$AF06</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49674"></span>C20A</td>
+<td class="instruction">JR NZ,<a href="49573.html#49651">$C1F3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49676"></span>C20C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49562.html">C19A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49573">Map</a></td>
+<td class="next">
+Next: <a href="49677.html">C20D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

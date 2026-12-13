@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at D51B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54529.html">D501</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54555">Map</a></td>
+<td class="next">
+Next: <a href="54566.html">D526</a>
+</td>
+</tr>
+</table>
+<div class="description">D51B: Advance mini-tile Y coordinate by 4 pixels</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Adds 4 to <a href="44800.html#44841">AF29</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54555"></span>D51B</td>
+<td class="instruction">LD HL,(<a href="44800.html#44841">$AF29</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54558"></span>D51E</td>
+<td class="instruction">LD DE,$0004</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54561"></span>D521</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54562"></span>D522</td>
+<td class="instruction">LD (<a href="44800.html#44841">$AF29</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54565"></span>D525</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54529.html">D501</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54555">Map</a></td>
+<td class="next">
+Next: <a href="54566.html">D526</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

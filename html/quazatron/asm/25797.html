@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at 64C5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25541.html">63C5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25797">Map</a></td>
+<td class="next">
+Next: <a href="26053.html">65C5</a>
+</td>
+</tr>
+</table>
+<div class="description">64C5: Level 3 isometric map data (16x16 tiles)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+256-byte grid (16x16 tiles) defining Level 3 of the city. Each byte packs the tile elevation in the high nibble (bits 4-7, height 0-15) and the tile feature type in the low nibble (bits 0-2): 0 = plain floor, 1 = NE/SW ramp, 2 = NW/SE ramp, 3 = lift pad, 4 = computer terminal, 5 = floor grating, 6 = energy recharger pad. See the <a href="../Maps.html">Maps page</a> for full details.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 3 3D isometric map" src="../images/level_3_iso.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 3 3D isometric view</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25797"></span>64C5</td>
+<td class="instruction">DEFB $30,$30,$C0,$D1,$D0,$D0,$D0,$E1,$E0,$E0,$F0,$F0,$F0,$F0,$F0,$F0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25813"></span>64D5</td>
+<td class="instruction">DEFB $32,$33,$C0,$D1,$D0,$D0,$D0,$D0,$E0,$E0,$F0,$F0,$F5,$F5,$F6,$F0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25829"></span>64E5</td>
+<td class="instruction">DEFB $20,$30,$C0,$C0,$C0,$C0,$C0,$D0,$E0,$E0,$F0,$F0,$F0,$F5,$F5,$F0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25845"></span>64F5</td>
+<td class="instruction">DEFB $20,$30,$C2,$C2,$C2,$C0,$C0,$D0,$E0,$E0,$E0,$E4,$F0,$F0,$F0,$F0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25861"></span>6505</td>
+<td class="instruction">DEFB $20,$30,$30,$34,$B2,$C0,$C0,$D0,$D0,$D0,$E0,$E0,$F2,$F2,$F2,$F2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25877"></span>6515</td>
+<td class="instruction">DEFB $20,$20,$30,$30,$A0,$C0,$C0,$C0,$C4,$D0,$E1,$E0,$E0,$E0,$E0,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25893"></span>6525</td>
+<td class="instruction">DEFB $20,$20,$30,$30,$A0,$C0,$C5,$C5,$C0,$D0,$D0,$D0,$D0,$D0,$D0,$D0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25909"></span>6535</td>
+<td class="instruction">DEFB $20,$20,$26,$30,$A0,$C0,$C5,$C5,$C0,$C0,$C0,$C0,$C0,$C0,$C6,$D2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25925"></span>6545</td>
+<td class="instruction">DEFB $20,$20,$20,$30,$A0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25941"></span>6555</td>
+<td class="instruction">DEFB $22,$22,$20,$30,$A3,$A0,$A0,$A0,$A0,$A0,$A0,$A0,$A0,$B1,$C1,$C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25957"></span>6565</td>
+<td class="instruction">DEFB $10,$10,$20,$30,$30,$30,$41,$40,$51,$50,$61,$60,$60,$60,$64,$C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25973"></span>6575</td>
+<td class="instruction">DEFB $10,$10,$20,$30,$35,$30,$30,$40,$40,$50,$50,$60,$60,$60,$60,$C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25989"></span>6585</td>
+<td class="instruction">DEFB $10,$10,$20,$30,$35,$35,$30,$40,$40,$50,$50,$50,$50,$60,$60,$60</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="26005"></span>6595</td>
+<td class="instruction">DEFB $12,$12,$20,$30,$30,$30,$30,$40,$40,$50,$50,$50,$50,$60,$63,$60</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="26021"></span>65A5</td>
+<td class="instruction">DEFB $00,$00,$20,$32,$32,$32,$32,$40,$40,$40,$40,$50,$50,$50,$50,$50</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="26037"></span>65B5</td>
+<td class="instruction">DEFB $00,$00,$23,$20,$20,$20,$20,$24,$40,$40,$40,$40,$40,$40,$40,$40</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25541.html">63C5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25797">Map</a></td>
+<td class="next">
+Next: <a href="26053.html">65C5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

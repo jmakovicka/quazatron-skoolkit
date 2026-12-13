@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at 6C88</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27648.html">6C00</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27784">Map</a></td>
+<td class="next">
+Next: <a href="27911.html">6D07</a>
+</td>
+</tr>
+</table>
+<div class="description">6C88: Inter-level lift connection table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+21 six-byte records terminated by FF (referenced via <a href="25004.html#25012">61B4</a> and searched by <a href="54102.html">D356</a>). Each record contains: level (0-7), tile X (high nibble), tile Y (high nibble), lift shaft index (0-7), levels above, and levels below.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27784"></span>6C88</td>
+<td class="instruction">DEFB $01,$30,$70,$00,$00,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27790"></span>6C8E</td>
+<td class="instruction">DEFB $05,$60,$F0,$00,$06,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27796"></span>6C94</td>
+<td class="instruction">DEFB $01,$E0,$E0,$01,$00,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27802"></span>6C9A</td>
+<td class="instruction">DEFB $03,$10,$10,$01,$03,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27808"></span>6CA0</td>
+<td class="instruction">DEFB $03,$20,$F0,$02,$00,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27814"></span>6CA6</td>
+<td class="instruction">DEFB $05,$D0,$20,$02,$03,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27820"></span>6CAC</td>
+<td class="instruction">DEFB $07,$60,$50,$02,$03,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27826"></span>6CB2</td>
+<td class="instruction">DEFB $00,$10,$10,$03,$00,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27832"></span>6CB8</td>
+<td class="instruction">DEFB $01,$E0,$10,$03,$03,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27838"></span>6CBE</td>
+<td class="instruction">DEFB $03,$E0,$D0,$03,$03,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27844"></span>6CC4</td>
+<td class="instruction">DEFB $00,$C0,$20,$04,$00,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27850"></span>6CCA</td>
+<td class="instruction">DEFB $02,$50,$B0,$04,$03,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27856"></span>6CD0</td>
+<td class="instruction">DEFB $03,$40,$90,$04,$03,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27862"></span>6CD6</td>
+<td class="instruction">DEFB $06,$B0,$20,$04,$03,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27868"></span>6CDC</td>
+<td class="instruction">DEFB $02,$90,$30,$05,$00,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27874"></span>6CE2</td>
+<td class="instruction">DEFB $04,$B0,$40,$05,$03,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27880"></span>6CE8</td>
+<td class="instruction">DEFB $06,$70,$C0,$05,$03,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27886"></span>6CEE</td>
+<td class="instruction">DEFB $02,$B0,$60,$06,$00,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27892"></span>6CF4</td>
+<td class="instruction">DEFB $04,$E0,$C0,$06,$03,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27898"></span>6CFA</td>
+<td class="instruction">DEFB $06,$20,$10,$07,$00,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27904"></span>6D00</td>
+<td class="instruction">DEFB $07,$90,$D0,$07,$03,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27910"></span>6D06</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End-of-table terminator ($FF)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27648.html">6C00</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27784">Map</a></td>
+<td class="next">
+Next: <a href="27911.html">6D07</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

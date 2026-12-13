@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B87C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47218.html">B872</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47228">Map</a></td>
+<td class="next">
+Next: <a href="47275.html">B8AB</a>
+</td>
+</tr>
+</table>
+<div class="description">B87C: Initialise red HUD control panel and zero score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sets border red, paints the bottom 5-row HUD panel (<a href="27077.html#27091">69D3</a>), zeroes score, and refreshes the HUD.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47228"></span>B87C</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47230"></span>B87E</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Set border colour to red (port $FE = $02)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47232"></span>B880</td>
+<td class="instruction">LD HL,$B8AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47235"></span>B883</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47238"></span>B886</td>
+<td class="instruction">LD HL,<a href="47275.html">$B8AB</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47241"></span>B889</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47244"></span>B88C</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47247"></span>B88F</td>
+<td class="instruction">LD (<a href="45061.html#45146">$B05A</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in pending bonus points waiting to tick into score (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47250"></span>B892</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47252"></span>B894</td>
+<td class="instruction">LD HL,<a href="45061.html#45136">$B050</a></td>
+<td class="comment-1" rowspan="1">Point HL at current score (3-byte packed BCD, 6 digits)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47255"></span>B897</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47257"></span>B899</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47258"></span>B89A</td>
+<td class="instruction">DJNZ <a href="47228.html#47255">$B897</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47260"></span>B89C</td>
+<td class="instruction">CALL <a href="46997.html">$B795</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46997.html">B795</a> to unpack BCD score ($B050) and print on HUD panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47263"></span>B89F</td>
+<td class="instruction">LD A,$25</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47265"></span>B8A1</td>
+<td class="instruction">LD (<a href="45061.html#45156">$B064</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in HUD target enemy droid code character 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47268"></span>B8A4</td>
+<td class="instruction">LD (<a href="45061.html#45155">$B063</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in HUD target enemy droid code character 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47271"></span>B8A7</td>
+<td class="instruction">CALL <a href="47218.html">$B872</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47218.html">B872</a> to print target enemy droid 2-char code on HUD panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47274"></span>B8AA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47218.html">B872</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47228">Map</a></td>
+<td class="next">
+Next: <a href="47275.html">B8AB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

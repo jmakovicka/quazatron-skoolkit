@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at BE38</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48648.html">BE08</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48696">Map</a></td>
+<td class="next">
+Next: <a href="49151.html">BFFF</a>
+</td>
+</tr>
+</table>
+<div class="description">BE38: Render full 3D isometric city viewport into offscreen buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Renders the visible 16x16 isometric level map (<a href="44800.html#44980">AFB4</a>) into 8080-95FF using diagonal half-tile columns, ramp geometry, stacked cliff walls (<a href="49151.html">BFFF</a>), and AND-mask tiles (<a href="38403.html">9603</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48696"></span>
+<div class="comments">
+<div class="paragraph">
+Select the architectural tile table ($9603), initialise viewport coordinates, and pre-fill the offscreen work buffer ($8080) with $FF (solid black ink).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48696"></span>BE38</td>
+<td class="instruction">LD HL,<a href="38403.html">$9603</a></td>
+<td class="comment-1" rowspan="1">Point HL at isometric architectural tile sprite pointer table ($9603)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48699"></span>BE3B</td>
+<td class="instruction">LD (<a href="44800.html#44994">$AFC2</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in active sprite pointer table ($9603 tiles or $A403 sprites)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48702"></span>BE3E</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48703"></span>BE3F</td>
+<td class="instruction">LD (<a href="44800.html#44815">$AF0F</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base X high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48706"></span>BE42</td>
+<td class="instruction">LD HL,$8080</td>
+<td class="comment-1" rowspan="1">Point HL at isometric column work buffer ($8080)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48709"></span>BE45</td>
+<td class="instruction">LD (<a href="44800.html#44818">$AF12</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in offscreen target buffer address (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48712"></span>BE48</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48714"></span>BE4A</td>
+<td class="instruction">LD (<a href="44800.html#44925">$AF7D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity animation timer (hi) / frame index (lo)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48717"></span>BE4D</td>
+<td class="instruction">LD A,(<a href="44800.html#44849">$AF31</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport starting pixel Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48720"></span>BE50</td>
+<td class="instruction">LD (<a href="44800.html#44821">$AF15</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in blitter destination pixel Y (0-151)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48723"></span>BE53</td>
+<td class="instruction">LD A,(<a href="44800.html#44847">$AF2F</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport render height parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48726"></span>BE56</td>
+<td class="instruction">LD (<a href="44800.html#44823">$AF17</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite/buffer height in pixel rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48729"></span>BE59</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48730"></span>BE5A</td>
+<td class="instruction">LD (<a href="44800.html#44822">$AF16</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite vertical clip limit (height - 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48733"></span>BE5D</td>
+<td class="instruction">LD A,(<a href="44800.html#44828">$AF1C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport camera origin X (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48736"></span>BE60</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48737"></span>BE61</td>
+<td class="instruction">LD A,(<a href="44800.html#44850">$AF32</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport column start X offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48740"></span>BE64</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48741"></span>BE65</td>
+<td class="instruction">LD (<a href="44800.html#44908">$AF6C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current diagonal scan isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48744"></span>BE68</td>
+<td class="instruction">LD (<a href="44800.html#44906">$AF6A</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in column base isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48747"></span>BE6B</td>
+<td class="instruction">LD A,(<a href="44800.html#44829">$AF1D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport camera origin Y (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48750"></span>BE6E</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48751"></span>BE6F</td>
+<td class="instruction">LD A,(<a href="44800.html#44851">$AF33</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport column start Y offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48754"></span>BE72</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48755"></span>BE73</td>
+<td class="instruction">LD (<a href="44800.html#44909">$AF6D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48758"></span>BE76</td>
+<td class="instruction">LD (<a href="44800.html#44907">$AF6B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in column base isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48761"></span>BE79</td>
+<td class="instruction">LD A,(<a href="44800.html#44848">$AF30</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport starting screen column</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48764"></span>BE7C</td>
+<td class="instruction">LD (<a href="44800.html#44820">$AF14</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in blitter destination screen column (0-31)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48767"></span>BE7F</td>
+<td class="instruction">LD HL,(<a href="44800.html#44818">$AF12</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from offscreen target buffer address (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48770"></span>BE82</td>
+<td class="instruction">CALL <a href="49220.html">$C044</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49220.html">C044</a> to pre-fill offscreen isometric buffer with $FF (solid ink)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48773"></span>BE85</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48775"></span>BE87</td>
+<td class="instruction">LD (<a href="44800.html#44814">$AF0E</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base X pixel offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48778"></span>BE8A</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48780"></span>BE8C</td>
+<td class="instruction">LD (<a href="44800.html#44975">$AFAF</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in previous tile height along isometric column ($FF=void)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48783"></span>BE8F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48784"></span>BE90</td>
+<td class="instruction">LD (<a href="44800.html#44905">$AF69</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in column clipped below viewport flag ($FF = stop column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48787"></span>BE93</td>
+<td class="instruction">LD HL,$FFF0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48790"></span>BE96</td>
+<td class="instruction">LD (<a href="44800.html#44841">$AF29</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48793"></span>
+<div class="comments">
+<div class="paragraph">
+Main diagonal column scan: step down-left across the 16x16 map (gx -= 2, gy += 2) until reaching the front edge of the level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48793"></span>BE99</td>
+<td class="instruction">LD A,(<a href="44800.html#44908">$AF6C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current diagonal scan isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48796"></span>BE9C</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48797"></span>BE9D</td>
+<td class="instruction">CP $40</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48799"></span>BE9F</td>
+<td class="instruction">LD A,(<a href="44800.html#44909">$AF6D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48802"></span>BEA2</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48803"></span>BEA3</td>
+<td class="instruction">JR NC,<a href="48696.html#48809">$BEA9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48805"></span>BEA5</td>
+<td class="instruction">CP $40</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48807"></span>BEA7</td>
+<td class="instruction">JR C,<a href="48696.html#48881">$BEF1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48809"></span>BEA9</td>
+<td class="instruction">LD A,(<a href="44800.html#44975">$AFAF</a>)</td>
+<td class="comment-1" rowspan="1">Load A from previous tile height along isometric column ($FF=void)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48812"></span>BEAC</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48814"></span>BEAE</td>
+<td class="instruction">JR Z,<a href="48696.html#48843">$BECB</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48816"></span>BEB0</td>
+<td class="instruction">CP $FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48818"></span>BEB2</td>
+<td class="instruction">JR Z,<a href="48696.html#48875">$BEEB</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48820"></span>BEB4</td>
+<td class="instruction">CALL <a href="49151.html">$BFFF</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49151.html">BFFF</a> to stack vertical isometric cliff wall segments</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48823"></span>BEB7</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48825"></span>BEB9</td>
+<td class="instruction">CALL <a href="48648.html">$BE08</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48648.html">BE08</a> to plot isometric architectural half-tile sprite at current column Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48828"></span>BEBC</td>
+<td class="instruction">LD A,(<a href="44800.html#44905">$AF69</a>)</td>
+<td class="comment-1" rowspan="1">Load A from column clipped below viewport flag ($FF = stop column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48831"></span>BEBF</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48832"></span>BEC0</td>
+<td class="instruction">JP NZ,<a href="48696.html#49093">$BFC5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48835"></span>BEC3</td>
+<td class="instruction">LD C,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48837"></span>BEC5</td>
+<td class="instruction">CALL <a href="49451.html">$C12B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49451.html">C12B</a> to record terrain/void attribute boundaries in $B024 column table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48840"></span>BEC8</td>
+<td class="instruction">JP <a href="48696.html#49093">$BFC5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48843"></span>BECB</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48844"></span>BECC</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48845"></span>BECD</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48847"></span>BECF</td>
+<td class="instruction">JR C,<a href="48696.html#48857">$BED9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48849"></span>BED1</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48851"></span>BED3</td>
+<td class="instruction">CALL <a href="49451.html">$C12B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49451.html">C12B</a> to record terrain/void attribute boundaries in $B024 column table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48854"></span>BED6</td>
+<td class="instruction">JP <a href="48696.html#49093">$BFC5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48857"></span>BED9</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48858"></span>BEDA</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48860"></span>BEDC</td>
+<td class="instruction">JR NC,<a href="48696.html#48870">$BEE6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48862"></span>BEDE</td>
+<td class="instruction">SUB E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48863"></span>BEDF</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48865"></span>BEE1</td>
+<td class="instruction">JR NC,<a href="48696.html#48870">$BEE6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48867"></span>BEE3</td>
+<td class="instruction">JP <a href="48696.html#49093">$BFC5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48870"></span>BEE6</td>
+<td class="instruction">LD A,$FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48872"></span>BEE8</td>
+<td class="instruction">LD (<a href="44800.html#44975">$AFAF</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in previous tile height along isometric column ($FF=void)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48875"></span>BEEB</td>
+<td class="instruction">CALL <a href="49562.html">$C19A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49562.html">C19A</a> to advance isometric column Y coordinate ($AF29) by 8 pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48878"></span>BEEE</td>
+<td class="instruction">JP <a href="48696.html#49074">$BFB2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48881"></span>
+<div class="comments">
+<div class="paragraph">
+Compute the 16x16 map byte offset ((gy &gt;&gt; 2) &lt;&lt; 4) | (gx &gt;&gt; 2), extract tile elevation (bits 4-7) and feature type (bits 0-2), and adjust ramp heights (features 1 &amp; 2).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48881"></span>BEF1</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Compute 16x16 map offset ((gy &gt;&gt; 2) &lt;&lt; 4) | (gx &gt;&gt; 2) into DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48882"></span>BEF2</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48883"></span>BEF3</td>
+<td class="instruction">RL E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48885"></span>BEF5</td>
+<td class="instruction">RL E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48887"></span>BEF7</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48888"></span>BEF8</td>
+<td class="instruction">RR E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48890"></span>BEFA</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48891"></span>BEFB</td>
+<td class="instruction">RR E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48893"></span>BEFD</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48894"></span>BEFE</td>
+<td class="instruction">RR E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48896"></span>BF00</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48897"></span>BF01</td>
+<td class="instruction">RR E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48899"></span>BF03</td>
+<td class="instruction">AND $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48901"></span>BF05</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48902"></span>BF06</td>
+<td class="instruction">LD HL,(<a href="44800.html#44980">$AFB4</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pointer to active 256-byte level map ($61C5 + lvl*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48905"></span>BF09</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48906"></span>BF0A</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48907"></span>BF0B</td>
+<td class="instruction">LD (<a href="49219.html">$C043</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in ramp extra-drop flag for lower ramp half</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48910"></span>BF0E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Extract tile elevation (bits 4-7) into $AFB0 (pixels) and $AFAE (units)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48911"></span>BF0F</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48912"></span>BF10</td>
+<td class="instruction">AND $78</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48914"></span>BF12</td>
+<td class="instruction">LD (<a href="44800.html#44976">$AFB0</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current tile elevation * 8 (pixels)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48917"></span>BF15</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48918"></span>BF16</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48919"></span>BF17</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48920"></span>BF18</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48922"></span>BF1A</td>
+<td class="instruction">LD (<a href="44800.html#44974">$AFAE</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current isometric tile effective height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48925"></span>BF1D</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48926"></span>BF1E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Extract tile feature type (0=floor, 1-2=ramps, 3=lift, 4=terminal, 5=grating, 6=recharger)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48927"></span>BF1F</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48929"></span>BF21</td>
+<td class="instruction">LD (<a href="44800.html#44977">$AFB1</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current tile feature type (0-6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48932"></span>BF24</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48934"></span>BF26</td>
+<td class="instruction">JR Z,<a href="48696.html#48949">$BF35</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48936"></span>BF28</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48938"></span>BF2A</td>
+<td class="instruction">JR NZ,<a href="48696.html#48973">$BF4D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48940"></span>BF2C</td>
+<td class="instruction">LD A,(<a href="44800.html#44909">$AF6D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48943"></span>BF2F</td>
+<td class="instruction">AND $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48945"></span>BF31</td>
+<td class="instruction">JR Z,<a href="48696.html#48968">$BF48</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48947"></span>BF33</td>
+<td class="instruction">JR <a href="48696.html#48956">$BF3C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48949"></span>BF35</td>
+<td class="instruction">LD A,(<a href="44800.html#44909">$AF6D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48952"></span>BF38</td>
+<td class="instruction">AND $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48954"></span>BF3A</td>
+<td class="instruction">JR NZ,<a href="48696.html#48968">$BF48</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48956"></span>BF3C</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48958"></span>BF3E</td>
+<td class="instruction">LD (<a href="49219.html">$C043</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in ramp extra-drop flag for lower ramp half</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48961"></span>BF41</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48962"></span>BF42</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48963"></span>BF43</td>
+<td class="instruction">LD (<a href="44800.html#44974">$AFAE</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current isometric tile effective height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48966"></span>BF46</td>
+<td class="instruction">JR <a href="48696.html#48973">$BF4D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="48968"></span>BF48</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48969"></span>BF49</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48970"></span>BF4A</td>
+<td class="instruction">LD (<a href="44800.html#44974">$AFAE</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current isometric tile effective height</td>
+</tr>
+<tr>
+<td class="address-2"><span id="48973"></span>BF4D</td>
+<td class="instruction">LD A,(<a href="44800.html#44975">$AFAF</a>)</td>
+<td class="comment-1" rowspan="1">Load A from previous tile height along isometric column ($FF=void)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48976"></span>BF50</td>
+<td class="instruction">CP $FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48978"></span>BF52</td>
+<td class="instruction">JR C,<a href="48696.html#49026">$BF82</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48980"></span>BF54</td>
+<td class="instruction">LD A,(<a href="44800.html#44976">$AFB0</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current tile elevation * 8 (pixels)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48983"></span>BF57</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48984"></span>BF58</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48986"></span>BF5A</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48987"></span>BF5B</td>
+<td class="instruction">LD HL,(<a href="44800.html#44841">$AF29</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48990"></span>BF5E</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48992"></span>BF60</td>
+<td class="instruction">LD A,(<a href="44800.html#44977">$AFB1</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current tile feature type (0-6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48995"></span>BF63</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48997"></span>BF65</td>
+<td class="instruction">JR Z,<a href="48696.html#49003">$BF6B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="48999"></span>BF67</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49001"></span>BF69</td>
+<td class="instruction">JR NZ,<a href="48696.html#49007">$BF6F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49003"></span>BF6B</td>
+<td class="instruction">LD DE,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49006"></span>BF6E</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49007"></span>BF6F</td>
+<td class="instruction">LD (<a href="44800.html#44841">$AF29</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49010"></span>BF72</td>
+<td class="instruction">LD A,(<a href="44800.html#44975">$AFAF</a>)</td>
+<td class="comment-1" rowspan="1">Load A from previous tile height along isometric column ($FF=void)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49013"></span>BF75</td>
+<td class="instruction">LD C,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49015"></span>BF77</td>
+<td class="instruction">CP $FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49017"></span>BF79</td>
+<td class="instruction">JR Z,<a href="48696.html#49021">$BF7D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49019"></span>BF7B</td>
+<td class="instruction">LD C,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49021"></span>BF7D</td>
+<td class="instruction">CALL <a href="49451.html">$C12B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49451.html">C12B</a> to record terrain/void attribute boundaries in $B024 column table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49024"></span>BF80</td>
+<td class="instruction">JR <a href="48696.html#49039">$BF8F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49026"></span>
+<div class="comments">
+<div class="paragraph">
+Stack vertical cliff walls via $BFFF whenever elevation drops, then carve out the bright floor or feature tile face using AND-mask sprites from $9603.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49026"></span>BF82</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49027"></span>BF83</td>
+<td class="instruction">CALL <a href="49151.html">$BFFF</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49151.html">BFFF</a> to stack vertical isometric cliff wall segments</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49030"></span>BF86</td>
+<td class="instruction">LD A,(<a href="49219.html">$C043</a>)</td>
+<td class="comment-1" rowspan="1">Load A from ramp extra-drop flag for lower ramp half</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49033"></span>BF89</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49034"></span>BF8A</td>
+<td class="instruction">JR Z,<a href="48696.html#49039">$BF8F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49036"></span>BF8C</td>
+<td class="instruction">CALL <a href="49562.html">$C19A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49562.html">C19A</a> to advance isometric column Y coordinate ($AF29) by 8 pixels</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49039"></span>BF8F</td>
+<td class="instruction">LD A,(<a href="44800.html#44977">$AFB1</a>)</td>
+<td class="comment-1" rowspan="1">Select plain floor ($B008 + 7) or special feature tile (feat * 2 + $21)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49042"></span>BF92</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49043"></span>BF93</td>
+<td class="instruction">JR NZ,<a href="48696.html#49053">$BF9D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49045"></span>BF95</td>
+<td class="instruction">LD C,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49047"></span>BF97</td>
+<td class="instruction">LD A,(<a href="45061.html#45064">$B008</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active level isometric wall texture base (2, 10, 18 or 26)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49050"></span>BF9A</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49051"></span>BF9B</td>
+<td class="instruction">JR <a href="48696.html#49056">$BFA0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49053"></span>BF9D</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49054"></span>BF9E</td>
+<td class="instruction">ADD A,$21</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49056"></span>BFA0</td>
+<td class="instruction">CALL <a href="48648.html">$BE08</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48648.html">BE08</a> to plot isometric architectural half-tile sprite at current column Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49059"></span>BFA3</td>
+<td class="instruction">CALL <a href="49562.html">$C19A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49562.html">C19A</a> to advance isometric column Y coordinate ($AF29) by 8 pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49062"></span>BFA6</td>
+<td class="instruction">LD A,(<a href="44800.html#44974">$AFAE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current isometric tile effective height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49065"></span>BFA9</td>
+<td class="instruction">LD (<a href="44800.html#44975">$AFAF</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in previous tile height along isometric column ($FF=void)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49068"></span>BFAC</td>
+<td class="instruction">LD A,(<a href="44800.html#44905">$AF69</a>)</td>
+<td class="comment-1" rowspan="1">Load A from column clipped below viewport flag ($FF = stop column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49071"></span>BFAF</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49072"></span>BFB0</td>
+<td class="instruction">JR NZ,<a href="48696.html#49093">$BFC5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49074"></span>BFB2</td>
+<td class="instruction">LD A,(<a href="44800.html#44909">$AF6D</a>)</td>
+<td class="comment-1" rowspan="1">Step diagonally down-left along column: gy += 2, gx -= 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49077"></span>BFB5</td>
+<td class="instruction">ADD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49079"></span>BFB7</td>
+<td class="instruction">LD (<a href="44800.html#44909">$AF6D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49082"></span>BFBA</td>
+<td class="instruction">LD A,(<a href="44800.html#44908">$AF6C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current diagonal scan isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49085"></span>BFBD</td>
+<td class="instruction">SUB $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49087"></span>BFBF</td>
+<td class="instruction">LD (<a href="44800.html#44908">$AF6C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current diagonal scan isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49090"></span>BFC2</td>
+<td class="instruction">JP <a href="48696.html#48793">$BE99</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49093"></span>
+<div class="comments">
+<div class="paragraph">
+Advance to the next 16-pixel vertical column across the viewport and flush completed strips into $8300.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49093"></span>BFC5</td>
+<td class="instruction">LD A,(<a href="44800.html#44907">$AF6B</a>)</td>
+<td class="comment-1" rowspan="1">Step to next 16-pixel vertical column: gx += 2, gy += 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49096"></span>BFC8</td>
+<td class="instruction">ADD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49098"></span>BFCA</td>
+<td class="instruction">LD (<a href="44800.html#44907">$AF6B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in column base isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49101"></span>BFCD</td>
+<td class="instruction">LD (<a href="44800.html#44909">$AF6D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49104"></span>BFD0</td>
+<td class="instruction">LD A,(<a href="44800.html#44906">$AF6A</a>)</td>
+<td class="comment-1" rowspan="1">Load A from column base isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49107"></span>BFD3</td>
+<td class="instruction">ADD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49109"></span>BFD5</td>
+<td class="instruction">LD (<a href="44800.html#44906">$AF6A</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in column base isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49112"></span>BFD8</td>
+<td class="instruction">LD (<a href="44800.html#44908">$AF6C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current diagonal scan isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49115"></span>BFDB</td>
+<td class="instruction">LD A,(<a href="44800.html#44845">$AF2D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from single-column vs full-viewport render mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49118"></span>BFDE</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49120"></span>BFE0</td>
+<td class="instruction">JR Z,<a href="48696.html#49147">$BFFB</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49122"></span>BFE2</td>
+<td class="instruction">LD A,(<a href="44800.html#44814">$AF0E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from sprite blitter base X pixel offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49125"></span>BFE5</td>
+<td class="instruction">ADD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49127"></span>BFE7</td>
+<td class="instruction">CP $20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49129"></span>BFE9</td>
+<td class="instruction">JP C,<a href="48696.html#48775">$BE87</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49132"></span>BFEC</td>
+<td class="instruction">CALL <a href="49573.html">$C1A5</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49573.html">C1A5</a> to copy rendered column strip into linear viewport buffer ($8300)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49135"></span>BFEF</td>
+<td class="instruction">LD A,(<a href="44800.html#44820">$AF14</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination screen column (0-31)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49138"></span>BFF2</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49140"></span>BFF4</td>
+<td class="instruction">CP $1D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49142"></span>BFF6</td>
+<td class="instruction">JP C,<a href="48696.html#48764">$BE7C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49145"></span>BFF9</td>
+<td class="instruction">JR <a href="48696.html#49150">$BFFE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49147"></span>BFFB</td>
+<td class="instruction">CALL <a href="49573.html">$C1A5</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49573.html">C1A5</a> to copy rendered column strip into linear viewport buffer ($8300)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49150"></span>BFFE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48648.html">BE08</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48696">Map</a></td>
+<td class="next">
+Next: <a href="49151.html">BFFF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

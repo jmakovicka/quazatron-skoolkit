@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CFB8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52914.html">CEB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53176">Map</a></td>
+<td class="next">
+Next: <a href="53250.html">D002</a>
+</td>
+</tr>
+</table>
+<div class="description">CFB8: Computer Terminal &amp; Droid Data Display encyclopedia</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Displays 'ACCESS GRANTED' and launches the interactive Droid Data Display encyclopedia and map viewer (<a href="53281.html">D021</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53176"></span>
+<div class="comments">
+<div class="paragraph">
+Run the static-noise transition, display KLP 2's unit header and 'ACCESS GRANTED', and enter the terminal menu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53176"></span>CFB8</td>
+<td class="instruction">CALL <a href="46731.html">$B68B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46731.html">B68B</a> to wait for all directional and fire controls to be released</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53179"></span>CFBB</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53181"></span>CFBD</td>
+<td class="instruction">CALL <a href="47135.html">$B81F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47135.html">B81F</a> to run static-noise screen transition effect</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53184"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="53281.html">D021</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53184"></span>CFC0</td>
+<td class="instruction">CALL <a href="47355.html">$B8FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47355.html">B8FB</a> to draw blank framed screen with QUAZATRON title logo</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53187"></span>CFC3</td>
+<td class="instruction">LD HL,$D01B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53190"></span>CFC6</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53193"></span>CFC9</td>
+<td class="instruction">LD DE,$4883</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53196"></span>CFCC</td>
+<td class="instruction">CALL <a href="47568.html">$B9D0</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47568.html">B9D0</a> to print full droid designation and class name at DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53199"></span>CFCF</td>
+<td class="instruction">LD DE,$48C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53202"></span>CFD2</td>
+<td class="instruction">LD A,$32</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53204"></span>CFD4</td>
+<td class="instruction">CALL <a href="45542.html#45549">$B1ED</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html#45549">B1ED</a> to look up word in $77C0 dictionary ("ACCESS GRANTED")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53207"></span>CFD7</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53210"></span>CFDA</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53212"></span>CFDC</td>
+<td class="instruction">LD (<a href="44800.html#44925">$AF7D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity animation timer (hi) / frame index (lo)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53215"></span>CFDF</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53216"></span>CFE0</td>
+<td class="instruction">LD (<a href="44800.html#44815">$AF0F</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base X high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53219"></span>CFE3</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53221"></span>CFE5</td>
+<td class="instruction">LD (<a href="44800.html#44814">$AF0E</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base X pixel offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53224"></span>CFE8</td>
+<td class="instruction">LD (<a href="44800.html#44816">$AF10</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53227"></span>CFEB</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53229"></span>CFED</td>
+<td class="instruction">LD (<a href="44800.html#44823">$AF17</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite/buffer height in pixel rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53232"></span>CFF0</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="53233"></span>CFF1</td>
+<td class="instruction">LD (<a href="44800.html#44822">$AF16</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in sprite vertical clip limit (height - 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53236"></span>CFF4</td>
+<td class="instruction">LD HL,$E700</td>
+<td class="comment-1" rowspan="1">Point HL at Grapple circuit-board / terminal scratch workspace ($E700)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53239"></span>CFF7</td>
+<td class="instruction">LD (<a href="44800.html#44818">$AF12</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in offscreen target buffer address (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53242"></span>CFFA</td>
+<td class="instruction">LD HL,<a href="41987.html">$A403</a></td>
+<td class="comment-1" rowspan="1">Point HL at entity/droid/weapon/explosion sprite pointer table ($A403)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53245"></span>CFFD</td>
+<td class="instruction">LD (<a href="44800.html#44994">$AFC2</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in active sprite pointer table ($9603 tiles or $A403 sprites)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53248"></span>D000</td>
+<td class="instruction">JR <a href="53281.html">$D021</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53281.html">D021</a> (run Computer Terminal interactive menu and encyclopedia browser)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52914.html">CEB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53176">Map</a></td>
+<td class="next">
+Next: <a href="53250.html">D002</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

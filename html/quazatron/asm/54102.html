@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at D356</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54057.html">D329</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54102">Map</a></td>
+<td class="next">
+Next: <a href="54354.html">D452</a>
+</td>
+</tr>
+</table>
+<div class="description">D356: Inter-level Lift controller and level transfer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Displays the city schematic (<a href="54354.html">D452</a>), matches KLP 2's tile against the 21-entry lift table (<a href="27784.html">6C88</a>), animates lift travel with SFX 0E/0F and transfers KLP 2 to the chosen level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54102"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the 8-level city schematic and locate KLP 2's current (level, tile X, tile Y) in the 21-entry lift table ($6C88).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54102"></span>D356</td>
+<td class="instruction">CALL <a href="46731.html">$B68B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46731.html">B68B</a> to wait for all directional and fire controls to be released</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54105"></span>D359</td>
+<td class="instruction">LD A,(<a href="44800.html#44811">$AF0B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54108"></span>D35C</td>
+<td class="instruction">LD (<a href="45061.html#45132">$B04C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in level number saved before entering lift schematic</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54111"></span>D35F</td>
+<td class="instruction">CALL <a href="54354.html">$D452</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54354.html">D452</a> to draw 8-level city map and lift shaft schematic</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54114"></span>D362</td>
+<td class="instruction">LD HL,(<a href="25004.html#25012">$61B4</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 21 inter-level lifts ($6C88)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54117"></span>D365</td>
+<td class="instruction">LD A,(<a href="44800.html#44940">$AF8C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54120"></span>D368</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54122"></span>D36A</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54123"></span>D36B</td>
+<td class="instruction">LD A,(<a href="44800.html#44941">$AF8D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54126"></span>D36E</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54128"></span>D370</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54129"></span>D371</td>
+<td class="instruction">LD A,(<a href="44800.html#44811">$AF0B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54132"></span>D374</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54133"></span>D375</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54134"></span>D376</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54135"></span>D377</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54137"></span>D379</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54138"></span>D37A</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54139"></span>D37B</td>
+<td class="instruction">JR NZ,<a href="54102.html#54152">$D388</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54141"></span>D37D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54142"></span>D37E</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54143"></span>D37F</td>
+<td class="instruction">JR NZ,<a href="54102.html#54152">$D388</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54145"></span>D381</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54146"></span>D382</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54147"></span>D383</td>
+<td class="instruction">CP E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54148"></span>D384</td>
+<td class="instruction">JR Z,<a href="54102.html#54159">$D38F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54150"></span>D386</td>
+<td class="instruction">JR <a href="54102.html#54153">$D389</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54152"></span>D388</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54153"></span>D389</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54154"></span>D38A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54155"></span>D38B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54156"></span>D38C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54157"></span>D38D</td>
+<td class="instruction">JR <a href="54102.html#54133">$D375</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54159"></span>D38F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54160"></span>D390</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54161"></span>D391</td>
+<td class="instruction">LD (<a href="44800.html#44834">$AF22</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active lift shaft index (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54164"></span>D394</td>
+<td class="instruction">LD (<a href="44800.html#44835">$AF23</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in pointer to active lift entry in $6C88 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54167"></span>D397</td>
+<td class="instruction">LD HL,(<a href="25004.html#25016">$61B8</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 8 lift shaft schematic entries ($6D30)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54170"></span>D39A</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54171"></span>D39B</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54173"></span>D39D</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54174"></span>D39E</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54175"></span>D39F</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54176"></span>D3A0</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54177"></span>D3A1</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54178"></span>D3A2</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54179"></span>D3A3</td>
+<td class="instruction">AND $1F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54181"></span>D3A5</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54182"></span>D3A6</td>
+<td class="instruction">LD HL,(<a href="25004.html#25014">$61B6</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 8 level map schematic entries ($6D07)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54185"></span>D3A9</td>
+<td class="instruction">LD A,(<a href="44800.html#44811">$AF0B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54188"></span>D3AC</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54189"></span>D3AD</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54190"></span>D3AE</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54191"></span>D3AF</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54192"></span>D3B0</td>
+<td class="instruction">ADD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54194"></span>D3B2</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54195"></span>D3B3</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54196"></span>D3B4</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54197"></span>D3B5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54198"></span>D3B6</td>
+<td class="instruction">LD H,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54199"></span>D3B7</td>
+<td class="instruction">AND $E0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54201"></span>D3B9</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54202"></span>D3BA</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54203"></span>D3BB</td>
+<td class="instruction">LD (<a href="45061.html#45130">$B04A</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in attribute address of flashing lift schematic cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54206"></span>D3BE</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54207"></span>D3BF</td>
+<td class="instruction">LD (<a href="45061.html#45129">$B049</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in saved attribute byte under lift schematic cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54210"></span>D3C2</td>
+<td class="instruction">LD (HL),$47</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54212"></span>
+<div class="comments">
+<div class="paragraph">
+Interactive lift shaft loop: wait for Up/Down to ride to an adjacent level (animating the flashing white cursor with SFX $0E/$0F) or Fire to exit onto the selected level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54212"></span>D3C4</td>
+<td class="instruction">LD A,(<a href="44800.html#45002">$AFCA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54215"></span>D3C7</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54216"></span>D3C8</td>
+<td class="instruction">JP NZ,<a href="54102.html#54353">$D451</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54219"></span>D3CB</td>
+<td class="instruction">LD A,(<a href="44800.html#45005">$AFCD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54222"></span>D3CE</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54223"></span>D3CF</td>
+<td class="instruction">LD A,(<a href="44800.html#45006">$AFCE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54226"></span>D3D2</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54227"></span>D3D3</td>
+<td class="instruction">JR NZ,<a href="54102.html#54234">$D3DA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54229"></span>D3D5</td>
+<td class="instruction">CALL <a href="46762.html">$B6AA</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46762.html">B6AA</a> to poll controls and check Pause ('H') key</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54232"></span>D3D8</td>
+<td class="instruction">JR <a href="54102.html#54212">$D3C4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54234"></span>D3DA</td>
+<td class="instruction">LD HL,(<a href="44800.html#44835">$AF23</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pointer to active lift entry in $6C88 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54237"></span>D3DD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54238"></span>D3DE</td>
+<td class="instruction">LD DE,$FFE0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54241"></span>D3E1</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54243"></span>D3E3</td>
+<td class="instruction">LD C,$0E</td>
+<td class="comment-1" rowspan="1">Play ascending ($0E) or descending ($0F) lift step tone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54245"></span>D3E5</td>
+<td class="instruction">JR NC,<a href="54102.html#54253">$D3ED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54247"></span>D3E7</td>
+<td class="instruction">LD C,$0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54249"></span>D3E9</td>
+<td class="instruction">LD DE,$0020</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54252"></span>D3EC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54253"></span>D3ED</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54254"></span>D3EE</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54255"></span>D3EF</td>
+<td class="instruction">JR Z,<a href="54102.html#54347">$D44B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54257"></span>D3F1</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54258"></span>D3F2</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54259"></span>D3F3</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request sound effect ID in A via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54262"></span>D3F6</td>
+<td class="instruction">LD HL,(<a href="45061.html#45130">$B04A</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from attribute address of flashing lift schematic cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54265"></span>D3F9</td>
+<td class="instruction">LD A,(<a href="45061.html#45129">$B049</a>)</td>
+<td class="comment-1" rowspan="1">Load A from saved attribute byte under lift schematic cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54268"></span>D3FC</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54269"></span>D3FD</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54270"></span>D3FE</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54271"></span>D3FF</td>
+<td class="instruction">LD (<a href="45061.html#45129">$B049</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in saved attribute byte under lift schematic cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54274"></span>D402</td>
+<td class="instruction">LD (HL),$47</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54276"></span>D404</td>
+<td class="instruction">LD (<a href="45061.html#45130">$B04A</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in attribute address of flashing lift schematic cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54279"></span>D407</td>
+<td class="instruction">LD HL,<a href="32512.html#32768">$8000</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54282"></span>D40A</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54283"></span>D40B</td>
+<td class="instruction">JR NZ,<a href="54102.html#54282">$D40A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54285"></span>D40D</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54286"></span>D40E</td>
+<td class="instruction">JR NZ,<a href="54102.html#54282">$D40A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54288"></span>D410</td>
+<td class="instruction">DJNZ <a href="54102.html#54262">$D3F6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54290"></span>D412</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54291"></span>D413</td>
+<td class="instruction">LD DE,$0006</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54294"></span>D416</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54295"></span>D417</td>
+<td class="instruction">JR Z,<a href="54102.html#54300">$D41C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54297"></span>D419</td>
+<td class="instruction">LD DE,$FFFA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54300"></span>D41C</td>
+<td class="instruction">LD HL,(<a href="44800.html#44835">$AF23</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pointer to active lift entry in $6C88 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54303"></span>D41F</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54304"></span>D420</td>
+<td class="instruction">LD (<a href="44800.html#44835">$AF23</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in pointer to active lift entry in $6C88 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54307"></span>D423</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54308"></span>D424</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54309"></span>D425</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54310"></span>D426</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Update active level ($AF0B) and landing coordinates ($AF1E-$AF21)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54311"></span>D427</td>
+<td class="instruction">LD (<a href="44800.html#44811">$AF0B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54314"></span>D42A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54315"></span>D42B</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54316"></span>D42C</td>
+<td class="instruction">ADD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54318"></span>D42E</td>
+<td class="instruction">LD (<a href="44800.html#44832">$AF20</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn world X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54321"></span>D431</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54322"></span>D432</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54323"></span>D433</td>
+<td class="instruction">AND $3C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54325"></span>D435</td>
+<td class="instruction">LD (<a href="44800.html#44830">$AF1E</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn camera X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54328"></span>D438</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54329"></span>D439</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54330"></span>D43A</td>
+<td class="instruction">ADD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54332"></span>D43C</td>
+<td class="instruction">LD (<a href="44800.html#44833">$AF21</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn world Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54335"></span>D43F</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54336"></span>D440</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54337"></span>D441</td>
+<td class="instruction">AND $3C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54339"></span>D443</td>
+<td class="instruction">SUB $1C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54341"></span>D445</td>
+<td class="instruction">LD (<a href="44800.html#44831">$AF1F</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn camera Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54344"></span>D448</td>
+<td class="instruction">CALL <a href="54354.html#54367">$D45F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54354.html#54367">D45F</a> to draw 8 level bars on schematic (highlighting active levels red with Detector)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54347"></span>D44B</td>
+<td class="instruction">CALL <a href="46731.html">$B68B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46731.html">B68B</a> to wait for all directional and fire controls to be released</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54350"></span>D44E</td>
+<td class="instruction">JP <a href="54102.html#54212">$D3C4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54353"></span>D451</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54057.html">D329</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54102">Map</a></td>
+<td class="next">
+Next: <a href="54354.html">D452</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CE79</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52847.html">CE6F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52857">Map</a></td>
+<td class="next">
+Next: <a href="52893.html">CE9D</a>
+</td>
+</tr>
+</table>
+<div class="description">CE79: Decrement active Grapple pulse timers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Ticks down remaining pulse lifetimes in CEDB.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52857"></span>CE79</td>
+<td class="instruction">LD HL,$CEDB</td>
+<td class="comment-1" rowspan="1">Point HL at Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52860"></span>CE7C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52861"></span>CE7D</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52862"></span>CE7E</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52863"></span>CE7F</td>
+<td class="instruction">SUB $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52865"></span>CE81</td>
+<td class="instruction">DAA</td>
+<td class="comment-1" rowspan="1">Decimal-adjust A for packed BCD score arithmetic</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52866"></span>CE82</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52867"></span>CE83</td>
+<td class="instruction">LD DE,$CEDD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52870"></span>CE86</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52871"></span>CE87</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52873"></span>CE89</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52874"></span>CE8A</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52875"></span>CE8B</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52877"></span>CE8D</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52878"></span>CE8E</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52880"></span>CE90</td>
+<td class="instruction">LD HL,$CEDC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52883"></span>CE93</td>
+<td class="instruction">LD DE,$50A9</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52886"></span>CE96</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52889"></span>CE99</td>
+<td class="instruction">LD A,($CEDB)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52892"></span>CE9C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52847.html">CE6F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52857">Map</a></td>
+<td class="next">
+Next: <a href="52893.html">CE9D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

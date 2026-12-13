@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at DE70</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56940.html">DE6C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56944">Map</a></td>
+<td class="next">
+Next: <a href="58070.html">E2D6</a>
+</td>
+</tr>
+</table>
+<div class="description">DE70: Main game entry point, IM2 setup, city/level init &amp; main game loop</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Primary entry point (PC = DE70). Installs IM 2 (<a href="48429.html">BD2D</a>), runs Control Selection (<a href="47398.html">B926</a>) and Title screen, spawns 8x12 procedural droids in A1B0 renders the isometric level (<a href="48696.html">BE38</a>), and executes the main gameplay and smooth-scrolling loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56944"></span>
+<div class="comments">
+<div class="paragraph">
+Install the IM 2 interrupt handler (writing 'JP $BD2D' at $E6E6 and filling $9C00-$9D00 with $E6), then display the Control Selection menu and Title/High-Score screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56944"></span>DE70</td>
+<td class="instruction">LD HL,$E6E6</td>
+<td class="comment-1" rowspan="1">Point HL at IM2 vector jump target ($E6E6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56947"></span>DE73</td>
+<td class="instruction">LD (HL),$C3</td>
+<td class="comment-1" rowspan="1">Write opcode $C3 (JP) at $E6E6 (overwriting orphaned dead code!)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56949"></span>DE75</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56950"></span>DE76</td>
+<td class="instruction">LD DE,<a href="48429.html">$BD2D</a></td>
+<td class="comment-1" rowspan="1">Load IM2 sound/interrupt handler address (<a href="48429.html">BD2D</a>) into DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56953"></span>DE79</td>
+<td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56954"></span>DE7A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56955"></span>DE7B</td>
+<td class="instruction">LD (HL),D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56956"></span>DE7C</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56957"></span>DE7D</td>
+<td class="instruction">LD A,$9C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56959"></span>DE7F</td>
+<td class="instruction">LD I,A</td>
+<td class="comment-1" rowspan="1">Set interrupt vector page register I = $9C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56961"></span>DE81</td>
+<td class="instruction">IM 2</td>
+<td class="comment-1" rowspan="1">Switch Z80 to Interrupt Mode 2 (vectors via I=$9C -&gt; $E6E6 -&gt; <a href="48429.html">BD2D</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56963"></span>DE83</td>
+<td class="instruction">LD HL,$9C00</td>
+<td class="comment-1" rowspan="1">Fill 257-byte IM2 vector table ($9C00-$9D00) with $E6 -&gt; vectors to $E6E6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56966"></span>DE86</td>
+<td class="instruction">LD (HL),$E6</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56968"></span>DE88</td>
+<td class="instruction">LD BC,$0100</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56971"></span>DE8B</td>
+<td class="instruction">LD DE,$9C01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56974"></span>DE8E</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56976"></span>DE90</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56977"></span>DE91</td>
+<td class="instruction">CALL <a href="47398.html">$B926</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47398.html">B926</a> to display and run Control Selection menu</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56980"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="58086.html">E2E6</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56980"></span>DE94</td>
+<td class="instruction">CALL <a href="47355.html">$B8FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47355.html">B8FB</a> to draw blank framed screen with QUAZATRON title logo</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56983"></span>DE97</td>
+<td class="instruction">LD HL,$E639</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56986"></span>DE9A</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56989"></span>DE9D</td>
+<td class="instruction">LD HL,$E63F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56992"></span>DEA0</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56995"></span>DEA3</td>
+<td class="instruction">LD DE,$40F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56998"></span>DEA6</td>
+<td class="instruction">LD HL,$E632</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57001"></span>DEA9</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57004"></span>DEAC</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57005"></span>DEAD</td>
+<td class="instruction">LD HL,<a href="58920.html">$E628</a></td>
+<td class="comment-1" rowspan="1">Point HL at high score initials string ('SRT   ')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57008"></span>DEB0</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57011"></span>DEB3</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57013"></span>DEB5</td>
+<td class="instruction">CALL <a href="46825.html">$B6E9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46825.html">B6E9</a> to timed delay loop (with early fire-button skip)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57016"></span>DEB8</td>
+<td class="instruction">CALL <a href="47228.html">$B87C</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47228.html">B87C</a> to initialise red bottom HUD panel and reset score to 000000</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57019"></span>
+<div class="comments">
+<div class="paragraph">
+Initialise a new game: reset KLP 2 to starting components ($E67C), set City 0 (QUAZATRON), and display the transport banner.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57019"></span>DEBB</td>
+<td class="instruction">CALL <a href="59004.html">$E67C</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59004.html">E67C</a> to reset KLP 2 to starting components ($6C00) and full energy capacity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57022"></span>DEBE</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start new game at City 0 (QUAZATRON)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57023"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="58086.html">E2E6</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57023"></span>DEBF</td>
+<td class="instruction">LD (<a href="44800.html#44812">$AF0C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current city index (0=Quazatron .. 7=IBMOS)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57026"></span>DEC2</td>
+<td class="instruction">CALL <a href="47355.html">$B8FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47355.html">B8FB</a> to draw blank framed screen with QUAZATRON title logo</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57029"></span>DEC5</td>
+<td class="instruction">LD DE,$4824</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57032"></span>DEC8</td>
+<td class="instruction">LD A,$99</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57034"></span>DECA</td>
+<td class="instruction">CALL <a href="45669.html">$B265</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45669.html">B265</a> to print word-indexed sentence from $73B9 at DE ("PREPARE TO TRANSPORT TO / THE CITY OF")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57037"></span>DECD</td>
+<td class="instruction">LD A,(<a href="44800.html#44812">$AF0C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current city index (0=Quazatron .. 7=IBMOS)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57040"></span>DED0</td>
+<td class="instruction">ADD A,$CC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57042"></span>DED2</td>
+<td class="instruction">CALL <a href="45542.html#45549">$B1ED</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html#45549">B1ED</a> to look up word in $77C0 dictionary</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57045"></span>DED5</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57048"></span>DED8</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57049"></span>DED9</td>
+<td class="instruction">CALL <a href="46825.html">$B6E9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46825.html">B6E9</a> to timed delay loop (with early fire-button skip)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57052"></span>DEDC</td>
+<td class="instruction">LD HL,$A180</td>
+<td class="comment-1" rowspan="1">Point HL at sprite scratchpad buffer ($A180)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57055"></span>DEDF</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57057"></span>DEE1</td>
+<td class="instruction">LD HL,$9D02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57060"></span>DEE4</td>
+<td class="instruction">LD (<a href="45061.html#45065">$B009</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in sprite save-buffer allocation pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57063"></span>DEE7</td>
+<td class="instruction">LD A,$3F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57065"></span>DEE9</td>
+<td class="instruction">LD (<a href="44800.html#44947">$AF93</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 current energy level (0-$3F)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57068"></span>DEEC</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57070"></span>DEEE</td>
+<td class="instruction">LD (<a href="44800.html#44830">$AF1E</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn camera X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57073"></span>DEF1</td>
+<td class="instruction">LD (<a href="44800.html#44831">$AF1F</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn camera Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57076"></span>DEF4</td>
+<td class="instruction">LD A,$F8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57078"></span>DEF6</td>
+<td class="instruction">LD (<a href="44800.html#44833">$AF21</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn world Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57081"></span>DEF9</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57083"></span>DEFB</td>
+<td class="instruction">LD (<a href="44800.html#44832">$AF20</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 level spawn world X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57086"></span>DEFE</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57089"></span>DF01</td>
+<td class="instruction">AND $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57091"></span>DF03</td>
+<td class="instruction">LD (<a href="44800.html#44811">$AF0B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57094"></span>DF06</td>
+<td class="instruction">LD HL,<a href="41987.html#42027">$A42B</a></td>
+<td class="comment-1" rowspan="1">Point HL at thruster/laser/icon sprite pointer sub-table ($A42B)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57097"></span>DF09</td>
+<td class="instruction">LD (<a href="44800.html#44954">$AF9A</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in KLP 2 chassis sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57100"></span>DF0C</td>
+<td class="instruction">LD HL,<a href="41987.html">$A403</a></td>
+<td class="comment-1" rowspan="1">Point HL at entity/droid/weapon/explosion sprite pointer table ($A403)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57103"></span>DF0F</td>
+<td class="instruction">LD (<a href="44800.html#44994">$AFC2</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in active sprite pointer table ($9603 tiles or $A403 sprites)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57106"></span>DF12</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57108"></span>DF14</td>
+<td class="instruction">LD (<a href="44800.html#44925">$AF7D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity animation timer (hi) / frame index (lo)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57111"></span>DF17</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57113"></span>DF19</td>
+<td class="instruction">CALL <a href="46321.html">$B4F1</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46321.html">B4F1</a> to look up sprite pointer A in active table ($AFC2) (sprite #2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57116"></span>DF1C</td>
+<td class="instruction">LD A,$33</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57118"></span>DF1E</td>
+<td class="instruction">CALL <a href="46321.html">$B4F1</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46321.html">B4F1</a> to look up sprite pointer A in active table ($AFC2) (sprite #51)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57121"></span>DF21</td>
+<td class="instruction">LD A,$3B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57123"></span>DF23</td>
+<td class="instruction">CALL <a href="46321.html">$B4F1</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46321.html">B4F1</a> to look up sprite pointer A in active table ($AFC2) (sprite #59)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57126"></span>DF26</td>
+<td class="instruction">LD A,$54</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57128"></span>DF28</td>
+<td class="instruction">CALL <a href="46321.html">$B4F1</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46321.html">B4F1</a> to look up sprite pointer A in active table ($AFC2) (sprite #84)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57131"></span>
+<div class="comments">
+<div class="paragraph">
+Procedurally populate all 8 levels in the $A1B0 droid roster (12 enemy droids per level, scaling class difficulty by level and city).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57131"></span>DF2B</td>
+<td class="instruction">LD A,(<a href="44800.html#44812">$AF0C</a>)</td>
+<td class="comment-1" rowspan="1">Scale max enemy droid class by current city ($AF0C * 4 + 6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57134"></span>DF2E</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57135"></span>DF2F</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57136"></span>DF30</td>
+<td class="instruction">ADD A,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57138"></span>DF32</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57139"></span>DF33</td>
+<td class="instruction">LD DE,$A1B0</td>
+<td class="comment-1" rowspan="1">Point DE at 8-level droid roster ($A1B0, 36 bytes/level)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57142"></span>DF36</td>
+<td class="instruction">LD H,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57144"></span>DF38</td>
+<td class="instruction">LD B,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57146"></span>DF3A</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57148"></span>DF3C</td>
+<td class="instruction">SUB H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57149"></span>DF3D</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57150"></span>DF3E</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57151"></span>DF3F</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57152"></span>DF40</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57153"></span>DF41</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57156"></span>DF44</td>
+<td class="instruction">AND $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57158"></span>DF46</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57159"></span>DF47</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57160"></span>DF48</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57161"></span>DF49</td>
+<td class="instruction">CALL <a href="59077.html">$E6C5</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59077.html">E6C5</a> to generate random grid-aligned spawn coordinates for a level droid</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57164"></span>DF4C</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57165"></span>DF4D</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57166"></span>DF4E</td>
+<td class="instruction">CP $20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57168"></span>DF50</td>
+<td class="instruction">JR C,<a href="56944.html#57172">$DF54</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57170"></span>DF52</td>
+<td class="instruction">LD A,$1F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57172"></span>DF54</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57173"></span>DF55</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57176"></span>DF58</td>
+<td class="instruction">AND $1F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57178"></span>DF5A</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57179"></span>DF5B</td>
+<td class="instruction">JR C,<a href="56944.html#57185">$DF61</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57181"></span>DF5D</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57183"></span>DF5F</td>
+<td class="instruction">JR <a href="56944.html#57178">$DF5A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57185"></span>DF61</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57186"></span>DF62</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57187"></span>DF63</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57188"></span>DF64</td>
+<td class="instruction">CALL <a href="59077.html">$E6C5</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59077.html">E6C5</a> to generate random grid-aligned spawn coordinates for a level droid</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57191"></span>DF67</td>
+<td class="instruction">DJNZ <a href="56944.html#57146">$DF3A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57193"></span>DF69</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57194"></span>DF6A</td>
+<td class="instruction">JR NZ,<a href="56944.html#57144">$DF38</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57196"></span>DF6C</td>
+<td class="instruction">LD HL,$8078</td>
+<td class="comment-1" rowspan="1">Initialise all 8 levels to 12 remaining droids ($0C) at $8078-$807F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57199"></span>DF6F</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57201"></span>DF71</td>
+<td class="instruction">LD (HL),$0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57203"></span>DF73</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57204"></span>DF74</td>
+<td class="instruction">DJNZ <a href="56944.html#57201">$DF71</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57206"></span>
+<div class="comments">
+<div class="paragraph">
+Enter the active level ($AF0B): calculate wall texture style ($B008), level map pointer ($AFB4), colour palette ($B044-$B045), spawn KLP 2 and level droids, and render the initial isometric viewport ($BE38).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57206"></span>DF76</td>
+<td class="instruction">LD A,(<a href="44800.html#44811">$AF0B</a>)</td>
+<td class="comment-1" rowspan="1">Compute per-level wall texture style ((city + level) &amp; 3) * 8 + 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57209"></span>DF79</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57210"></span>DF7A</td>
+<td class="instruction">LD A,(<a href="44800.html#44812">$AF0C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current city index (0=Quazatron .. 7=IBMOS)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57213"></span>DF7D</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57214"></span>DF7E</td>
+<td class="instruction">AND $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57216"></span>DF80</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57217"></span>DF81</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57218"></span>DF82</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57219"></span>DF83</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57220"></span>DF84</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57221"></span>DF85</td>
+<td class="instruction">LD (<a href="45061.html#45064">$B008</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active level isometric wall texture base (2, 10, 18 or 26)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57224"></span>DF88</td>
+<td class="instruction">LD HL,(<a href="25004.html">$61AC</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 8 city level maps ($61C5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57227"></span>DF8B</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57229"></span>DF8D</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57230"></span>DF8E</td>
+<td class="instruction">LD (<a href="44800.html#44980">$AFB4</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in pointer to active 256-byte level map ($61C5 + lvl*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57233"></span>DF91</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57235"></span>DF93</td>
+<td class="instruction">LD A,(<a href="44800.html#44833">$AF21</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 level spawn world Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57238"></span>DF96</td>
+<td class="instruction">LD (<a href="44800.html#44941">$AF8D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57241"></span>DF99</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57243"></span>DF9B</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57244"></span>DF9C</td>
+<td class="instruction">LD A,(<a href="44800.html#44832">$AF20</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 level spawn world X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57247"></span>DF9F</td>
+<td class="instruction">LD (<a href="44800.html#44940">$AF8C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57250"></span>DFA2</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57251"></span>DFA3</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57252"></span>DFA4</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57253"></span>DFA5</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57254"></span>DFA6</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57256"></span>DFA8</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57257"></span>DFA9</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57258"></span>DFAA</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57259"></span>DFAB</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57260"></span>DFAC</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57261"></span>DFAD</td>
+<td class="instruction">AND $78</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57263"></span>DFAF</td>
+<td class="instruction">LD (<a href="44800.html#44942">$AF8E</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 world elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57266"></span>DFB2</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57268"></span>DFB4</td>
+<td class="instruction">SRA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57270"></span>DFB6</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57271"></span>DFB7</td>
+<td class="instruction">LD A,(<a href="44800.html#44830">$AF1E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 level spawn camera X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57274"></span>DFBA</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57275"></span>DFBB</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57276"></span>DFBC</td>
+<td class="instruction">LD (<a href="44800.html#44828">$AF1C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in viewport camera origin X (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57279"></span>DFBF</td>
+<td class="instruction">LD A,(<a href="44800.html#44831">$AF1F</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 level spawn camera Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57282"></span>DFC2</td>
+<td class="instruction">SUB D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57283"></span>DFC3</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57284"></span>DFC4</td>
+<td class="instruction">LD (<a href="44800.html#44829">$AF1D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in viewport camera origin Y (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57287"></span>DFC7</td>
+<td class="instruction">CALL <a href="59039.html">$E69F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59039.html">E69F</a> to project isometric map offsets (B, C) to screen pixel offsets ($AF25, $AF27)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57290"></span>DFCA</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57292"></span>DFCC</td>
+<td class="instruction">LD (<a href="44800.html#44964">$AFA4</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 visual turn/angle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57295"></span>DFCF</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57296"></span>DFD0</td>
+<td class="instruction">LD (<a href="45061.html#45148">$B05C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in enemy AI / combat tick counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57299"></span>DFD3</td>
+<td class="instruction">LD (<a href="45061.html#45153">$B061</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in energy recharger / passive power drain tick accumulator</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57302"></span>DFD6</td>
+<td class="instruction">LD (<a href="44800.html">$AF00</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in screen-flash / weapon-hit effect flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57305"></span>DFD9</td>
+<td class="instruction">LD (<a href="45061.html">$B005</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active weapon/device HUD indicator selector</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57308"></span>DFDC</td>
+<td class="instruction">LD (<a href="44800.html#44965">$AFA5</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 movement/collision status flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57311"></span>DFDF</td>
+<td class="instruction">LD (<a href="44800.html#44943">$AF8F</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57314"></span>DFE2</td>
+<td class="instruction">LD (<a href="44800.html#44944">$AF90</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57317"></span>DFE5</td>
+<td class="instruction">LD (<a href="44800.html#44945">$AF91</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 facing / movement state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57320"></span>DFE8</td>
+<td class="instruction">LD (<a href="44800.html#44967">$AFA7</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in fire-held / grapple-engaged flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57323"></span>DFEB</td>
+<td class="instruction">LD (<a href="44800.html#44951">$AF97</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 turret animation flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57326"></span>DFEE</td>
+<td class="instruction">LD (<a href="44800.html#44952">$AF98</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon recoil / turret state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57329"></span>DFF1</td>
+<td class="instruction">LD (<a href="44800.html#44962">$AFA2</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 current facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57332"></span>DFF4</td>
+<td class="instruction">LD (<a href="44800.html#44963">$AFA3</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 target facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57335"></span>DFF7</td>
+<td class="instruction">LD (<a href="44800.html#44934">$AF86</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon firing cooldown counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57338"></span>DFFA</td>
+<td class="instruction">LD (<a href="44800.html#44968">$AFA8</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active weapon/disruptor timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57341"></span>DFFD</td>
+<td class="instruction">LD (<a href="44800.html#44809">$AF09</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57344"></span>E000</td>
+<td class="instruction">LD (<a href="44800.html#44843">$AF2B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57347"></span>E003</td>
+<td class="instruction">CALL <a href="56905.html">$DE49</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56905.html">DE49</a> to clear fire/grapple latch ($AF68) and refresh HUD control mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57350"></span>E006</td>
+<td class="instruction">LD HL,<a href="45061.html#45092">$B024</a></td>
+<td class="comment-1" rowspan="1">Point HL at 32-column terrain/void vertical attribute boundary buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57353"></span>E009</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57355"></span>E00B</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57357"></span>E00D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57358"></span>E00E</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57360"></span>E010</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57361"></span>E011</td>
+<td class="instruction">DJNZ <a href="56944.html#57355">$E00B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57363"></span>E013</td>
+<td class="instruction">LD HL,<a href="44800.html#44854">$AF36</a></td>
+<td class="comment-1" rowspan="1">Point HL at full/scroll viewport parameter template table ($AF36-$AF67)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57366"></span>E016</td>
+<td class="instruction">LD DE,<a href="44800.html#44844">$AF2C</a></td>
+<td class="comment-1" rowspan="1">Point DE at remaining isometric scroll steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57369"></span>E019</td>
+<td class="instruction">LD BC,$000A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57372"></span>E01C</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57374"></span>E01E</td>
+<td class="instruction">LD HL,<a href="45061.html#45092">$B024</a></td>
+<td class="comment-1" rowspan="1">Point HL at 32-column terrain/void vertical attribute boundary buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57377"></span>E021</td>
+<td class="instruction">LD B,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57379"></span>E023</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57381"></span>E025</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57382"></span>E026</td>
+<td class="instruction">DJNZ <a href="56944.html#57379">$E023</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57384"></span>E028</td>
+<td class="instruction">LD A,(<a href="44800.html#44812">$AF0C</a>)</td>
+<td class="comment-1" rowspan="1">Select level colour palette pair from $B014 indexed by (level - city) &amp; 7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57387"></span>E02B</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57388"></span>E02C</td>
+<td class="instruction">LD A,(<a href="44800.html#44811">$AF0B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57391"></span>E02F</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57392"></span>E030</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57394"></span>E032</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57395"></span>E033</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57396"></span>E034</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57398"></span>E036</td>
+<td class="instruction">LD HL,<a href="45061.html#45076">$B014</a></td>
+<td class="comment-1" rowspan="1">Point HL at 8 level colour attribute pairs (void attr, playfield attr)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57401"></span>E039</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57402"></span>E03A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57403"></span>E03B</td>
+<td class="instruction">LD (<a href="45061.html#45124">$B044</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active level void/border attribute byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57406"></span>E03E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57407"></span>E03F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57408"></span>E040</td>
+<td class="instruction">LD (<a href="45061.html#45125">$B045</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active level playfield attribute byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57411"></span>E043</td>
+<td class="instruction">CALL <a href="48696.html">$BE38</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48696.html">BE38</a> to render full 3D isometric city viewport into offscreen buffer ($8080)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57414"></span>E046</td>
+<td class="instruction">LD HL,<a href="41987.html">$A403</a></td>
+<td class="comment-1" rowspan="1">Point HL at entity/droid/weapon/explosion sprite pointer table ($A403)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57417"></span>E049</td>
+<td class="instruction">LD (<a href="44800.html#44994">$AFC2</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in active sprite pointer table ($9603 tiles or $A403 sprites)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57420"></span>E04C</td>
+<td class="instruction">LD A,$2B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57422"></span>E04E</td>
+<td class="instruction">CALL <a href="46321.html">$B4F1</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46321.html">B4F1</a> to look up sprite pointer A in active table ($AFC2) (sprite #43)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57425"></span>E051</td>
+<td class="instruction">LD (<a href="44800.html#44927">$AF7F</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in active entity sprite table pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57428"></span>E054</td>
+<td class="instruction">LD A,(<a href="44800.html#44811">$AF0B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57431"></span>E057</td>
+<td class="instruction">CALL <a href="59024.html">$E690</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59024.html">E690</a> to compute level droid roster pointer ($A1B0 + A * 36)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57434"></span>E05A</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57436"></span>E05C</td>
+<td class="instruction">LD DE,$A000</td>
+<td class="comment-1" rowspan="1">Point DE at active droid and projectile entity table ($A000)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57439"></span>E05F</td>
+<td class="instruction">LD (<a href="44800.html#44806">$AF06</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57442"></span>E062</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57443"></span>E063</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57445"></span>E065</td>
+<td class="instruction">JR Z,<a href="56944.html#57529">$E0B9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57447"></span>E067</td>
+<td class="instruction">LD (<a href="44800.html#44918">$AF76</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57450"></span>E06A</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57451"></span>E06B</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57452"></span>E06C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57453"></span>E06D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57454"></span>E06E</td>
+<td class="instruction">ADD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57456"></span>E070</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57457"></span>E071</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57458"></span>E072</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57459"></span>E073</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57460"></span>E074</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57461"></span>E075</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57462"></span>E076</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57464"></span>E078</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57465"></span>E079</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57466"></span>E07A</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57467"></span>E07B</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57468"></span>E07C</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57469"></span>E07D</td>
+<td class="instruction">ADD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57471"></span>E07F</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57472"></span>E080</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57473"></span>E081</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57474"></span>E082</td>
+<td class="instruction">LD (<a href="44800.html#44913">$AF71</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in saved entity record pointer in $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57477"></span>E085</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57478"></span>E086</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57479"></span>E087</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57480"></span>E088</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57482"></span>E08A</td>
+<td class="instruction">LD HL,(<a href="44800.html#44980">$AFB4</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pointer to active 256-byte level map ($61C5 + lvl*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57485"></span>E08D</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57486"></span>E08E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57487"></span>E08F</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57488"></span>E090</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57489"></span>E091</td>
+<td class="instruction">AND $78</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57491"></span>E093</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57492"></span>E094</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57493"></span>E095</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57494"></span>E096</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57496"></span>E098</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57497"></span>E099</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57498"></span>E09A</td>
+<td class="instruction">DJNZ <a href="56944.html#57496">$E098</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57500"></span>E09C</td>
+<td class="instruction">LD A,$3F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57502"></span>E09E</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57503"></span>E09F</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57504"></span>E0A0</td>
+<td class="instruction">LD HL,(<a href="44800.html#44927">$AF7F</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from active entity sprite table pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57507"></span>E0A3</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57508"></span>E0A4</td>
+<td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57509"></span>E0A5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57510"></span>E0A6</td>
+<td class="instruction">LD (HL),D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57511"></span>E0A7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57512"></span>E0A8</td>
+<td class="instruction">LD (HL),$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57514"></span>E0AA</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57515"></span>E0AB</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57516"></span>E0AC</td>
+<td class="instruction">LD HL,<a href="44800.html#44809">$AF09</a></td>
+<td class="comment-1" rowspan="1">Point HL at active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57519"></span>E0AF</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57520"></span>E0B0</td>
+<td class="instruction">LD HL,(<a href="44800.html#44913">$AF71</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from saved entity record pointer in $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57523"></span>E0B3</td>
+<td class="instruction">LD A,(<a href="44800.html#44806">$AF06</a>)</td>
+<td class="comment-1" rowspan="1">Load A from general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57526"></span>E0B6</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57527"></span>E0B7</td>
+<td class="instruction">JR NZ,<a href="56944.html#57439">$E05F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57529"></span>E0B9</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57531"></span>E0BB</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57532"></span>E0BC</td>
+<td class="instruction">LD (<a href="45061.html#45074">$B012</a>),DE</td>
+<td class="comment-1" rowspan="1">Store DE in current tail pointer of active entity table $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57536"></span>E0C0</td>
+<td class="instruction">LD A,(<a href="44800.html#44809">$AF09</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57539"></span>E0C3</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57540"></span>E0C4</td>
+<td class="instruction">JR NZ,<a href="56944.html#57550">$E0CE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57542"></span>E0C6</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57544"></span>E0C8</td>
+<td class="instruction">LD (<a href="45061.html#45125">$B045</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active level playfield attribute byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57547"></span>E0CB</td>
+<td class="instruction">LD (<a href="45061.html#45124">$B044</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active level void/border attribute byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57550"></span>E0CE</td>
+<td class="instruction">CALL <a href="49242.html">$C05A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49242.html">C05A</a> to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57553"></span>E0D1</td>
+<td class="instruction">LD HL,<a href="41987.html">$A403</a></td>
+<td class="comment-1" rowspan="1">Point HL at entity/droid/weapon/explosion sprite pointer table ($A403)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57556"></span>E0D4</td>
+<td class="instruction">LD (<a href="44800.html#44994">$AFC2</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in active sprite pointer table ($9603 tiles or $A403 sprites)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57559"></span>E0D7</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57561"></span>E0D9</td>
+<td class="instruction">LD (<a href="44800.html#44809">$AF09</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57564"></span>
+<div class="comments">
+<div class="paragraph">
+Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangles ($E656), trigger ambient hum SFX, and perform smooth 4-way isometric viewport scrolling when KLP 2 nears an edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57564"></span>E0DC</td>
+<td class="instruction">CALL <a href="54715.html">$D5BB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54715.html">D5BB</a> to update all active entities (KLP 2, enemy droids, AI, weapons &amp; combat)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57567"></span>E0DF</td>
+<td class="instruction">CALL <a href="58966.html">$E656</a></td>
+<td class="comment-1" rowspan="1">Call <a href="58966.html">E656</a> to flush dirty-rectangle blit queue ($A2D1) to screen RAM</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57570"></span>E0E2</td>
+<td class="instruction">LD A,(<a href="44800.html#44808">$AF08</a>)</td>
+<td class="comment-1" rowspan="1">Load A from global frame / animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57573"></span>E0E5</td>
+<td class="instruction">AND $1F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57575"></span>E0E7</td>
+<td class="instruction">JR NZ,<a href="56944.html#57588">$E0F4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57577"></span>E0E9</td>
+<td class="instruction">LD A,(<a href="45061.html#45157">$B065</a>)</td>
+<td class="comment-1" rowspan="1">Load A from currently playing sound effect ID (0 = silent)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57580"></span>E0EC</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57581"></span>E0ED</td>
+<td class="instruction">JR NZ,<a href="56944.html#57588">$E0F4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57583"></span>E0EF</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57585"></span>E0F1</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request SFX #1 (ambient hum tick) via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57588"></span>E0F4</td>
+<td class="instruction">LD A,(<a href="44800.html#44844">$AF2C</a>)</td>
+<td class="comment-1" rowspan="1">Check remaining scroll steps ($AF2C); scroll linear backbuffer $8300-$95FF if active</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57591"></span>E0F7</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57592"></span>E0F8</td>
+<td class="instruction">JP Z,<a href="56944.html#57775">$E1AF</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57595"></span>E0FB</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57596"></span>E0FC</td>
+<td class="instruction">LD (<a href="44800.html#44844">$AF2C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in remaining isometric scroll steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57599"></span>E0FF</td>
+<td class="instruction">LD A,(<a href="44800.html#44843">$AF2B</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57602"></span>E102</td>
+<td class="instruction">CP $0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57604"></span>E104</td>
+<td class="instruction">JR Z,<a href="56944.html#57644">$E12C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57606"></span>E106</td>
+<td class="instruction">CP $14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57608"></span>E108</td>
+<td class="instruction">JR Z,<a href="56944.html#57670">$E146</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57610"></span>E10A</td>
+<td class="instruction">CP $1E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57612"></span>E10C</td>
+<td class="instruction">JR Z,<a href="56944.html#57629">$E11D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57614"></span>E10E</td>
+<td class="instruction">LD HL,$94FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57617"></span>E111</td>
+<td class="instruction">LD DE,$95FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57620"></span>E114</td>
+<td class="instruction">LD BC,$1200</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57623"></span>E117</td>
+<td class="instruction">LDDR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57625"></span>E119</td>
+<td class="instruction">LD C,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57627"></span>E11B</td>
+<td class="instruction">JR <a href="56944.html#57700">$E164</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57629"></span>E11D</td>
+<td class="instruction">LD HL,$8400</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57632"></span>E120</td>
+<td class="instruction">LD DE,$8300</td>
+<td class="comment-1" rowspan="1">Point DE at linear offscreen isometric viewport backbuffer ($8300-$95FF)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57635"></span>E123</td>
+<td class="instruction">LD BC,$1200</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57638"></span>E126</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57640"></span>E128</td>
+<td class="instruction">LD C,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57642"></span>E12A</td>
+<td class="instruction">JR <a href="56944.html#57700">$E164</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57644"></span>E12C</td>
+<td class="instruction">LD HL,$8302</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57647"></span>E12F</td>
+<td class="instruction">LD DE,$8300</td>
+<td class="comment-1" rowspan="1">Point DE at linear offscreen isometric viewport backbuffer ($8300-$95FF)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57650"></span>E132</td>
+<td class="instruction">LD BC,$12FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57653"></span>E135</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57655"></span>E137</td>
+<td class="instruction">LD HL,$B026</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57658"></span>E13A</td>
+<td class="instruction">LD DE,<a href="45061.html#45092">$B024</a></td>
+<td class="comment-1" rowspan="1">Point DE at 32-column terrain/void vertical attribute boundary buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57661"></span>E13D</td>
+<td class="instruction">LD BC,$001E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57664"></span>E140</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57666"></span>E142</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57667"></span>E143</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57668"></span>E144</td>
+<td class="instruction">JR <a href="56944.html#57693">$E15D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57670"></span>E146</td>
+<td class="instruction">LD HL,$95FD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57673"></span>E149</td>
+<td class="instruction">LD DE,$95FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57676"></span>E14C</td>
+<td class="instruction">LD BC,$12FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57679"></span>E14F</td>
+<td class="instruction">LDDR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57681"></span>E151</td>
+<td class="instruction">LD HL,$B041</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57684"></span>E154</td>
+<td class="instruction">LD DE,$B043</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57687"></span>E157</td>
+<td class="instruction">LD BC,$001E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57690"></span>E15A</td>
+<td class="instruction">LDDR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57692"></span>E15C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57693"></span>E15D</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57695"></span>E15F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57696"></span>E160</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57698"></span>E162</td>
+<td class="instruction">JR <a href="56944.html#57742">$E18E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57700"></span>E164</td>
+<td class="instruction">LD HL,<a href="45061.html#45092">$B024</a></td>
+<td class="comment-1" rowspan="1">Point HL at 32-column terrain/void vertical attribute boundary buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57703"></span>E167</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57705"></span>E169</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57706"></span>E16A</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57707"></span>E16B</td>
+<td class="instruction">JR Z,<a href="56944.html#57721">$E179</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57709"></span>E16D</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57711"></span>E16F</td>
+<td class="instruction">JR Z,<a href="56944.html#57721">$E179</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57713"></span>E171</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57714"></span>E172</td>
+<td class="instruction">CP $13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57716"></span>E174</td>
+<td class="instruction">JR C,<a href="56944.html#57720">$E178</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57718"></span>E176</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57720"></span>E178</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57721"></span>E179</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57722"></span>E17A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57723"></span>E17B</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57725"></span>E17D</td>
+<td class="instruction">JR Z,<a href="56944.html#57739">$E18B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57727"></span>E17F</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57728"></span>E180</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57730"></span>E182</td>
+<td class="instruction">JR Z,<a href="56944.html#57739">$E18B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57732"></span>E184</td>
+<td class="instruction">CP $13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57734"></span>E186</td>
+<td class="instruction">JR C,<a href="56944.html#57738">$E18A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57736"></span>E188</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57738"></span>E18A</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57739"></span>E18B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57740"></span>E18C</td>
+<td class="instruction">DJNZ <a href="56944.html#57705">$E169</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57742"></span>E18E</td>
+<td class="instruction">LD A,(<a href="44800.html#44852">$AF34</a>)</td>
+<td class="comment-1" rowspan="1">Load A from scroll step camera delta X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57745"></span>E191</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57746"></span>E192</td>
+<td class="instruction">LD A,(<a href="44800.html#44828">$AF1C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport camera origin X (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57749"></span>E195</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57750"></span>E196</td>
+<td class="instruction">LD (<a href="44800.html#44828">$AF1C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in viewport camera origin X (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57753"></span>E199</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57754"></span>E19A</td>
+<td class="instruction">LD A,(<a href="44800.html#44853">$AF35</a>)</td>
+<td class="comment-1" rowspan="1">Load A from scroll step camera delta Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57757"></span>E19D</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57758"></span>E19E</td>
+<td class="instruction">LD A,(<a href="44800.html#44829">$AF1D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from viewport camera origin Y (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57761"></span>E1A1</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57762"></span>E1A2</td>
+<td class="instruction">LD (<a href="44800.html#44829">$AF1D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in viewport camera origin Y (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57765"></span>E1A5</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57766"></span>E1A6</td>
+<td class="instruction">CALL <a href="59039.html">$E69F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59039.html">E69F</a> to project isometric map offsets (B, C) to screen pixel offsets ($AF25, $AF27)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57769"></span>E1A9</td>
+<td class="instruction">CALL <a href="48696.html">$BE38</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48696.html">BE38</a> to render full 3D isometric city viewport into offscreen buffer ($8080)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57772"></span>E1AC</td>
+<td class="instruction">JP <a href="56944.html#57564">$E0DC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57775"></span>E1AF</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57776"></span>E1B0</td>
+<td class="instruction">LD (<a href="44800.html#44843">$AF2B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57779"></span>E1B3</td>
+<td class="instruction">LD A,(<a href="44800.html#44948">$AF94</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 screen X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57782"></span>E1B6</td>
+<td class="instruction">CP $09</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57784"></span>E1B8</td>
+<td class="instruction">JR NC,<a href="56944.html#57790">$E1BE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57786"></span>E1BA</td>
+<td class="instruction">LD E,$14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57788"></span>E1BC</td>
+<td class="instruction">JR <a href="56944.html#57815">$E1D7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57790"></span>E1BE</td>
+<td class="instruction">CP $F7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57792"></span>E1C0</td>
+<td class="instruction">JR C,<a href="56944.html#57798">$E1C6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57794"></span>E1C2</td>
+<td class="instruction">LD E,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57796"></span>E1C4</td>
+<td class="instruction">JR <a href="56944.html#57815">$E1D7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57798"></span>E1C6</td>
+<td class="instruction">LD A,(<a href="44800.html#44949">$AF95</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 screen Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57801"></span>E1C9</td>
+<td class="instruction">CP $18</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57803"></span>E1CB</td>
+<td class="instruction">JR NC,<a href="56944.html#57809">$E1D1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57805"></span>E1CD</td>
+<td class="instruction">LD E,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57807"></span>E1CF</td>
+<td class="instruction">JR <a href="56944.html#57815">$E1D7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57809"></span>E1D1</td>
+<td class="instruction">CP $97</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57811"></span>E1D3</td>
+<td class="instruction">JR C,<a href="56944.html#57836">$E1EC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57813"></span>E1D5</td>
+<td class="instruction">LD E,$1E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57815"></span>E1D7</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57817"></span>E1D9</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57818"></span>E1DA</td>
+<td class="instruction">LD (<a href="44800.html#44843">$AF2B</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57821"></span>E1DD</td>
+<td class="instruction">LD HL,<a href="44800.html#44854">$AF36</a></td>
+<td class="comment-1" rowspan="1">Point HL at full/scroll viewport parameter template table ($AF36-$AF67)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57824"></span>E1E0</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57825"></span>E1E1</td>
+<td class="instruction">LD DE,<a href="44800.html#44844">$AF2C</a></td>
+<td class="comment-1" rowspan="1">Point DE at remaining isometric scroll steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57828"></span>E1E4</td>
+<td class="instruction">LD BC,$000A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57831"></span>E1E7</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57833"></span>E1E9</td>
+<td class="instruction">JP <a href="56944.html#57564">$E0DC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57836"></span>E1EC</td>
+<td class="instruction">LD A,(<a href="45061.html#45148">$B05C</a>)</td>
+<td class="comment-1" rowspan="1">Load A from enemy AI / combat tick counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57839"></span>E1EF</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57840"></span>E1F0</td>
+<td class="instruction">JR Z,<a href="56944.html#57849">$E1F9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57842"></span>E1F2</td>
+<td class="instruction">CALL <a href="49242.html">$C05A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49242.html">C05A</a> to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57845"></span>E1F5</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57846"></span>E1F6</td>
+<td class="instruction">LD (<a href="45061.html#45148">$B05C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in enemy AI / combat tick counter</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57849"></span>E1F9</td>
+<td class="instruction">LD A,(<a href="44800.html#44904">$AF68</a>)</td>
+<td class="comment-1" rowspan="1">Load A from grapple / mode-switch latch flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57852"></span>E1FC</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57853"></span>E1FD</td>
+<td class="instruction">JP Z,<a href="56944.html#57885">$E21D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57856"></span>E200</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57857"></span>E201</td>
+<td class="instruction">LD (<a href="44800.html#44967">$AFA7</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in fire-held / grapple-engaged flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57860"></span>E204</td>
+<td class="instruction">LD A,(<a href="44800.html#44808">$AF08</a>)</td>
+<td class="comment-1" rowspan="1">Load A from global frame / animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57863"></span>E207</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57865"></span>E209</td>
+<td class="instruction">JR NZ,<a href="56944.html#57872">$E210</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57867"></span>E20B</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57869"></span>E20D</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request SFX #8 (interface/component beep) via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57872"></span>E210</td>
+<td class="instruction">LD A,(<a href="44800.html#45002">$AFCA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57875"></span>E213</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57876"></span>E214</td>
+<td class="instruction">JP Z,<a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57879"></span>E217</td>
+<td class="instruction">CALL <a href="56905.html">$DE49</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56905.html">DE49</a> to clear fire/grapple latch ($AF68) and refresh HUD control mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57882"></span>E21A</td>
+<td class="instruction">JP <a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57885"></span>E21D</td>
+<td class="instruction">LD BC,$FBFE</td>
+<td class="comment-1" rowspan="1">Select I/O port $FBFE (keys Q, W, E, R, T)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57888"></span>E220</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read keys Q, W, E, R, T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57890"></span>E222</td>
+<td class="instruction">AND $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57892"></span>E224</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57893"></span>E225</td>
+<td class="instruction">LD A,(<a href="45061.html#45151">$B05F</a>)</td>
+<td class="comment-1" rowspan="1">Load A from HUD mode-toggle key debounce flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57896"></span>E228</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57897"></span>E229</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57898"></span>E22A</td>
+<td class="instruction">JR Z,<a href="56944.html#57906">$E232</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57900"></span>E22C</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57901"></span>E22D</td>
+<td class="instruction">JR Z,<a href="56944.html#57925">$E245</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57903"></span>E22F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57904"></span>E230</td>
+<td class="instruction">JR <a href="56944.html#57922">$E242</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57906"></span>E232</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57907"></span>E233</td>
+<td class="instruction">JR NZ,<a href="56944.html#57925">$E245</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57909"></span>E235</td>
+<td class="instruction">LD A,(<a href="44800.html#44813">$AF0D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active HUD control mode (0=MOBILE, 1=WEAPON, 2=GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57912"></span>E238</td>
+<td class="instruction">XOR $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57914"></span>E23A</td>
+<td class="instruction">LD (<a href="44800.html#44813">$AF0D</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active HUD control mode (0=MOBILE, 1=WEAPON, 2=GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57917"></span>E23D</td>
+<td class="instruction">CALL <a href="46614.html">$B616</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46614.html">B616</a> to refresh active HUD control mode label (MOBILE/WEAPON/GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57920"></span>E240</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57922"></span>E242</td>
+<td class="instruction">LD (<a href="45061.html#45151">$B05F</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in HUD mode-toggle key debounce flag</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57925"></span>E245</td>
+<td class="instruction">LD A,(<a href="45061.html#45150">$B05E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 mode-switch / fire debounce counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57928"></span>E248</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57930"></span>E24A</td>
+<td class="instruction">JR NZ,<a href="56944.html#57942">$E256</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57932"></span>E24C</td>
+<td class="instruction">LD A,(<a href="44800.html#44967">$AFA7</a>)</td>
+<td class="comment-1" rowspan="1">Load A from fire-held / grapple-engaged flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57935"></span>E24F</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57936"></span>E250</td>
+<td class="instruction">CP $20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57938"></span>E252</td>
+<td class="instruction">JR NC,<a href="56944.html#57946">$E25A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57940"></span>E254</td>
+<td class="instruction">JR <a href="56944.html#57943">$E257</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57942"></span>E256</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57943"></span>E257</td>
+<td class="instruction">LD (<a href="44800.html#44967">$AFA7</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in fire-held / grapple-engaged flag</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57946"></span>E25A</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57947"></span>E25B</td>
+<td class="instruction">LD A,(<a href="44800.html#44997">$AFC5</a>)</td>
+<td class="comment-1" rowspan="1">Load A from previous-frame fire button state (for edge detection)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57950"></span>E25E</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57951"></span>E25F</td>
+<td class="instruction">JR NZ,<a href="56944.html#57962">$E26A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57953"></span>E261</td>
+<td class="instruction">LD A,(<a href="44800.html#44813">$AF0D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active HUD control mode (0=MOBILE, 1=WEAPON, 2=GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57956"></span>E264</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57957"></span>E265</td>
+<td class="instruction">JR NZ,<a href="56944.html#57984">$E280</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57959"></span>E267</td>
+<td class="instruction">JP <a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57962"></span>E26A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57963"></span>E26B</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57965"></span>E26D</td>
+<td class="instruction">JR C,<a href="56944.html#57984">$E280</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57967"></span>E26F</td>
+<td class="instruction">LD A,(<a href="44800.html#44950">$AF96</a>)</td>
+<td class="comment-1" rowspan="1">Load A from map tile byte currently beneath KLP 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57970"></span>E272</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57972"></span>E274</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57974"></span>E276</td>
+<td class="instruction">JR Z,<a href="58086.html">$E2E6</a></td>
+<td class="comment-1" rowspan="1">If zero, jump to <a href="58086.html">E2E6</a> (handle tile interactions (lifts, terminals, rechargers), energy drain &amp; game over)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57976"></span>E278</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57978"></span>E27A</td>
+<td class="instruction">JP Z,<a href="58086.html#58124">$E30C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57981"></span>E27D</td>
+<td class="instruction">JP <a href="58086.html#58106">$E2FA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="57984"></span>E280</td>
+<td class="instruction">LD A,(<a href="45061.html#45150">$B05E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 mode-switch / fire debounce counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57987"></span>E283</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57989"></span>E285</td>
+<td class="instruction">JP Z,<a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57992"></span>E288</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57993"></span>E289</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57994"></span>E28A</td>
+<td class="instruction">LD A,(<a href="45061.html#45153">$B061</a>)</td>
+<td class="comment-1" rowspan="1">Load A from energy recharger / passive power drain tick accumulator</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57997"></span>E28D</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57998"></span>E28E</td>
+<td class="instruction">JP NZ,<a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58001"></span>E291</td>
+<td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58004"></span>E294</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58006"></span>E296</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58008"></span>E298</td>
+<td class="instruction">JR NZ,<a href="56944.html#58032">$E2B0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58010"></span>E29A</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58012"></span>E29C</td>
+<td class="instruction">LD (<a href="45061.html#45148">$B05C</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in enemy AI / combat tick counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58015"></span>E29F</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58017"></span>E2A1</td>
+<td class="instruction">LD (<a href="45061.html#45153">$B061</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in energy recharger / passive power drain tick accumulator</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58020"></span>E2A4</td>
+<td class="instruction">LD A,$0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58022"></span>E2A6</td>
+<td class="instruction">CALL <a href="45799.html">$B2E7</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45799.html">B2E7</a> to fill top 19 viewport attribute rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58025"></span>E2A9</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58027"></span>E2AB</td>
+<td class="instruction">LD (<a href="45061.html#45152">$B060</a>),A</td>
+<td class="comment-1" rowspan="1">Request SFX #6 (grapple node capture / flash) via <a href="45061.html#45152">B060</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58030"></span>E2AE</td>
+<td class="instruction">JR <a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="58032"></span>E2B0</td>
+<td class="instruction">LD A,(<a href="44800.html#44968">$AFA8</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active weapon/disruptor timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58035"></span>E2B3</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58036"></span>E2B4</td>
+<td class="instruction">JP NZ,<a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58039"></span>E2B7</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58040"></span>E2B8</td>
+<td class="instruction">LD (<a href="44800.html#44968">$AFA8</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in active weapon/disruptor timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58043"></span>E2BB</td>
+<td class="instruction">LD A,$60</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58045"></span>E2BD</td>
+<td class="instruction">LD (<a href="45061.html#45153">$B061</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in energy recharger / passive power drain tick accumulator</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58048"></span>E2C0</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58050"></span>E2C2</td>
+<td class="instruction">LD HL,<a href="58070.html">$E2D6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58053"></span>E2C5</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58054"></span>E2C6</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58055"></span>E2C7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58056"></span>E2C8</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58057"></span>E2C9</td>
+<td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58060"></span>E2CC</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58062"></span>E2CE</td>
+<td class="instruction">OR $40</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58064"></span>E2D0</td>
+<td class="instruction">CALL <a href="54566.html">$D526</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54566.html">D526</a> to spawn projectile or explosion entity into active entity table ($B012)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58067"></span>E2D3</td>
+<td class="instruction">JP <a href="58086.html#58129">$E311</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56940.html">DE6C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56944">Map</a></td>
+<td class="next">
+Next: <a href="58070.html">E2D6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

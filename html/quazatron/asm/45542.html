@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B1E6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45181.html">B07D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45542">Map</a></td>
+<td class="next">
+Next: <a href="45563.html">B1FB</a>
+</td>
+</tr>
+</table>
+<div class="description">B1E6: Look up length-prefixed entry in UI tile or word dictionary table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Traverses a chain of length-prefixed entries to locate the A-th entry (1-based). Entry point <a href="45542.html">B1E6</a> selects the UI tile string table (<a href="27077.html">69C5</a> via <a href="25004.html#25006">61AE</a>); <a href="45542.html#45549">B1ED</a> selects the 226-word dictionary (<a href="30656.html">77C0</a>); <a href="45542.html#45552">B1F0</a> walks any table already in HL.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">1-based entry index</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of length byte of the requested entry</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="45542"></span>B1E6</td>
+<td class="instruction">LD HL,(<a href="25004.html#25006">$61AE</a>)</td>
+<td class="comment-1" rowspan="1">Load UI tile string table base ($69C5) via <a href="25004.html#25006">61AE</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45545"></span>B1E9</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1">Clear bit 7 (UI-table selector flag)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45547"></span>B1EB</td>
+<td class="instruction">JR <a href="45542.html#45552">$B1F0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45549"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="45669.html">B265</a>, <a href="45719.html">B297</a>, <a href="47568.html">B9D0</a>, <a href="53176.html">CFB8</a>, <a href="56944.html">DE70</a> and <a href="58086.html">E2E6</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="45549"></span>B1ED</td>
+<td class="instruction">LD HL,<a href="30656.html">$77C0</a></td>
+<td class="comment-1" rowspan="1">Point HL at 226-word custom-encoded dictionary (<a href="30656.html">77C0</a>)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45552"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="45669.html">B265</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="45552"></span>B1F0</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45554"></span>B1F2</td>
+<td class="instruction">JR <a href="45542.html#45559">$B1F7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="45556"></span>B1F4</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">Skip past current length-prefixed entry (length byte + payload)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45557"></span>B1F5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45558"></span>B1F6</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="45559"></span>B1F7</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45560"></span>B1F8</td>
+<td class="instruction">JR NZ,<a href="45542.html#45556">$B1F4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="45562"></span>B1FA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45181.html">B07D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45542">Map</a></td>
+<td class="next">
+Next: <a href="45563.html">B1FB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

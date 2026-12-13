@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Game status buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="44800"></span><a href="../asm/44800.html">AF00</a></td>
+<td class="map-length">207</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44800.html">Game state variables and viewport parameters</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Individually addressed core game variables covering level/city state, sprite blitter coordinates, viewport scrolling, active entity physics, KLP 2 installed components (<a href="../asm/44800.html#44935">AF87</a>-<a href="../asm/44800.html#44938">AF8A</a>), KLP 2 energy (<a href="../asm/44800.html#44947">AF93</a>, <a href="../asm/44800.html#44969">AFA9</a>, <a href="../asm/44800.html#44970">AFAA</a>), and control input flags.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="45061"></span><a href="../asm/45061.html">B005</a></td>
+<td class="map-length">107</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45061.html">General runtime variables, level palettes, score and sound flags</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Individually addressed runtime variables: wall texture style (<a href="../asm/45061.html#45064">B008</a>), 8 level colour palettes (<a href="../asm/45061.html#45076">B014</a>), column attribute table (<a href="../asm/45061.html#45092">B024</a>), BCD score (<a href="../asm/45061.html#45136">B050</a>), pending bonus points (<a href="../asm/45061.html#45146">B05A</a>), and SFX request/active channel (<a href="../asm/45061.html#45152">B060</a>, <a href="../asm/45061.html#45157">B065</a>).
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

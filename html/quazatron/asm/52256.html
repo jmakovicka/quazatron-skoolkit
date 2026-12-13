@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CC20</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52206.html">CBEE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52256">Map</a></td>
+<td class="next">
+Next: <a href="52344.html">CC78</a>
+</td>
+</tr>
+</table>
+<div class="description">CC20: Select left or right Grapple side parameters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Configures board addresses and colours for player 1 or player 2 based on CEB7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52256"></span>CC20</td>
+<td class="instruction">LD A,($CEB7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52259"></span>CC23</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52260"></span>CC24</td>
+<td class="instruction">JR Z,<a href="52256.html#52298">$CC4A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52262"></span>CC26</td>
+<td class="instruction">LD BC,$0001</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52265"></span>CC29</td>
+<td class="instruction">LD HL,$E700</td>
+<td class="comment-1" rowspan="1">Point HL at Grapple circuit-board / terminal scratch workspace ($E700)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52268"></span>CC2C</td>
+<td class="instruction">LD DE,$40C5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52271"></span>CC2F</td>
+<td class="instruction">LD A,$71</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52273"></span>CC31</td>
+<td class="instruction">LD ($CED1),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52276"></span>CC34</td>
+<td class="instruction">LD A,$16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52278"></span>CC36</td>
+<td class="instruction">LD ($CECD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52281"></span>CC39</td>
+<td class="instruction">LD A,$11</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52283"></span>CC3B</td>
+<td class="instruction">LD ($CECE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52286"></span>CC3E</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52288"></span>CC40</td>
+<td class="instruction">LD ($CED4),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52291"></span>CC43</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52293"></span>CC45</td>
+<td class="instruction">LD ($CED3),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52296"></span>CC48</td>
+<td class="instruction">JR <a href="52256.html#52332">$CC6C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52298"></span>CC4A</td>
+<td class="instruction">LD BC,$FFFF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52301"></span>CC4D</td>
+<td class="instruction">LD HL,$E760</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52304"></span>CC50</td>
+<td class="instruction">LD DE,$40DA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52307"></span>CC53</td>
+<td class="instruction">LD A,$72</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52309"></span>CC55</td>
+<td class="instruction">LD ($CED1),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52312"></span>CC58</td>
+<td class="instruction">LD A,$11</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52314"></span>CC5A</td>
+<td class="instruction">LD ($CECD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52317"></span>CC5D</td>
+<td class="instruction">LD A,$16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52319"></span>CC5F</td>
+<td class="instruction">LD ($CECE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52322"></span>CC62</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52324"></span>CC64</td>
+<td class="instruction">LD ($CED4),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52327"></span>CC67</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52329"></span>CC69</td>
+<td class="instruction">LD ($CED3),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52332"></span>CC6C</td>
+<td class="instruction">LD ($CEBC),BC</td>
+<td class="comment-1" rowspan="1">Store BC in Grapple screen pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52336"></span>CC70</td>
+<td class="instruction">LD ($CED5),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple active rail screen address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52339"></span>CC73</td>
+<td class="instruction">LD (<a href="52914.html#52938">$CECA</a>),DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52343"></span>CC77</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52206.html">CBEE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52256">Map</a></td>
+<td class="next">
+Next: <a href="52344.html">CC78</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

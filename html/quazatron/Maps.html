@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: City maps &amp; lifts</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="skoolkit.css" />
+</head>
+<body class="Maps">
+<table class="header">
+<tr>
+<td class="logo"><a href="index.html"><img alt="Quazatron" src="images/logo.png" /></a></td>
+<td class="page-header">City maps &amp; lifts</td>
+</tr>
+</table>
+<p>Each city in Quazatron consists of <strong>8 stacked isometric levels</strong>
+(Levels 0–7), stored as eight 256-byte (16&times;16 tile) grids at
+<a href="asm/25029.html">61C5</a>–69C4 (referenced via <a href="asm/25004.html">61AC</a>). All eight computer-themed cities
+(<em>Quazatron, Beebatron, Commodo, Amstrados, Spectoron, Atarilix, Amigos,
+IBMOS</em>) share this 8-level architectural geometry while cycling wall textures
+(via B008), level colour palettes (via <a href="asm/45061.html#45076">B014</a>), and enemy droid difficulty.</p>
+
+<h2>Tile byte format</h2>
+<p>Each tile byte packs its <strong>elevation</strong> in the high nibble
+(bits 4–7, values 0–15, where each step raises the surface by 8 pixels) and its
+<strong>feature type</strong> in the low nibble (bits 0–2):</p>
+<table class="data">
+<tr><th>Low nibble</th><th>Feature</th><th>2D Map Icon</th><th>In-game behaviour</th></tr>
+<tr><td><code>0</code></td><td>Plain floor</td><td>Hex elevation digit (<code>0</code>–<code>F</code>)</td><td>Walkable level surface using current wall/floor style (B008 + 7)</td></tr>
+<tr><td><code>1</code></td><td>NE / SW ramp</td><td>Diagonal arrow</td><td>Sloped ramp linking adjacent elevations along one isometric axis</td></tr>
+<tr><td><code>2</code></td><td>NW / SE ramp</td><td>Diagonal arrow</td><td>Sloped ramp linking adjacent elevations along the perpendicular axis</td></tr>
+<tr><td><code>3</code></td><td>Lift pad</td><td>Red bordered square</td><td>Press Fire to open the city schematic (<a href="asm/54102.html">D356</a>) and travel between levels</td></tr>
+<tr><td><code>4</code></td><td>Computer terminal</td><td>Magenta monitor icon</td><td>Press Fire to access the Droid Data Display encyclopedia (<a href="asm/53176.html">CFB8</a>)</td></tr>
+<tr><td><code>5</code></td><td>Floor grating</td><td>Yellow diamond on black</td><td>Decorative floor panel / energy bay grating</td></tr>
+<tr><td><code>6</code></td><td>Energy recharger</td><td>Red crosshair pad on yellow</td><td>Restores KLP 2's energy (AF93) up to maximum capacity (AFA9) (<a href="asm/58086.html#58129">E311</a>)</td></tr>
+</table>
+
+<h2>Level 0 (<a href="asm/25029.html">61C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 0 3D isometric map" src="images/map_lvl0_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 0 2D elevation and feature map" src="images/map_lvl0_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 0 — 3D isometric render (exact <a href="asm/48696.html">BE38</a> algorithm)</td>
+<td class="" colspan="1" rowspan="1">Level 0 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Level 1 (<a href="asm/25285.html">62C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 1 3D isometric map" src="images/map_lvl1_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 1 2D elevation and feature map" src="images/map_lvl1_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 1 — 3D isometric render</td>
+<td class="" colspan="1" rowspan="1">Level 1 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Level 2 (<a href="asm/25541.html">63C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 2 3D isometric map" src="images/map_lvl2_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 2 2D elevation and feature map" src="images/map_lvl2_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 2 — 3D isometric render</td>
+<td class="" colspan="1" rowspan="1">Level 2 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Level 3 (<a href="asm/25797.html">64C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 3 3D isometric map" src="images/map_lvl3_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 3 2D elevation and feature map" src="images/map_lvl3_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 3 — 3D isometric render</td>
+<td class="" colspan="1" rowspan="1">Level 3 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Level 4 (<a href="asm/26053.html">65C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 4 3D isometric map" src="images/map_lvl4_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 4 2D elevation and feature map" src="images/map_lvl4_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 4 — 3D isometric render</td>
+<td class="" colspan="1" rowspan="1">Level 4 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Level 5 (<a href="asm/26309.html">66C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 5 3D isometric map" src="images/map_lvl5_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 5 2D elevation and feature map" src="images/map_lvl5_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 5 — 3D isometric render</td>
+<td class="" colspan="1" rowspan="1">Level 5 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Level 6 (<a href="asm/26565.html">67C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 6 3D isometric map" src="images/map_lvl6_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 6 2D elevation and feature map" src="images/map_lvl6_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 6 — 3D isometric render</td>
+<td class="" colspan="1" rowspan="1">Level 6 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Level 7 (<a href="asm/26821.html">68C5</a>)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Level 7 3D isometric map" src="images/map_lvl7_iso.png" /></td>
+<td class="" colspan="1" rowspan="1"><img alt="Level 7 2D elevation and feature map" src="images/map_lvl7_2d.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Level 7 — 3D isometric render</td>
+<td class="" colspan="1" rowspan="1">Level 7 — 2D elevation &amp; feature grid (16&times;16)</td>
+</tr>
+</table>
+
+<h2>Inter-level lift connections (<a href="asm/27784.html">6C88</a>)</h2>
+<p>The 21 lift stops across all 8 levels are stored as 6-byte records at
+<a href="asm/27784.html">6C88</a>–<a href="asm/27784.html#27910">6D06</a> and searched by <a href="asm/54102.html">D356</a> when KLP 2 activates a Lift pad:</p>
+<table class="data"><tr><th>#</th><th>Address</th><th>Level</th><th>Tile (X, Y)</th><th>Shaft</th><th>Levels Up</th><th>Levels Down</th></tr>
+<tr><td>0</td><td><code>$6C88</code></td><td>Level 1</td><td>(3, 7)</td><td>Shaft 0</td><td>0</td><td>6</td></tr>
+<tr><td>1</td><td><code>$6C8E</code></td><td>Level 5</td><td>(6, 15)</td><td>Shaft 0</td><td>6</td><td>0</td></tr>
+<tr><td>2</td><td><code>$6C94</code></td><td>Level 1</td><td>(14, 14)</td><td>Shaft 1</td><td>0</td><td>3</td></tr>
+<tr><td>3</td><td><code>$6C9A</code></td><td>Level 3</td><td>(1, 1)</td><td>Shaft 1</td><td>3</td><td>0</td></tr>
+<tr><td>4</td><td><code>$6CA0</code></td><td>Level 3</td><td>(2, 15)</td><td>Shaft 2</td><td>0</td><td>3</td></tr>
+<tr><td>5</td><td><code>$6CA6</code></td><td>Level 5</td><td>(13, 2)</td><td>Shaft 2</td><td>3</td><td>3</td></tr>
+<tr><td>6</td><td><code>$6CAC</code></td><td>Level 7</td><td>(6, 5)</td><td>Shaft 2</td><td>3</td><td>0</td></tr>
+<tr><td>7</td><td><code>$6CB2</code></td><td>Level 0</td><td>(1, 1)</td><td>Shaft 3</td><td>0</td><td>3</td></tr>
+<tr><td>8</td><td><code>$6CB8</code></td><td>Level 1</td><td>(14, 1)</td><td>Shaft 3</td><td>3</td><td>3</td></tr>
+<tr><td>9</td><td><code>$6CBE</code></td><td>Level 3</td><td>(14, 13)</td><td>Shaft 3</td><td>3</td><td>0</td></tr>
+<tr><td>10</td><td><code>$6CC4</code></td><td>Level 0</td><td>(12, 2)</td><td>Shaft 4</td><td>0</td><td>3</td></tr>
+<tr><td>11</td><td><code>$6CCA</code></td><td>Level 2</td><td>(5, 11)</td><td>Shaft 4</td><td>3</td><td>3</td></tr>
+<tr><td>12</td><td><code>$6CD0</code></td><td>Level 3</td><td>(4, 9)</td><td>Shaft 4</td><td>3</td><td>3</td></tr>
+<tr><td>13</td><td><code>$6CD6</code></td><td>Level 6</td><td>(11, 2)</td><td>Shaft 4</td><td>3</td><td>0</td></tr>
+<tr><td>14</td><td><code>$6CDC</code></td><td>Level 2</td><td>(9, 3)</td><td>Shaft 5</td><td>0</td><td>3</td></tr>
+<tr><td>15</td><td><code>$6CE2</code></td><td>Level 4</td><td>(11, 4)</td><td>Shaft 5</td><td>3</td><td>3</td></tr>
+<tr><td>16</td><td><code>$6CE8</code></td><td>Level 6</td><td>(7, 12)</td><td>Shaft 5</td><td>3</td><td>0</td></tr>
+<tr><td>17</td><td><code>$6CEE</code></td><td>Level 2</td><td>(11, 6)</td><td>Shaft 6</td><td>0</td><td>3</td></tr>
+<tr><td>18</td><td><code>$6CF4</code></td><td>Level 4</td><td>(14, 12)</td><td>Shaft 6</td><td>3</td><td>0</td></tr>
+<tr><td>19</td><td><code>$6CFA</code></td><td>Level 6</td><td>(2, 1)</td><td>Shaft 7</td><td>0</td><td>3</td></tr>
+<tr><td>20</td><td><code>$6D00</code></td><td>Level 7</td><td>(9, 13)</td><td>Shaft 7</td><td>3</td><td>0</td></tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

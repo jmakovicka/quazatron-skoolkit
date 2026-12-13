@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B95D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47428.html">B944</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47453">Map</a></td>
+<td class="next">
+Next: <a href="47549.html">B9BD</a>
+</td>
+</tr>
+</table>
+<div class="description">B95D: Control Selection menu input loop</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Highlights the active control option (1-4), updates <a href="44800.html#44996">AFC4</a>/<a href="44800.html#45003">AFCB</a> on keys 1-4, and starts on ENTER.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47453"></span>B95D</td>
+<td class="instruction">LD HL,$58A3</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47456"></span>B960</td>
+<td class="instruction">LD DE,$0040</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47459"></span>B963</td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47461"></span>B965</td>
+<td class="instruction">LD C,$0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47463"></span>B967</td>
+<td class="instruction">LD A,(<a href="44800.html#44996">$AFC4</a>)</td>
+<td class="comment-1" rowspan="1">Load A from selected input device (1=Keys, 2=Cursor, 3=Sinclair, 4=Kempston)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47466"></span>B96A</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47467"></span>B96B</td>
+<td class="instruction">JR NZ,<a href="47453.html#47471">$B96F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47469"></span>B96D</td>
+<td class="instruction">LD C,$30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47471"></span>B96F</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47472"></span>B970</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47473"></span>B971</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47474"></span>B972</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47475"></span>B973</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47477"></span>B975</td>
+<td class="instruction">JR NZ,<a href="47453.html#47461">$B965</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47479"></span>B977</td>
+<td class="instruction">LD BC,<a href="48696.html#49150">$BFFE</a></td>
+<td class="comment-1" rowspan="1">Select I/O port $BFFE (keys ENTER, L, K, J, H)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47482"></span>B97A</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read keys ENTER, L, K, J, H</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47484"></span>B97C</td>
+<td class="instruction">OR $FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47486"></span>B97E</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47488"></span>B980</td>
+<td class="instruction">JR NZ,<a href="47453.html#47520">$B9A0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47490"></span>B982</td>
+<td class="instruction">LD BC,$F7FE</td>
+<td class="comment-1" rowspan="1">Select I/O port $F7FE (keys 1, 2, 3, 4, 5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47493"></span>B985</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read keys 1, 2, 3, 4, 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47495"></span>B987</td>
+<td class="instruction">OR $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47497"></span>B989</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47499"></span>B98B</td>
+<td class="instruction">JR Z,<a href="47453.html#47479">$B977</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47501"></span>B98D</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47503"></span>B98F</td>
+<td class="instruction">LD C,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47505"></span>B991</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47506"></span>B992</td>
+<td class="instruction">JR NC,<a href="47453.html#47514">$B99A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47508"></span>B994</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47509"></span>B995</td>
+<td class="instruction">DJNZ <a href="47453.html#47505">$B991</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47511"></span>B997</td>
+<td class="instruction">JP <a href="47453.html#47479">$B977</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47514"></span>B99A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47515"></span>B99B</td>
+<td class="instruction">LD (<a href="44800.html#44996">$AFC4</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in selected input device (1=Keys, 2=Cursor, 3=Sinclair, 4=Kempston)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47518"></span>B99E</td>
+<td class="instruction">JR <a href="47453.html#47453">$B95D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47520"></span>B9A0</td>
+<td class="instruction">LD A,(<a href="44800.html#44996">$AFC4</a>)</td>
+<td class="comment-1" rowspan="1">Load A from selected input device (1=Keys, 2=Cursor, 3=Sinclair, 4=Kempston)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47523"></span>B9A3</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47524"></span>B9A4</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47525"></span>B9A5</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47527"></span>B9A7</td>
+<td class="instruction">LD HL,<a href="47549.html">$B9BD</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47530"></span>B9AA</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47531"></span>B9AB</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47532"></span>B9AC</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47533"></span>B9AD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47534"></span>B9AE</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47535"></span>B9AF</td>
+<td class="instruction">LD (<a href="44800.html#45003">$AFCB</a>),DE</td>
+<td class="comment-1" rowspan="1">Store DE in pointer to active input device scan table (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47539"></span>B9B3</td>
+<td class="instruction">CALL <a href="46623.html">$B61F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46623.html">B61F</a> to read active keyboard or joystick controls</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47542"></span>B9B6</td>
+<td class="instruction">CALL <a href="46731.html">$B68B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46731.html">B68B</a> to wait for all directional and fire controls to be released</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47545"></span>B9B9</td>
+<td class="instruction">CALL <a href="47228.html">$B87C</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47228.html">B87C</a> to initialise red bottom HUD panel and reset score to 000000</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47548"></span>B9BC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47428.html">B944</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47453">Map</a></td>
+<td class="next">
+Next: <a href="47549.html">B9BD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

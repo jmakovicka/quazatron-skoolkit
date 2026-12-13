@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Sound effects</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="skoolkit.css" />
+</head>
+<body class="SoundEffects">
+<table class="header">
+<tr>
+<td class="logo"><a href="index.html"><img alt="Quazatron" src="images/logo.png" /></a></td>
+<td class="page-header">Sound effects</td>
+</tr>
+</table>
+<p>All sound effects are driven by the 50 Hz IM 2 interrupt handler at <a href="asm/48429.html">BD2D</a>.
+Game routines request a sound by writing its ID (<code>$01</code>–<code>$11</code>)
+to B060. Sound effects 1–16 copy an 8-byte tonal/sweep parameter block from
+<a href="asm/30508.html">772C</a>–77AB into the active channel buffer at <a href="asm/48637.html">BDFD</a>, while sound effect 17
+(<code>$11</code>) synthesises a 16-frame white-noise explosion directly from
+the ROM-seeded PRNG (<a href="asm/46499.html">B5A3</a>).</p>
+<table class="data"><tr><th>SFX #</th><th>Address</th><th>Raw 8 Bytes</th><th>Usage / Description</th></tr>
+<tr><td><code>$01</code> (1)</td><td><code>$772C</code></td><td><code>01 FF 02 3B 03 04 03 00</code></td><td>Ambient / background hum tick (idle heartbeat)</td></tr>
+<tr><td><code>$02</code> (2)</td><td><code>$7734</code></td><td><code>10 05 08 02 00 20 04 00</code></td><td>Laser / pulse weapon shot</td></tr>
+<tr><td><code>$03</code> (3)</td><td><code>$773C</code></td><td><code>F8 06 18 01 00 00 00 00</code></td><td>Dual laser / heavy weapon fire</td></tr>
+<tr><td><code>$04</code> (4)</td><td><code>$7744</code></td><td><code>5A 0A 10 03 03 43 08 00</code></td><td>Droid hit / shield impact</td></tr>
+<tr><td><code>$05</code> (5)</td><td><code>$774C</code></td><td><code>B0 0A 20 01 00 00 00 00</code></td><td>Grapple pulse launch</td></tr>
+<tr><td><code>$06</code> (6)</td><td><code>$7754</code></td><td><code>21 0F 09 01 00 00 00 00</code></td><td>Grapple node capture</td></tr>
+<tr><td><code>$07</code> (7)</td><td><code>$775C</code></td><td><code>C0 F4 08 07 01 39 02 00</code></td><td>Menu / selection click</td></tr>
+<tr><td><code>$08</code> (8)</td><td><code>$7764</code></td><td><code>40 08 01 04 20 43 08 00</code></td><td>Interface / component select beep</td></tr>
+<tr><td><code>$09</code> (9)</td><td><code>$776C</code></td><td><code>26 00 01 2F 02 11 01 00</code></td><td>Power / grapple warning tone</td></tr>
+<tr><td><code>$0A</code> (10)</td><td><code>$7774</code></td><td><code>E8 03 04 05 00 20 04 00</code></td><td>Disruptor / high-energy weapon</td></tr>
+<tr><td><code>$0B</code> (11)</td><td><code>$777C</code></td><td><code>36 2A 50 01 03 43 17 00</code></td><td>Energy recharger pad tick</td></tr>
+<tr><td><code>$0C</code> (12)</td><td><code>$7784</code></td><td><code>26 97 03 2F 02 11 02 00</code></td><td>Collision / bump thud</td></tr>
+<tr><td><code>$0D</code> (13)</td><td><code>$778C</code></td><td><code>91 80 20 01 00 00 00 00</code></td><td>Level / terminal access chime</td></tr>
+<tr><td><code>$0E</code> (14)</td><td><code>$7794</code></td><td><code>26 00 01 1F 01 50 01 00</code></td><td>Lift ascending step tone</td></tr>
+<tr><td><code>$0F</code> (15)</td><td><code>$779C</code></td><td><code>26 00 01 1F 02 31 01 00</code></td><td>Lift descending step tone</td></tr>
+<tr><td><code>$10</code> (16)</td><td><code>$77A4</code></td><td><code>0D 03 11 01 00 00 00 00</code></td><td>City / level complete fanfare tick</td></tr>
+<tr><td><code>$11</code> (17)</td><td><code>$BD63</code></td><td><em>Procedural (PRNG)</em></td><td>White-noise droid explosion (16 frames, 48 random beeper toggles/frame)</td></tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

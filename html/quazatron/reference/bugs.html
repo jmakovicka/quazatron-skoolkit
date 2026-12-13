@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Bugs</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Bugs">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Bugs</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#hexMonitorCrash">Hidden hex monitor still polled and jumps to $F70F on '0'</a></li>
+<li><a href="#duplicateSubRoutine">Identical saturating-subtraction routine compiled twice</a></li>
+<li><a href="#orphanedIm2Code">Orphaned dead routine overwritten by IM 2 jump stub</a></li>
+</ul>
+<div><span id="hexMonitorCrash"></span></div>
+<div class="box box-1">
+<div class="box-title">Hidden hex monitor still polled and jumps to $F70F on '0'</div>
+<div class="paragraph">
+On every call to <a href="../asm/46623.html">B61F</a> (read controls), the game still calls Steve Turner's
+disabled hex memory monitor at <a href="../asm/45812.html">B2F4</a>, which checks B423 and polls key '1'
+(port F7FE) before hitting an unconditional <code>RET</code> at B303. If
+the monitor is re-enabled and key '0' is pressed (B36C), it executes
+<code>IM 1; EI; JP $F70F</code> — jumping into zeroed RAM where Steve Turner's
+external assembler/debugger lived during development, executing <code>NOP</code>s
+until wrapping to 00 and resetting the Spectrum.
+</div>
+</div>
+<div><span id="duplicateSubRoutine"></span></div>
+<div class="box box-2">
+<div class="box-title">Identical saturating-subtraction routine compiled twice</div>
+<div class="paragraph">
+Two byte-for-byte identical 7-byte routines exist at <a href="../asm/56898.html">DE42</a> and <a href="../asm/59070.html">E6BE</a>:
+<code>LD A,(HL); SUB C; JR NC,+1; XOR A; LD (HL),A; RET</code>. Routine <a href="../asm/56898.html">DE42</a>
+is called for combat/collision damage (KLP 2 energy and enemy hulls), while
+<a href="../asm/59070.html">E6BE</a> is called by <a href="../asm/58086.html">E2E6</a> for weapon firing drain, passive power drain, and
+max-capacity burnout decay.
+</div>
+</div>
+<div><span id="orphanedIm2Code"></span></div>
+<div class="box box-1">
+<div class="box-title">Orphaned dead routine overwritten by IM 2 jump stub</div>
+<div class="paragraph">
+Immediately after <a href="../asm/59077.html">E6C5</a> sit 153 bytes of unreferenced Z80 code at E6D7–E76F.
+When the game starts at <a href="../asm/56944.html">DE70</a>, it writes <code>JP $BD2D</code> directly over
+addresses E6E6–E6E8 (splitting a <code>JR $E70F</code> instruction in half)
+to install the IM 2 interrupt handler.
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

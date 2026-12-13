@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at 69C5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26821.html">68C5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27077">Map</a></td>
+<td class="next">
+Next: <a href="27582.html">6BBE</a>
+</td>
+</tr>
+</table>
+<div class="description">69C5: UI panel, border, grapple board, and Quazatron logo tile strings</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Length-prefixed sequences of tile indices into the custom 8x8 tile set at <a href="28153.html">6DF9</a>, looked up via <a href="45542.html">B1E6</a> (pointer at <a href="25004.html#25006">61AE</a>). Includes the 5-row bottom red HUD status panel (69D3 160 bytes), the Grapple circuit-board frame, and the 2x14-tile metallic Quazatron title logo (6BA0 and 6BAF).
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="HUD status panel" src="../images/hud_panel.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Bottom HUD status panel defined at $69D3</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27077"></span>69C5</td>
+<td class="instruction">DEFB $02,$6F,$6F</td>
+<td class="comment-1" rowspan="1">Tile string entry $01 (length 2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27080"></span>69C8</td>
+<td class="instruction">DEFB $01,$68</td>
+<td class="comment-1" rowspan="1">Tile string entry $02 (length 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27082"></span>69CA</td>
+<td class="instruction">DEFB $04,$6E,$25,$25,$70</td>
+<td class="comment-1" rowspan="1">Tile string entry $03 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27087"></span>69CF</td>
+<td class="instruction">DEFB $03,$69,$78,$78</td>
+<td class="comment-1" rowspan="1">Tile string entry $04 (length 3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27091"></span>69D3</td>
+<td class="instruction">DEFB $A0,$2F,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30</td>
+<td class="comment-1" rowspan="11">Entry $05: Bottom HUD control panel (160 tiles = 5 rows x 32 cols)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27107"></span>69E3</td>
+<td class="instruction">DEFB $30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27123"></span>69F3</td>
+<td class="instruction">DEFB $31,$40,$2B,$2C,$2C,$2C,$2C,$2C,$2C,$2C,$2C,$2C,$2D,$25,$2B,$2C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27139"></span>6A03</td>
+<td class="instruction">DEFB $33,$33,$2C,$2D,$25,$2B,$2C,$2C,$33,$2C,$2C,$2C,$2C,$2C,$2C,$2D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27155"></span>6A13</td>
+<td class="instruction">DEFB $41,$40,$3D,$25,$25,$25,$25,$25,$25,$25,$25,$25,$3E,$25,$3D,$10</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27171"></span>6A23</td>
+<td class="instruction">DEFB $32,$58,$0A,$3E,$25,$3D,$25,$25,$58,$25,$25,$25,$25,$25,$25,$3E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27187"></span>6A33</td>
+<td class="instruction">DEFB $41,$40,$54,$55,$55,$55,$55,$55,$55,$55,$55,$55,$56,$25,$54,$55</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27203"></span>6A43</td>
+<td class="instruction">DEFB $57,$57,$55,$56,$25,$54,$55,$55,$57,$55,$55,$55,$55,$55,$55,$56</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27219"></span>6A53</td>
+<td class="instruction">DEFB $41,$54,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27235"></span>6A63</td>
+<td class="instruction">DEFB $57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57,$57</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27251"></span>6A73</td>
+<td class="instruction">DEFB $56</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27252"></span>6A74</td>
+<td class="instruction">DEFB $08,$62,$27,$63,$63,$63,$27,$63,$64</td>
+<td class="comment-1" rowspan="1">Tile string entry $06 (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27261"></span>6A7D</td>
+<td class="instruction">DEFB $08,$27,$63,$63,$63,$27,$65,$63,$27</td>
+<td class="comment-1" rowspan="1">Tile string entry $07 (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27270"></span>6A86</td>
+<td class="instruction">DEFB $08,$27,$27,$63,$27,$65,$63,$63,$27</td>
+<td class="comment-1" rowspan="1">Tile string entry $08 (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27279"></span>6A8F</td>
+<td class="instruction">DEFB $08,$27,$63,$63,$27,$63,$63,$63,$64</td>
+<td class="comment-1" rowspan="1">Tile string entry $09 (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27288"></span>6A98</td>
+<td class="instruction">DEFB $08,$62,$63,$27,$63,$63,$63,$63,$64</td>
+<td class="comment-1" rowspan="1">Tile string entry $0A (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27297"></span>6AA1</td>
+<td class="instruction">DEFB $08,$27,$63,$27,$63,$63,$63,$27,$64</td>
+<td class="comment-1" rowspan="1">Tile string entry $0B (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27306"></span>6AAA</td>
+<td class="instruction">DEFB $42,$29,$3F,$3F,$3F,$39,$39,$39,$3F,$3F,$3F,$35,$35,$38,$35,$35</td>
+<td class="comment-1" rowspan="5">Tile string entry $0C (length 66)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27322"></span>6ABA</td>
+<td class="instruction">DEFB $3F,$3A,$3C,$3F,$3A,$3C,$3F,$36,$3F,$3F,$3F,$34,$3F,$34,$3F,$3F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27338"></span>6ACA</td>
+<td class="instruction">DEFB $2A,$3D,$43,$3F,$3F,$5E,$5E,$5E,$3F,$3F,$3F,$5A,$5A,$5D,$5A,$5A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27354"></span>6ADA</td>
+<td class="instruction">DEFB $3F,$5F,$61,$3F,$5F,$61,$3F,$5B,$3F,$3F,$3F,$59,$3F,$59,$3F,$44</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27370"></span>6AEA</td>
+<td class="instruction">DEFB $3E,$46,$47</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27373"></span>6AED</td>
+<td class="instruction">DEFB $04,$2E,$3E,$3D,$2E</td>
+<td class="comment-1" rowspan="1">Tile string entry $0D (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27378"></span>6AF2</td>
+<td class="instruction">DEFB $02,$8F,$91</td>
+<td class="comment-1" rowspan="1">Tile string entry $0E (length 2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27381"></span>6AF5</td>
+<td class="instruction">DEFB $02,$90,$92</td>
+<td class="comment-1" rowspan="1">Tile string entry $0F (length 2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27384"></span>6AF8</td>
+<td class="instruction">DEFB $02,$93,$95</td>
+<td class="comment-1" rowspan="1">Tile string entry $10 (length 2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27387"></span>6AFB</td>
+<td class="instruction">DEFB $02,$94,$96</td>
+<td class="comment-1" rowspan="1">Tile string entry $11 (length 2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27390"></span>6AFE</td>
+<td class="instruction">DEFB $04,$4C,$4D,$4A,$4B</td>
+<td class="comment-1" rowspan="1">Tile string entry $12 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27395"></span>6B03</td>
+<td class="instruction">DEFB $04,$4E,$4F,$46,$47</td>
+<td class="comment-1" rowspan="1">Tile string entry $13 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27400"></span>6B08</td>
+<td class="instruction">DEFB $04,$50,$51,$3D,$2E</td>
+<td class="comment-1" rowspan="1">Tile string entry $14 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27405"></span>6B0D</td>
+<td class="instruction">DEFB $04,$50,$51,$48,$49</td>
+<td class="comment-1" rowspan="1">Tile string entry $15 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27410"></span>6B12</td>
+<td class="instruction">DEFB $04,$2E,$3E,$48,$49</td>
+<td class="comment-1" rowspan="1">Tile string entry $16 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27415"></span>6B17</td>
+<td class="instruction">DEFB $04,$4C,$4D,$3D,$2E</td>
+<td class="comment-1" rowspan="1">Tile string entry $17 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27420"></span>6B1C</td>
+<td class="instruction">DEFB $42,$2E,$3E,$3D,$42,$3A,$3B,$3B,$3B,$3C,$3F,$3F,$34,$3F,$3F,$3F</td>
+<td class="comment-1" rowspan="5">Tile string entry $18 (length 66)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27436"></span>6B2C</td>
+<td class="instruction">DEFB $34,$36,$3F,$3F,$3F,$37,$3F,$3F,$35,$35,$3F,$3F,$3F,$3F,$36,$3F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27452"></span>6B3C</td>
+<td class="instruction">DEFB $38,$45,$3E,$52,$3F,$5F,$60,$60,$60,$61,$3F,$3F,$59,$3F,$3F,$3F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27468"></span>6B4C</td>
+<td class="instruction">DEFB $59,$5B,$3F,$3F,$3F,$5C,$3F,$3F,$5A,$5A,$3F,$3F,$3F,$3F,$5B,$3F</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27484"></span>6B5C</td>
+<td class="instruction">DEFB $5D,$3F,$53</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27487"></span>6B5F</td>
+<td class="instruction">DEFB $04,$6E,$79,$79,$70</td>
+<td class="comment-1" rowspan="1">Tile string entry $19 (length 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27492"></span>6B64</td>
+<td class="instruction">DEFB $03,$78,$78,$69</td>
+<td class="comment-1" rowspan="1">Tile string entry $1A (length 3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27496"></span>6B68</td>
+<td class="instruction">DEFB $20,$73,$25,$69,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$6B</td>
+<td class="comment-1" rowspan="3">Tile string entry $1B (length 32)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27512"></span>6B78</td>
+<td class="instruction">DEFB $30,$30,$6C,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$69,$25</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27528"></span>6B88</td>
+<td class="instruction">DEFB $74</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27529"></span>6B89</td>
+<td class="instruction">DEFB $01,$6A</td>
+<td class="comment-1" rowspan="1">Tile string entry $1C (length 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27531"></span>6B8B</td>
+<td class="instruction">DEFB $02,$6D,$6D</td>
+<td class="comment-1" rowspan="1">Tile string entry $1D (length 2)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27534"></span>6B8E</td>
+<td class="instruction">DEFB $08,$27,$63,$63,$63,$27,$63,$63,$27</td>
+<td class="comment-1" rowspan="1">Tile string entry $1E (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27543"></span>6B97</td>
+<td class="instruction">DEFB $08,$27,$63,$65,$27,$63,$63,$63,$64</td>
+<td class="comment-1" rowspan="1">Tile string entry $1F (length 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27552"></span>6BA0</td>
+<td class="instruction">DEFB $0E,$9C,$9D,$9E,$9F,$A0,$A1,$A2,$A3,$A4,$A5,$A6,$A7,$A8,$A9</td>
+<td class="comment-1" rowspan="1">Entry $20: QUAZATRON logo top row (14 tiles $9C-$A9)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27567"></span>6BAF</td>
+<td class="instruction">DEFB $0E,$AA,$AB,$AC,$AD,$AE,$AF,$B0,$B1,$B2,$B3,$B4,$B5,$B6,$B7</td>
+<td class="comment-1" rowspan="1">Entry $21: QUAZATRON logo bottom row (14 tiles $AA-$B7)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26821.html">68C5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27077">Map</a></td>
+<td class="next">
+Next: <a href="27582.html">6BBE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

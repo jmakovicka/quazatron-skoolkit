@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B7B8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46997.html">B795</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47032">Map</a></td>
+<td class="next">
+Next: <a href="47045.html">B7C5</a>
+</td>
+</tr>
+</table>
+<div class="description">B7B8: Draw outer blue circuit-board border</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Paints the blue circuit-board border attributes and graphic tiles around framed UI screens.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47032"></span>B7B8</td>
+<td class="instruction">LD HL,<a href="47045.html">$B7C5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47035"></span>B7BB</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47038"></span>B7BE</td>
+<td class="instruction">LD HL,$B7EE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47041"></span>B7C1</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47044"></span>B7C4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46997.html">B795</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47032">Map</a></td>
+<td class="next">
+Next: <a href="47045.html">B7C5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

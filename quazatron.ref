@@ -1,0 +1,429 @@
+;
+; SkoolKit ref file for Quazatron (Hewson Consultants, 1986)
+;
+
+[Config]
+HtmlWriterClass=:quazatron.QuazatronHtmlWriter
+GameDir=quazatron
+
+[Game]
+Game=Quazatron
+Logo=#CALL(game_logo())
+LinkOperands=CALL,DEFW,DJNZ,JP,JR,LD
+LinkInternalOperands=1
+Copyright=Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).
+
+[Index]
+MemoryMaps
+GameData
+Reference
+
+[Index:MemoryMaps:Memory maps]
+MemoryMap
+RoutinesMap
+DataMap
+MessagesMap
+GameStatusBuffer
+
+[Index:GameData:Game data &amp; graphics]
+Maps
+Graphics
+TextEncoding
+Droids
+SoundEffects
+
+[Index:Reference:Reference]
+Bugs
+Facts
+Pokes
+Glossary
+Changelog
+
+[Links]
+Maps=[City maps &amp; lifts] (all 8 isometric levels, 2D elevation grids &amp; 21 lifts)
+Graphics=[Graphics &amp; sprites] (loading screen, briefing pages, tiles &amp; sprites)
+TextEncoding=[Fonts &amp; text encoding] (184 glyphs, non-ASCII encoding, 226 words &amp; 159 messages)
+Droids=[Droids &amp; components] (all 33 droid classes &amp; 40 hardware components)
+SoundEffects=[Sound effects] (16 tonal beeper SFX &amp; procedural explosion)
+
+[Titles]
+Maps=City maps &amp; lifts
+Graphics=Graphics &amp; sprites
+TextEncoding=Fonts &amp; text encoding
+Droids=Droids &amp; components
+SoundEffects=Sound effects
+
+[PageHeaders]
+Maps=City maps &amp; lifts
+Graphics=Graphics &amp; sprites
+TextEncoding=Fonts &amp; text encoding
+Droids=Droids &amp; components
+SoundEffects=Sound effects
+
+; ============================================================================
+; CUSTOM PAGES
+; ============================================================================
+
+[Page:Maps]
+PageContent=#INCLUDE(MapsContent)
+
+[MapsContent]
+<p>Each city in Quazatron consists of <strong>8 stacked isometric levels</strong>
+(Levels 0–7), stored as eight 256-byte (16&times;16 tile) grids at
+#R$61C5–#N$69C4 (referenced via #R$61AC). All eight computer-themed cities
+(<em>Quazatron, Beebatron, Commodo, Amstrados, Spectoron, Atarilix, Amigos,
+IBMOS</em>) share this 8-level architectural geometry while cycling wall textures
+(via #N$B008), level colour palettes (via #R$B014), and enemy droid difficulty.</p>
+
+<h2>Tile byte format</h2>
+<p>Each tile byte packs its <strong>elevation</strong> in the high nibble
+(bits 4–7, values 0–15, where each step raises the surface by 8 pixels) and its
+<strong>feature type</strong> in the low nibble (bits 0–2):</p>
+<table class="data">
+<tr><th>Low nibble</th><th>Feature</th><th>2D Map Icon</th><th>In-game behaviour</th></tr>
+<tr><td><code>0</code></td><td>Plain floor</td><td>Hex elevation digit (<code>0</code>–<code>F</code>)</td><td>Walkable level surface using current wall/floor style (#N$B008 + 7)</td></tr>
+<tr><td><code>1</code></td><td>NE / SW ramp</td><td>Diagonal arrow</td><td>Sloped ramp linking adjacent elevations along one isometric axis</td></tr>
+<tr><td><code>2</code></td><td>NW / SE ramp</td><td>Diagonal arrow</td><td>Sloped ramp linking adjacent elevations along the perpendicular axis</td></tr>
+<tr><td><code>3</code></td><td>Lift pad</td><td>Red bordered square</td><td>Press Fire to open the city schematic (#R$D356) and travel between levels</td></tr>
+<tr><td><code>4</code></td><td>Computer terminal</td><td>Magenta monitor icon</td><td>Press Fire to access the Droid Data Display encyclopedia (#R$CFB8)</td></tr>
+<tr><td><code>5</code></td><td>Floor grating</td><td>Yellow diamond on black</td><td>Decorative floor panel / energy bay grating</td></tr>
+<tr><td><code>6</code></td><td>Energy recharger</td><td>Red crosshair pad on yellow</td><td>Restores KLP 2's energy (#N$AF93) up to maximum capacity (#N$AFA9) (#R$E311)</td></tr>
+</table>
+
+<h2>Level 0 (#R$61C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(0,map_lvl0_iso)) | #CALL(level_map_2d(0,map_lvl0_2d)) }
+{ Level 0 — 3D isometric render (exact #R$BE38 algorithm) | Level 0 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Level 1 (#R$62C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(1,map_lvl1_iso)) | #CALL(level_map_2d(1,map_lvl1_2d)) }
+{ Level 1 — 3D isometric render | Level 1 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Level 2 (#R$63C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(2,map_lvl2_iso)) | #CALL(level_map_2d(2,map_lvl2_2d)) }
+{ Level 2 — 3D isometric render | Level 2 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Level 3 (#R$64C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(3,map_lvl3_iso)) | #CALL(level_map_2d(3,map_lvl3_2d)) }
+{ Level 3 — 3D isometric render | Level 3 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Level 4 (#R$65C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(4,map_lvl4_iso)) | #CALL(level_map_2d(4,map_lvl4_2d)) }
+{ Level 4 — 3D isometric render | Level 4 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Level 5 (#R$66C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(5,map_lvl5_iso)) | #CALL(level_map_2d(5,map_lvl5_2d)) }
+{ Level 5 — 3D isometric render | Level 5 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Level 6 (#R$67C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(6,map_lvl6_iso)) | #CALL(level_map_2d(6,map_lvl6_2d)) }
+{ Level 6 — 3D isometric render | Level 6 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Level 7 (#R$68C5)</h2>
+#UDGTABLE
+{ #CALL(level_map_iso(7,map_lvl7_iso)) | #CALL(level_map_2d(7,map_lvl7_2d)) }
+{ Level 7 — 3D isometric render | Level 7 — 2D elevation &amp; feature grid (16&times;16) }
+TABLE#
+
+<h2>Inter-level lift connections (#R$6C88)</h2>
+<p>The 21 lift stops across all 8 levels are stored as 6-byte records at
+#R$6C88–#R$6D06 and searched by #R$D356 when KLP 2 activates a Lift pad:</p>
+#CALL(decode_lifts_table())
+
+[Page:Graphics]
+PageContent=#INCLUDE(GraphicsContent)
+
+[GraphicsContent]
+<p>Quazatron stores its visual assets in three distinct formats: raw 8&times;8
+character/tile bitmaps (#R$6DF9), screen-layout tile strings (#R$69C5), and
+Steve Turner's compact <strong>vertical strip-encoded sprite format</strong>
+(#R$9603 and #R$A403) plotted by the self-modifying blitter at #R$B07D.</p>
+
+<h2>Strip-encoded sprite format (#R$B07D)</h2>
+<p>Every architectural tile (#R$9603) and entity sprite (#R$A403) begins with a
+1-byte <code>strip_count</code>, followed by <code>strip_count</code> vertical
+8-pixel-wide strips. Each strip starts with a 3-byte header:</p>
+<ul>
+<li><strong>Byte 0</strong>: Signed horizontal pixel offset from sprite origin.</li>
+<li><strong>Byte 1</strong>: Signed vertical pixel offset from sprite origin.</li>
+<li><strong>Byte 2</strong>: Mode &amp; height — bit 7 set = <code>AND</code> mask
+(<code>CPL; AND (HL)</code>, clears ink bits to bright paper); bit 6 set =
+<code>COPY</code> overwrite; both clear = <code>OR</code> draw (sets black ink
+bits); bits 0–5 = strip height in pixel rows (1–63).</li>
+<li><strong>Next <em>height</em> bytes</strong>: Raw 8-pixel bitmap rows.</li>
+</ul>
+
+<h2>Loading screen &amp; tape-loading briefing dossier (#N$4000, #R$7F00)</h2>
+<p>While loading the main machine-code blocks from tape, the loader at #N$8500
+renders three briefing dossier pages from #R$7F00–#N$84FF onto green paper using
+the game's custom font (#R$6DF9). Once gameplay starts, #N$8080–#N$95FF is
+reclaimed as the isometric offscreen backbuffer.</p>
+#UDGTABLE
+{ #CALL(briefing_page(0,gfx_brief1)) | #CALL(briefing_page(1,gfx_brief2)) }
+{ Page 1 ($7F00): The Planet Quartech | Page 2 ($813D): Grapple Device }
+{ #CALL(briefing_page(2,gfx_brief3)) | #CALL(loading_screen(gfx_loading)) }
+{ Page 3 ($82D5): KLP 2 Alias Klepto (reconstructed) | Actual RAM screen at $4000-$5AFF }
+TABLE#
+
+<h2>Bottom HUD status panel (#R$69D3, #R$B8AB)</h2>
+#UDGTABLE
+{ #CALL(hud_panel(gfx_hud)) }
+{ 5-row red HUD panel showing mode bar, status icons, target droid ID and 6-digit BCD score }
+TABLE#
+
+<h2>KLP 2 ('Klepto') sprite variants (#R$A403)</h2>
+#UDGTABLE
+{ #CALL(klp2_sprites(gfx_klp2)) }
+{ KLP 2 chassis and weapon configurations (sprites #0, #1, #2, #3 and #7) }
+TABLE#
+
+<h2>Isometric architectural tile set (#R$9603–#N$9BFF)</h2>
+<p>All 46 strip-encoded AND-mask tiles used by #R$BE38 to render floors, four
+interchangeable wall styles, ramps, lift pads, computer terminals, energy
+rechargers, barriers, and overhanging circuit edges (shown in left/right pairs):</p>
+#UDGTABLE
+{ #CALL(sprite_sheet(tiles,gfx_tiles_sheet)) }
+{ Complete 46-tile isometric architectural set ($9603-$9BFF) }
+TABLE#
+
+<h2>Entity, droid, weapon, explosion &amp; icon sprites (#R$A403–#R$AEFF)</h2>
+<p>All strip-encoded OR/AND sprites from #R$A403–#R$AEFF: KLP 2 variants,
+rotating turrets, antennae/thrusters, angled laser bolts, component icons,
+enemy droid upper/lower shells (leaving the centre blank for the 2-char
+designation stamp), teleport starbursts, twin lasers, lightning arcs, plasma
+orbs, 7-frame explosions, and hover shadows:</p>
+#UDGTABLE
+{ #CALL(sprite_sheet(sprites,gfx_sprites_sheet)) }
+{ Complete entity, droid, weapon and explosion sprite sheet ($A403-$AEFF) }
+TABLE#
+
+[Page:TextEncoding]
+PageContent=#INCLUDE(TextEncodingContent)
+
+[TextEncodingContent]
+<p>Quazatron does <strong>not</strong> use standard ASCII or the ZX Spectrum ROM
+character set for any in-game text. Instead, all text strings use a custom
+compact byte encoding indexing directly into the 184-glyph 8&times;8 bitmap
+table at #R$6DF9–#N$73B8 (pointed to by #R$61BC and plotted by #R$B1FB).</p>
+
+<h2>Custom 8&times;8 font &amp; UI tile set (#R$6DF9–#N$73B8)</h2>
+#UDGTABLE
+{ #CALL(font_text_sample(te_font_alpha)) }
+{ Alphanumeric text subset ($00-$28): digits 0-9, A-Z, '.', space, wide M ($16+$26), node ($27), wide W ($20+$28) }
+{ #CALL(font_sheet(te_font_full)) }
+{ Complete 184-glyph font &amp; UI tile sheet ($6DF9-$73B8, 16&times;12 grid) }
+TABLE#
+
+<h2>Character encoding table</h2>
+<p>A notable typographic quirk of Quazatron's sci-fi font is that the letters
+<strong>M</strong> and <strong>W</strong> are too wide for a single 8&times;8
+cell: strings store them as <strong>two consecutive bytes</strong> —
+<code>$16, $26</code> for <code>M</code> and <code>$20, $28</code> for
+<code>W</code>!</p>
+#CALL(decode_text_encoding_table())
+
+<h2>Word-indexed encyclopedia &amp; game messages (#R$73B9–#N$772B)</h2>
+<p>To fit a full Droid Data Display encyclopedia into 48K RAM alongside isometric
+graphics and 8 levels, #R$73B9 stores 159 sentences as sequences of 1-byte
+indices into the 226-word dictionary at #R$77C0 (token <code>$45</code> inserts
+a newline), printed by #R$B265:</p>
+#CALL(decode_sentences_table())
+
+<h2>Custom-encoded word &amp; phrase dictionary (#R$77C0–#N$7E9B)</h2>
+<p>All 226 length-prefixed strings decoded from Quazatron's proprietary encoding
+(looked up 1-based by #R$B1ED):</p>
+#CALL(decode_dictionary_table())
+
+[Page:Droids]
+PageContent=#INCLUDE(DroidsContent)
+
+[DroidsContent]
+<p>Quazatron defines <strong>33 droid designations</strong> (#R$6BBE–#N$6BFF) and
+<strong>34 four-byte component loadouts</strong> (#R$6C00–#N$6C87). In-game,
+enemy droids are rendered by #R$DB8C using the generic upper/lower droid shell
+sprite (#R$A9C5) with the droid's 2-character mini-font designation
+(#N$7A–#N$8F in #R$6DF9) stamped across the centre.</p>
+
+<p>Notice the two famous Graftgold developer Easter eggs hidden in the upper
+tiers: class 27 (<strong>ST</strong> = <em>PROGRAMMER</em>, Steve Turner) and
+class 31 (<strong>AB</strong> = <em>ANDREWOID</em>, Andrew Braybrook, creator
+of <em>Paradroid</em>)!</p>
+
+<h2>All 33 droid classes (#R$6BBE, #R$6C00)</h2>
+#CALL(decode_droids_table())
+
+<h2>All 40 hardware components (#R$6D59–#N$6DF8)</h2>
+<p>Each droid is assembled from five component categories (8 tiers each, 4 bytes
+per component at #R$6D59). Routine #R$BA84 sums the signed thrust/weight delta
+(byte 0) and power delta (byte 1) across all five slots to determine KLP 2's
+movement speed (#N$AFA6, clamped 3–6) and passive energy drain rate (#N$AFAA,
+clamped 1–6):</p>
+#CALL(decode_components_table())
+
+[Page:SoundEffects]
+PageContent=#INCLUDE(SoundEffectsContent)
+
+[SoundEffectsContent]
+<p>All sound effects are driven by the 50 Hz IM 2 interrupt handler at #R$BD2D.
+Game routines request a sound by writing its ID (<code>$01</code>–<code>$11</code>)
+to #N$B060. Sound effects 1–16 copy an 8-byte tonal/sweep parameter block from
+#R$772C–#N$77AB into the active channel buffer at #R$BDFD, while sound effect 17
+(<code>$11</code>) synthesises a 16-frame white-noise explosion directly from
+the ROM-seeded PRNG (#R$B5A3).</p>
+#CALL(decode_sfx_table())
+
+; ============================================================================
+; BUGS
+; ============================================================================
+
+[Bug:hexMonitorCrash:Hidden hex monitor still polled and jumps to $F70F on '0']
+On every call to #R$B61F (read controls), the game still calls Steve Turner's
+disabled hex memory monitor at #R$B2F4, which checks #N$B423 and polls key '1'
+(port #N$F7FE) before hitting an unconditional <code>RET</code> at #N$B303. If
+the monitor is re-enabled and key '0' is pressed (#N$B36C), it executes
+<code>IM 1; EI; JP $F70F</code> — jumping into zeroed RAM where Steve Turner's
+external assembler/debugger lived during development, executing <code>NOP</code>s
+until wrapping to #N$0000 and resetting the Spectrum.
+
+[Bug:duplicateSubRoutine:Identical saturating-subtraction routine compiled twice]
+Two byte-for-byte identical 7-byte routines exist at #R$DE42 and #R$E6BE:
+<code>LD A,(HL); SUB C; JR NC,+1; XOR A; LD (HL),A; RET</code>. Routine #R$DE42
+is called for combat/collision damage (KLP 2 energy and enemy hulls), while
+#R$E6BE is called by #R$E2E6 for weapon firing drain, passive power drain, and
+max-capacity burnout decay.
+
+[Bug:orphanedIm2Code:Orphaned dead routine overwritten by IM 2 jump stub]
+Immediately after #R$E6C5 sit 153 bytes of unreferenced Z80 code at #N$E6D7–#N$E76F.
+When the game starts at #R$DE70, it writes <code>JP $BD2D</code> directly over
+addresses #N$E6E6–#N$E6E8 (splitting a <code>JR $E70F</code> instruction in half)
+to install the IM 2 interrupt handler.
+
+; ============================================================================
+; TRIVIA / FACTS
+; ============================================================================
+
+[Fact:hiddenHexMonitor:Steve Turner's built-in live hex memory monitor]
+Quazatron still ships with a complete, working 269-byte interactive hex memory
+monitor and editor at #R$B2F4–#R$B400, disabled only by changing a single byte
+at #N$B303 to <code>RET</code>! When re-enabled (see #LINK(Pokes)(Pokes)), it
+overlays the top line of the screen with <code>AAAA VV MM B0B1B2B3 B4B5B6B7</code>
+(watched address, byte value, read/write mode, and 8 live memory bytes) and lets
+you navigate and edit RAM live with keys 5–8.
+
+[Fact:developerDroids:Graftgold developer Easter-egg droids ('ST' and 'AB')]
+Routine #R$B9D0 contains special-case decoding for two secret high-ranking droid
+classes in #R$6BBE: class 27 (code <strong>ST</strong>) displays as
+<strong>PROGRAMMER</strong> (for <em>Steve Turner</em>, Quazatron's author), and
+class 31 (code <strong>AB</strong>) displays as <strong>ANDREWOID</strong> (for
+<em>Andrew Braybrook</em>, Steve Turner's Graftgold partner and creator of the
+Commodore 64 classic <em>Paradroid</em> that inspired Quazatron).
+
+[Fact:disposableDossier:Loading briefing dossier reclaimed as isometric backbuffer]
+The three pages of backstory displayed while the tape loads (#R$7F00–#N$84FF:
+<em>The Planet Quartech</em>, <em>Grapple Device</em>, and <em>KLP 2 Alias
+Klepto</em>) and the tape loader itself (#N$8500–#N$85FF) are cleverly placed in
+disposable memory. As soon as gameplay begins, the isometric viewport renderer
+(#R$BE38) and blitter (#R$C05A) reuse #N$8080–#N$95FF as the offscreen pixel
+backbuffer, overwriting the briefing text completely!
+
+[Fact:computerCities:Eight home-computer-themed cities]
+The word dictionary (#R$7DD8–#N$7E22) reveals the names of all eight cities KLP 2
+transports through, each playfully named after a 1980s home computer:
+<strong>QUAZATRON</strong>, <strong>BEEBATRON</strong> (BBC Micro),
+<strong>COMMODO</strong> (Commodore), <strong>AMSTRADOS</strong> (Amstrad),
+<strong>SPECTORON</strong> (ZX Spectrum), <strong>ATARILIX</strong> (Atari),
+<strong>AMIGOS</strong> (Amiga), and <strong>IBMOS</strong> (IBM PC).
+
+[Fact:selfModBlitter:Self-modifying 7-step bit-shift sprite blitter]
+To render pixel-shifted isometric sprites at playable speed on a 3.5 MHz Z80,
+#R$B07D uses self-modifying code to patch both a <code>JR</code> offset into an
+unrolled chain of seven <code>ADD HL,HL</code> shifts (#N$B153–#N$B15B) and the
+combining opcodes (<code>CPL; AND (HL)</code>, <code>NOP; OR (HL)</code>, or
+<code>NOP; NOP</code>) right inside three unrolled inner loops.
+
+[Fact:defaultHighScore:Steve Turner's initials in the default high score]
+The default high score stored at #R$E628–#R$E638 is <code>003000 SRT</code> —
+the initials of author <strong>Steve R. Turner</strong>.
+
+; ============================================================================
+; POKES
+; ============================================================================
+
+[Poke:enableHexMonitor:Re-enable Steve Turner's hidden Hex Memory Monitor]
+Changing the <code>RET</code> at #N$B303 back to <code>RET Z</code> allows
+pressing key <code>1</code> at any time in-game to activate the live hex monitor
+across the top line of the screen (use keys 5–8 to edit; avoid pressing 0 as it
+jumps to #N$F70F):
+
+<code>POKE 45827, 200</code>
+
+Alternatively, set the monitor-active flag (#N$B423) directly:
+
+<code>POKE 46115, 1</code>
+
+[Poke:noCombatDamage:Immunity to enemy lasers and collision damage]
+NOP out the call to #R$DE42 at #N$D7B3 so enemy shots and collisions no longer
+reduce KLP 2's energy (#N$AF93), while KLP 2's own weapons still destroy enemy
+droids normally:
+
+<code>POKE 55219, 0 : POKE 55220, 0 : POKE 55221, 0</code>
+
+[Poke:noEnergyDrain:Infinite energy (no passive drain, weapon drain or burnout decay)]
+Place a <code>RET</code> at the start of the second saturating-subtraction helper
+#R$E6BE to stop weapon firing drain, passive power drain, and maximum-capacity
+burnout decay:
+
+<code>POKE 59070, 201</code>
+
+[Poke:noGrappleBurnout:Prevent energy burnout on losing a Grapple]
+NOP out <code>LD ($AF93),A</code> at #N$CB56 so losing a Grapple contest does not
+zero KLP 2's energy:
+
+<code>POKE 52054, 0 : POKE 52055, 0 : POKE 52056, 0</code>
+
+[Poke:startCity:Start in any of the 8 cities]
+NOP out <code>LD ($AF0C),A</code> at #N$DEBF and write the desired city number
+<code>C</code> (0=Quazatron, 1=Beebatron, 2=Commodo, 3=Amstrados, 4=Spectoron,
+5=Atarilix, 6=Amigos, 7=IBMOS) directly to #N$AF0C:
+
+<code>POKE 56991, 0 : POKE 56992, 0 : POKE 56993, 0 : POKE 44812, C</code>
+
+; ============================================================================
+; GLOSSARY & CHANGELOG
+; ============================================================================
+
+[Glossary:KLP2:KLP 2 ('Klepto')]
+The expendable Meknotech protagonist droid equipped with a close-quarters
+Grapple device, tasked with clearing eight rogue droid cities on the planet
+Quartech.
+
+[Glossary:Grapple:Grapple]
+The Paradroid-style real-time circuit-board duel (#R$C700) entered by colliding
+with an enemy droid in GRAPPLE mode. Winning lets KLP 2 scavenge and interface
+superior Drive, Power, Chassis, Weapon, and Device parts (#R$BBAB).
+
+[Glossary:StripSprite:Strip-encoded sprite]
+Quazatron's proprietary graphic format (#R$9603, #R$A403) representing sprites
+as vertical 8-pixel strips with independent X/Y offsets and AND/OR/COPY blend
+modes, rendered by #R$B07D.
+
+[Changelog:20261213]
+Initial complete SkoolKit disassembly of Quazatron (1986, Hewson Consultants).
+
+- Disassembled and annotated all 89 Z80 code routines (#R$B070–#R$E6D6) and all data blocks (#N$4000–#N$FFFF) with byte-exact reassembly verified via <code>skool2bin.py</code>.
+- Decoded Quazatron's custom non-ASCII font (#R$6DF9, 184 glyphs including double-width M/W pairs), 226-word dictionary (#R$77C0), 159 encyclopedia messages (#R$73B9), and 3-page loading dossier (#R$7F00).
+- Implemented custom <code>QuazatronHtmlWriter</code> extractors for all 8 full 3D isometric city level maps, 2D elevation/feature maps, 21 lifts, 46 isometric tiles, 85 entity sprites, 33 droid classes, 40 components, and 16+1 sound effects.
+- Documented Steve Turner's hidden Hex Memory Monitor (#R$B2F4), developer Easter-egg droids (ST = PROGRAMMER, AB = ANDREWOID), bugs, trivia, and verified POKEs.

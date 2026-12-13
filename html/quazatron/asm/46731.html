@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B68B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46623.html">B61F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46731">Map</a></td>
+<td class="next">
+Next: <a href="46762.html">B6AA</a>
+</td>
+</tr>
+</table>
+<div class="description">B68B: Wait for controls and fire button release</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Polls <a href="46623.html">B61F</a> until all directional inputs and the fire button have been released.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46731"></span>B68B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46732"></span>B68C</td>
+<td class="instruction">LD (<a href="44800.html#44967">$AFA7</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in fire-held / grapple-engaged flag</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46735"></span>B68F</td>
+<td class="instruction">LD A,(<a href="44800.html#44997">$AFC5</a>)</td>
+<td class="comment-1" rowspan="1">Load A from previous-frame fire button state (for edge detection)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46738"></span>B692</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46739"></span>B693</td>
+<td class="instruction">LD A,(<a href="44800.html#45005">$AFCD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46742"></span>B696</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46743"></span>B697</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46744"></span>B698</td>
+<td class="instruction">LD A,(<a href="44800.html#45006">$AFCE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46747"></span>B69B</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46748"></span>B69C</td>
+<td class="instruction">JR Z,<a href="46731.html#46757">$B6A5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46750"></span>B69E</td>
+<td class="instruction">CALL <a href="46623.html">$B61F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46623.html">B61F</a> to read active keyboard or joystick controls</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46753"></span>B6A1</td>
+<td class="instruction">JR <a href="46731.html#46735">$B68F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46755"></span>B6A3</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46757"></span>B6A5</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46758"></span>B6A6</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46759"></span>B6A7</td>
+<td class="instruction">DJNZ <a href="46731.html#46757">$B6A5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46761"></span>B6A9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46623.html">B61F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46731">Map</a></td>
+<td class="next">
+Next: <a href="46762.html">B6AA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

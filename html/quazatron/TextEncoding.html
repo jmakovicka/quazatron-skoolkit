@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Fonts &amp; text encoding</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="skoolkit.css" />
+</head>
+<body class="TextEncoding">
+<table class="header">
+<tr>
+<td class="logo"><a href="index.html"><img alt="Quazatron" src="images/logo.png" /></a></td>
+<td class="page-header">Fonts &amp; text encoding</td>
+</tr>
+</table>
+<p>Quazatron does <strong>not</strong> use standard ASCII or the ZX Spectrum ROM
+character set for any in-game text. Instead, all text strings use a custom
+compact byte encoding indexing directly into the 184-glyph 8&times;8 bitmap
+table at <a href="asm/28153.html">6DF9</a>–73B8 (pointed to by <a href="asm/25004.html#25020">61BC</a> and plotted by <a href="asm/45563.html">B1FB</a>).</p>
+
+<h2>Custom 8&times;8 font &amp; UI tile set (<a href="asm/28153.html">6DF9</a>–73B8)</h2>
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Quazatron alphanumeric character glyphs" src="images/te_font_alpha.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Alphanumeric text subset ($00-$28): digits 0-9, A-Z, '.', space, wide M ($16+$26), node ($27), wide W ($20+$28)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="Quazatron 184-glyph font and UI tile set" src="images/te_font_full.png" /></td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Complete 184-glyph font &amp; UI tile sheet ($6DF9-$73B8, 16&times;12 grid)</td>
+</tr>
+</table>
+
+<h2>Character encoding table</h2>
+<p>A notable typographic quirk of Quazatron's sci-fi font is that the letters
+<strong>M</strong> and <strong>W</strong> are too wide for a single 8&times;8
+cell: strings store them as <strong>two consecutive bytes</strong> —
+<code>$16, $26</code> for <code>M</code> and <code>$20, $28</code> for
+<code>W</code>!</p>
+<table class="data"><tr><th>Byte Code</th><th>Character / Glyph</th><th>Description</th></tr>
+<tr><td><code>$00–$09</code></td><td><code>0</code>–<code>9</code></td><td>Digits (8×8 font glyphs at <code>$6DF9–$6E48</code>)</td></tr>
+<tr><td><code>$0A–$15</code></td><td><code>A</code>–<code>L</code></td><td>Uppercase letters A through L</td></tr>
+<tr><td><code>$16, $26</code></td><td><code>M</code></td><td>Double-width letter <strong>M</strong>: left half <code>$16</code> + right half <code>$26</code></td></tr>
+<tr><td><code>$17–$1F</code></td><td><code>N</code>–<code>V</code></td><td>Uppercase letters N through V</td></tr>
+<tr><td><code>$20, $28</code></td><td><code>W</code></td><td>Double-width letter <strong>W</strong>: left half <code>$20</code> + right half <code>$28</code></td></tr>
+<tr><td><code>$21–$23</code></td><td><code>X</code>–<code>Z</code></td><td>Uppercase letters X through Z</td></tr>
+<tr><td><code>$24</code></td><td><code>.</code></td><td>Full stop / period</td></tr>
+<tr><td><code>$25</code></td><td><code>&nbsp;</code></td><td>Space character</td></tr>
+<tr><td><code>$27</code></td><td>Node icon</td><td>Circuit-board connector symbol used in Grapple HUD</td></tr>
+<tr><td><code>$29–$79</code></td><td>UI &amp; HUD tiles</td><td>Circuit borders, red bottom control panel, grapple board rails and indicators</td></tr>
+<tr><td><code>$67</code></td><td><code>-</code></td><td>Hyphen (used in <code>10-50</code> score string at <code>$7E41</code>)</td></tr>
+<tr><td><code>$7A–$8F</code></td><td>Mini droid font</td><td>22 compact glyphs (<code>T B 0 1 2 3 4 5 6 7 8 9 A C S B L D R U X</code>) stamped onto enemy droid hulls</td></tr>
+<tr><td><code>$9C–$B7</code></td><td>Logo tiles</td><td>28 chrome tiles (2 rows × 14 cols) forming the <strong>QUAZATRON</strong> title logo</td></tr>
+<tr><td><code>$FE / $FF</code></td><td>Control codes</td><td><code>$FF</code> = newline (advances two character rows in <code>$B1FB</code>, one line in loader); <code>$FE</code> = end of briefing page</td></tr>
+</table>
+
+<h2>Word-indexed encyclopedia &amp; game messages (<a href="asm/29625.html">73B9</a>–772B)</h2>
+<p>To fit a full Droid Data Display encyclopedia into 48K RAM alongside isometric
+graphics and 8 levels, <a href="asm/29625.html">73B9</a> stores 159 sentences as sequences of 1-byte
+indices into the 226-word dictionary at <a href="asm/30656.html">77C0</a> (token <code>$45</code> inserts
+a newline), printed by <a href="asm/45669.html">B265</a>:</p>
+<table class="data"><tr><th>ID</th><th>Address</th><th>Tokens</th><th>Decoded Message</th></tr>
+<tr><td><code>$01</code> (1)</td><td><code>$73B9</code></td><td>5</td><td>PREPARE TO ENGAGE /  SECURITY DEVICE</td></tr>
+<tr><td><code>$02</code> (2)</td><td><code>$73BF</code></td><td>3</td><td>LOCKED IN COMBAT</td></tr>
+<tr><td><code>$03</code> (3)</td><td><code>$73C3</code></td><td>3</td><td>SELECT REQUIRED PARTS</td></tr>
+<tr><td><code>$04</code> (4)</td><td><code>$73C7</code></td><td>3</td><td>DROID DATA DISPLAY</td></tr>
+<tr><td><code>$05</code> (5)</td><td><code>$73CB</code></td><td>2</td><td>LINEAR MK 1</td></tr>
+<tr><td><code>$06</code> (6)</td><td><code>$73CE</code></td><td>3</td><td>POWER REQ 10 K</td></tr>
+<tr><td><code>$07</code> (7)</td><td><code>$73D2</code></td><td>3</td><td>THRUST... 60 E</td></tr>
+<tr><td><code>$08</code> (8)</td><td><code>$73D6</code></td><td>7</td><td>STANDARD DRIVE UNIT / WEAK BUT RELIABLE</td></tr>
+<tr><td><code>$09</code> (9)</td><td><code>$73DE</code></td><td>2</td><td>LINEAR MK 2</td></tr>
+<tr><td><code>$0A</code> (10)</td><td><code>$73E1</code></td><td>3</td><td>POWER REQ 10 K</td></tr>
+<tr><td><code>$0B</code> (11)</td><td><code>$73E5</code></td><td>3</td><td>THRUST... 70 E</td></tr>
+<tr><td><code>$0C</code> (12)</td><td><code>$73E9</code></td><td>12</td><td>IMPROVED LOAD CAPACITY / ACHIEVED WITH NO INCREASE / IN POWER REQUIRED</td></tr>
+<tr><td><code>$0D</code> (13)</td><td><code>$73F6</code></td><td>2</td><td>LINEAR MK 3</td></tr>
+<tr><td><code>$0E</code> (14)</td><td><code>$73F9</code></td><td>3</td><td>POWER REQ 20 K</td></tr>
+<tr><td><code>$0F</code> (15)</td><td><code>$73FD</code></td><td>3</td><td>THRUST... 80 E</td></tr>
+<tr><td><code>$10</code> (16)</td><td><code>$7401</code></td><td>14</td><td>AN OVERDRIVEN MK 2 UNIT / IMPROVED LOAD AT EXPENSE OF / EXTRA POWER REQUIRED</td></tr>
+<tr><td><code>$11</code> (17)</td><td><code>$7410</code></td><td>2</td><td>GRAVITRONIC MK 1</td></tr>
+<tr><td><code>$12</code> (18)</td><td><code>$7413</code></td><td>3</td><td>POWER REQ 30 K</td></tr>
+<tr><td><code>$13</code> (19)</td><td><code>$7417</code></td><td>3</td><td>THRUST... 90 E</td></tr>
+<tr><td><code>$14</code> (20)</td><td><code>$741B</code></td><td>16</td><td>ONE OF THE FIRST ANTI GRAV / DRIVES MANY STILL IN USE / DUE TO RELIABILITY</td></tr>
+<tr><td><code>$15</code> (21)</td><td><code>$742C</code></td><td>2</td><td>GRAVITRONIC MK 2</td></tr>
+<tr><td><code>$16</code> (22)</td><td><code>$742F</code></td><td>3</td><td>POWER REQ 30 K</td></tr>
+<tr><td><code>$17</code> (23)</td><td><code>$7433</code></td><td>3</td><td>THRUST... 100 E</td></tr>
+<tr><td><code>$18</code> (24)</td><td><code>$7437</code></td><td>15</td><td>IMPROVED ANTI GRAV DRIVE / THE STANDARD LOW COST / DRIVE FITTED TO LOW DROIDS</td></tr>
+<tr><td><code>$19</code> (25)</td><td><code>$7447</code></td><td>2</td><td>HEAVY DUTY</td></tr>
+<tr><td><code>$1A</code> (26)</td><td><code>$744A</code></td><td>3</td><td>POWER REQ 80 K</td></tr>
+<tr><td><code>$1B</code> (27)</td><td><code>$744E</code></td><td>3</td><td>THRUST... 120 E</td></tr>
+<tr><td><code>$1C</code> (28)</td><td><code>$7452</code></td><td>14</td><td>A ROBUST DRIVE UNIT THE / STANDARD BATTLE DRIVE FITTED / TO BATTLE DROIDS</td></tr>
+<tr><td><code>$1D</code> (29)</td><td><code>$7461</code></td><td>2</td><td>DUAL LINEAR</td></tr>
+<tr><td><code>$1E</code> (30)</td><td><code>$7464</code></td><td>3</td><td>POWER REQ 160 K</td></tr>
+<tr><td><code>$1F</code> (31)</td><td><code>$7468</code></td><td>3</td><td>THRUST... 130 E</td></tr>
+<tr><td><code>$20</code> (32)</td><td><code>$746C</code></td><td>14</td><td>DESIGNED TO MEET DEMANDS / OF HEAVY CHASSIS DROIDS / WITH TWO LINEAR DRIVES</td></tr>
+<tr><td><code>$21</code> (33)</td><td><code>$747B</code></td><td>1</td><td>ULTRAGRAV</td></tr>
+<tr><td><code>$22</code> (34)</td><td><code>$747D</code></td><td>3</td><td>POWER REQ 180 K</td></tr>
+<tr><td><code>$23</code> (35)</td><td><code>$7481</code></td><td>3</td><td>THRUST... 150 E</td></tr>
+<tr><td><code>$24</code> (36)</td><td><code>$7485</code></td><td>10</td><td>FITTED TO SELECT DROIDS / A HIGH COST DRIVE UNIT</td></tr>
+<tr><td><code>$25</code> (37)</td><td><code>$7490</code></td><td>2</td><td>CHEMIFAX MK 1</td></tr>
+<tr><td><code>$26</code> (38)</td><td><code>$7493</code></td><td>3</td><td>MAX POWER 20 K</td></tr>
+<tr><td><code>$27</code> (39)</td><td><code>$7497</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$28</code> (40)</td><td><code>$749B</code></td><td>12</td><td>LOW COST RELIABLE POWER / UNIT FITTED TO SHORT LIFE / DROIDS</td></tr>
+<tr><td><code>$29</code> (41)</td><td><code>$74A8</code></td><td>2</td><td>CHEMIFAX MK 2</td></tr>
+<tr><td><code>$2A</code> (42)</td><td><code>$74AB</code></td><td>3</td><td>MAX POWER 40 K</td></tr>
+<tr><td><code>$2B</code> (43)</td><td><code>$74AF</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$2C</code> (44)</td><td><code>$74B3</code></td><td>9</td><td>IMPROVED POWER UNIT WITH / INCREASE IN POWER CAPACITY</td></tr>
+<tr><td><code>$2D</code> (45)</td><td><code>$74BD</code></td><td>2</td><td>ROBOTRONIC MK 1</td></tr>
+<tr><td><code>$2E</code> (46)</td><td><code>$74C0</code></td><td>3</td><td>MAX POWER 60 K</td></tr>
+<tr><td><code>$2F</code> (47)</td><td><code>$74C4</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$30</code> (48)</td><td><code>$74C8</code></td><td>6</td><td>FIRST STANDARD DROID POWER / UNIT</td></tr>
+<tr><td><code>$31</code> (49)</td><td><code>$74CF</code></td><td>2</td><td>ROBOTRONIC MK 2</td></tr>
+<tr><td><code>$32</code> (50)</td><td><code>$74D2</code></td><td>3</td><td>MAX POWER 100 K</td></tr>
+<tr><td><code>$33</code> (51)</td><td><code>$74D6</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$34</code> (52)</td><td><code>$74DA</code></td><td>12</td><td>IMPROVED POWER UNIT / FITTED TO DROIDS WITH HIGH / POWER DEMANDS</td></tr>
+<tr><td><code>$35</code> (53)</td><td><code>$74E7</code></td><td>2</td><td>ROBOTRONIC MK 3</td></tr>
+<tr><td><code>$36</code> (54)</td><td><code>$74EA</code></td><td>3</td><td>MAX POWER 160 K</td></tr>
+<tr><td><code>$37</code> (55)</td><td><code>$74EE</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$38</code> (56)</td><td><code>$74F2</code></td><td>13</td><td>A NEW POWER UNIT STILL / BEING TESTED / LIGHT FOR FAST DROIDS</td></tr>
+<tr><td><code>$39</code> (57)</td><td><code>$7500</code></td><td>1</td><td>TRIOBATIC</td></tr>
+<tr><td><code>$3A</code> (58)</td><td><code>$7502</code></td><td>3</td><td>MAX POWER 240 K</td></tr>
+<tr><td><code>$3B</code> (59)</td><td><code>$7506</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$3C</code> (60)</td><td><code>$750A</code></td><td>8</td><td>HEAVY DUTY POWER UNIT FOR / BATTLE USE</td></tr>
+<tr><td><code>$3D</code> (61)</td><td><code>$7513</code></td><td>2</td><td>CYBONIC MK 1</td></tr>
+<tr><td><code>$3E</code> (62)</td><td><code>$7516</code></td><td>3</td><td>MAX POWER 320 K</td></tr>
+<tr><td><code>$3F</code> (63)</td><td><code>$751A</code></td><td>3</td><td>WEIGHT... 30 E</td></tr>
+<tr><td><code>$40</code> (64)</td><td><code>$751E</code></td><td>11</td><td>HIGH CLASS POWER UNIT / DESIGNED FOR HEAVY POWER / DEMANDS</td></tr>
+<tr><td><code>$41</code> (65)</td><td><code>$752A</code></td><td>2</td><td>CYBONIC MK 2</td></tr>
+<tr><td><code>$42</code> (66)</td><td><code>$752D</code></td><td>3</td><td>MAX POWER 400 K</td></tr>
+<tr><td><code>$43</code> (67)</td><td><code>$7531</code></td><td>3</td><td>WEIGHT... 40 E</td></tr>
+<tr><td><code>$44</code> (68)</td><td><code>$7535</code></td><td>13</td><td>ROBUST HIGH COST HEAVY / DUTY POWER UNIT FITTED TO / SELECT DROIDS</td></tr>
+<tr><td><code>$45</code> (69)</td><td><code>$7543</code></td><td>1</td><td>DURALITE</td></tr>
+<tr><td><code>$46</code> (70)</td><td><code>$7545</code></td><td>2</td><td>POWER REQ NONE</td></tr>
+<tr><td><code>$47</code> (71)</td><td><code>$7548</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$48</code> (72)</td><td><code>$754C</code></td><td>7</td><td>LOW COST CHASSIS / REPLACED WHEN DAMAGED</td></tr>
+<tr><td><code>$49</code> (73)</td><td><code>$7554</code></td><td>2</td><td>TRIALIUM MK 1</td></tr>
+<tr><td><code>$4A</code> (74)</td><td><code>$7557</code></td><td>2</td><td>POWER REQ NONE</td></tr>
+<tr><td><code>$4B</code> (75)</td><td><code>$755A</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$4C</code> (76)</td><td><code>$755E</code></td><td>15</td><td>LOW CLASS CHASSIS FITTED / TO LOW CLASS DROIDS BEING / REPLACED WITH MK 2 UNIT</td></tr>
+<tr><td><code>$4D</code> (77)</td><td><code>$756E</code></td><td>2</td><td>TRIALIUM MK 2</td></tr>
+<tr><td><code>$4E</code> (78)</td><td><code>$7571</code></td><td>3</td><td>POWER REQ 10 K</td></tr>
+<tr><td><code>$4F</code> (79)</td><td><code>$7575</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$50</code> (80)</td><td><code>$7579</code></td><td>8</td><td>ROBUST LOW CLASS CHASSIS / WITH IMPROVED LIFE</td></tr>
+<tr><td><code>$51</code> (81)</td><td><code>$7582</code></td><td>1</td><td>CHROMITE</td></tr>
+<tr><td><code>$52</code> (82)</td><td><code>$7584</code></td><td>3</td><td>POWER REQ 20 K</td></tr>
+<tr><td><code>$53</code> (83)</td><td><code>$7588</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$54</code> (84)</td><td><code>$758C</code></td><td>14</td><td>HIGH COST CHASSIS NO / LONGER MADE STILL IN / USE WITH OLD DROIDS</td></tr>
+<tr><td><code>$55</code> (85)</td><td><code>$759B</code></td><td>1</td><td>PLASTEEL</td></tr>
+<tr><td><code>$56</code> (86)</td><td><code>$759D</code></td><td>3</td><td>POWER REQ 30 K</td></tr>
+<tr><td><code>$57</code> (87)</td><td><code>$75A1</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$58</code> (88)</td><td><code>$75A5</code></td><td>15</td><td>A NEW CHASSIS WITH RAM / SHIELDS FITTED TO PROTECT / MEMORY OF LOGIC DROIDS</td></tr>
+<tr><td><code>$59</code> (89)</td><td><code>$75B5</code></td><td>2</td><td>STRESSED PLASTEEL</td></tr>
+<tr><td><code>$5A</code> (90)</td><td><code>$75B8</code></td><td>3</td><td>POWER REQ 40 K</td></tr>
+<tr><td><code>$5B</code> (91)</td><td><code>$75BC</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$5C</code> (92)</td><td><code>$75C0</code></td><td>12</td><td>A HEAVY DUTY BATTLE / CHASSIS FITTED TO LOW / BATTLE DROIDS</td></tr>
+<tr><td><code>$5D</code> (93)</td><td><code>$75CD</code></td><td>2</td><td>CORALLOY MK 1</td></tr>
+<tr><td><code>$5E</code> (94)</td><td><code>$75D0</code></td><td>3</td><td>POWER REQ 50 K</td></tr>
+<tr><td><code>$5F</code> (95)</td><td><code>$75D4</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$60</code> (96)</td><td><code>$75D8</code></td><td>5</td><td>A ROBUST HIGH CLASS CHASSIS</td></tr>
+<tr><td><code>$61</code> (97)</td><td><code>$75DE</code></td><td>2</td><td>CORALLOY MK 2</td></tr>
+<tr><td><code>$62</code> (98)</td><td><code>$75E1</code></td><td>3</td><td>POWER REQ 80 K</td></tr>
+<tr><td><code>$63</code> (99)</td><td><code>$75E5</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$64</code> (100)</td><td><code>$75E9</code></td><td>8</td><td>LUXURY ROBUST CHASSIS / FITTED TO SELECT DROIDS</td></tr>
+<tr><td><code>$65</code> (101)</td><td><code>$75F2</code></td><td>1</td><td>NONE</td></tr>
+<tr><td><code>$66</code> (102)</td><td><code>$75F4</code></td><td>1</td><td>  </td></tr>
+<tr><td><code>$67</code> (103)</td><td><code>$75F6</code></td><td>1</td><td>  </td></tr>
+<tr><td><code>$68</code> (104)</td><td><code>$75F8</code></td><td>1</td><td>  </td></tr>
+<tr><td><code>$69</code> (105)</td><td><code>$75FA</code></td><td>2</td><td>PULSE LASER</td></tr>
+<tr><td><code>$6A</code> (106)</td><td><code>$75FD</code></td><td>3</td><td>POWER REQ 10 K</td></tr>
+<tr><td><code>$6B</code> (107)</td><td><code>$7601</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$6C</code> (108)</td><td><code>$7605</code></td><td>10</td><td>STANDARD LASER FOR / ANTI DROID AND INDUSTRIAL / USE</td></tr>
+<tr><td><code>$6D</code> (109)</td><td><code>$7610</code></td><td>2</td><td>DUAL LASER</td></tr>
+<tr><td><code>$6E</code> (110)</td><td><code>$7613</code></td><td>3</td><td>POWER REQ 20 K</td></tr>
+<tr><td><code>$6F</code> (111)</td><td><code>$7617</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$70</code> (112)</td><td><code>$761B</code></td><td>15</td><td>HEAVY DUTY WEAPON FOR / ANTI DROID USE FITTED TO / LOW CLASS BATTLE DROIDS</td></tr>
+<tr><td><code>$71</code> (113)</td><td><code>$762B</code></td><td>1</td><td>DISINTEGRATOR</td></tr>
+<tr><td><code>$72</code> (114)</td><td><code>$762D</code></td><td>3</td><td>POWER REQ 30 K</td></tr>
+<tr><td><code>$73</code> (115)</td><td><code>$7631</code></td><td>3</td><td>WEIGHT... 30 E</td></tr>
+<tr><td><code>$74</code> (116)</td><td><code>$7635</code></td><td>11</td><td>EXTRA HEAVY DUTY WEAPON / DEADLY WITH HIGH POWER / DEMANDS</td></tr>
+<tr><td><code>$75</code> (117)</td><td><code>$7641</code></td><td>1</td><td>AUTOCANNON</td></tr>
+<tr><td><code>$76</code> (118)</td><td><code>$7643</code></td><td>3</td><td>POWER REQ 50 K</td></tr>
+<tr><td><code>$77</code> (119)</td><td><code>$7647</code></td><td>3</td><td>WEIGHT... 80 E</td></tr>
+<tr><td><code>$78</code> (120)</td><td><code>$764B</code></td><td>14</td><td>THE GILLEN AUTOCANNON / DESIGNED FOR SHIP TO SHIP / COMBAT HEAVY BUT DEADLY</td></tr>
+<tr><td><code>$79</code> (121)</td><td><code>$765A</code></td><td>1</td><td>DISRUPTOR</td></tr>
+<tr><td><code>$7A</code> (122)</td><td><code>$765C</code></td><td>3</td><td>POWER REQ 80 K</td></tr>
+<tr><td><code>$7B</code> (123)</td><td><code>$7660</code></td><td>3</td><td>WEIGHT... 50 E</td></tr>
+<tr><td><code>$7C</code> (124)</td><td><code>$7664</code></td><td>13</td><td>HIGH CLASS WEAPON DESIGNED / TO TARGET ON ALL DROIDS / IN RANGE</td></tr>
+<tr><td><code>$7D</code> (125)</td><td><code>$7672</code></td><td>1</td><td>NONE</td></tr>
+<tr><td><code>$7E</code> (126)</td><td><code>$7674</code></td><td>1</td><td>  </td></tr>
+<tr><td><code>$7F</code> (127)</td><td><code>$7676</code></td><td>1</td><td>  </td></tr>
+<tr><td><code>$80</code> (128)</td><td><code>$7678</code></td><td>1</td><td>  </td></tr>
+<tr><td><code>$81</code> (129)</td><td><code>$767A</code></td><td>1</td><td>DETECTOR</td></tr>
+<tr><td><code>$82</code> (130)</td><td><code>$767C</code></td><td>2</td><td>POWER REQ NONE</td></tr>
+<tr><td><code>$83</code> (131)</td><td><code>$767F</code></td><td>3</td><td>WEIGHT... 10 E</td></tr>
+<tr><td><code>$84</code> (132)</td><td><code>$7683</code></td><td>12</td><td>FITTED TO SECURITY / DROIDS TO DISPLAY / ACTIVE LEVELS IN RED</td></tr>
+<tr><td><code>$85</code> (133)</td><td><code>$7690</code></td><td>1</td><td>OVERDRIVE</td></tr>
+<tr><td><code>$86</code> (134)</td><td><code>$7692</code></td><td>3</td><td>POWER REQ 80 K</td></tr>
+<tr><td><code>$87</code> (135)</td><td><code>$7696</code></td><td>3</td><td>THRUST... 40 E</td></tr>
+<tr><td><code>$88</code> (136)</td><td><code>$769A</code></td><td>8</td><td>DESIGNED TO INCREASE / LOAD OF DRIVE UNIT</td></tr>
+<tr><td><code>$89</code> (137)</td><td><code>$76A3</code></td><td>2</td><td>POWER BOOST</td></tr>
+<tr><td><code>$8A</code> (138)</td><td><code>$76A6</code></td><td>3</td><td>MAX POWER 80 K</td></tr>
+<tr><td><code>$8B</code> (139)</td><td><code>$76AA</code></td><td>3</td><td>WEIGHT... 50 E</td></tr>
+<tr><td><code>$8C</code> (140)</td><td><code>$76AE</code></td><td>15</td><td>IMPROVED POWER CAPACITY / ACHIEVED AND EXTRA WEIGHT / NO LOAD DUE TO EXTRA THRUST</td></tr>
+<tr><td><code>$8D</code> (141)</td><td><code>$76BE</code></td><td>2</td><td>LASER SHIELDS</td></tr>
+<tr><td><code>$8E</code> (142)</td><td><code>$76C1</code></td><td>3</td><td>POWER REQ 80 K</td></tr>
+<tr><td><code>$8F</code> (143)</td><td><code>$76C5</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$90</code> (144)</td><td><code>$76C9</code></td><td>11</td><td>DESIGNED TO PROTECT / FROM LASER COMBAT / HIGH POWER DEMANDS</td></tr>
+<tr><td><code>$91</code> (145)</td><td><code>$76D5</code></td><td>2</td><td>DISRUPTOR SHIELDS</td></tr>
+<tr><td><code>$92</code> (146)</td><td><code>$76D8</code></td><td>3</td><td>POWER REQ 160 K</td></tr>
+<tr><td><code>$93</code> (147)</td><td><code>$76DC</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$94</code> (148)</td><td><code>$76E0</code></td><td>13</td><td>FITTED TO BATTLE AND / HIGH CLASS DROIDS TO / PROTECT FROM DISRUPTOR</td></tr>
+<tr><td><code>$95</code> (149)</td><td><code>$76EE</code></td><td>2</td><td>RAM THRUSTER</td></tr>
+<tr><td><code>$96</code> (150)</td><td><code>$76F1</code></td><td>3</td><td>POWER REQ 160 K</td></tr>
+<tr><td><code>$97</code> (151)</td><td><code>$76F5</code></td><td>3</td><td>WEIGHT... 20 E</td></tr>
+<tr><td><code>$98</code> (152)</td><td><code>$76F9</code></td><td>9</td><td>FITTED FOR ANTI DROID USE / IN CLOSE COMBAT</td></tr>
+<tr><td><code>$99</code> (153)</td><td><code>$7703</code></td><td>6</td><td>PREPARE TO TRANSPORT TO / THE CITY OF</td></tr>
+<tr><td><code>$9A</code> (154)</td><td><code>$770A</code></td><td>3</td><td>SECURITY UNIT INTERFACED</td></tr>
+<tr><td><code>$9B</code> (155)</td><td><code>$770E</code></td><td>3</td><td>INTERFACED PARTS BURNT OUT</td></tr>
+<tr><td><code>$9C</code> (156)</td><td><code>$7712</code></td><td>2</td><td>HIGH SCORE</td></tr>
+<tr><td><code>$9D</code> (157)</td><td><code>$7715</code></td><td>1</td><td>WELL DONE KLP 2</td></tr>
+<tr><td><code>$9E</code> (158)</td><td><code>$7717</code></td><td>18</td><td>DROIDS CLEARED 10-50 PTS / LEVEL COMPLETED 500 PTS / CITY COMPLETED 2000 PTS / PRESS FIRE TO START</td></tr>
+<tr><td><code>$9F</code> (159)</td><td><code>$772A</code></td><td>1</td><td>INPUT YOUR INITIALS / WITH MOVE AND FIRE</td></tr>
+</table>
+
+<h2>Custom-encoded word &amp; phrase dictionary (<a href="asm/30656.html">77C0</a>–7E9B)</h2>
+<p>All 226 length-prefixed strings decoded from Quazatron's proprietary encoding
+(looked up 1-based by <a href="asm/45542.html#45549">B1ED</a>):</p>
+<table class="data"><tr><th>Index</th><th>Address</th><th>Len</th><th>Decoded Text</th></tr>
+<tr><td><code>$01</code> (1)</td><td><code>$77C0</code></td><td>17</td><td><code>CONTROL SELECTION</code></td></tr>
+<tr><td><code>$02</code> (2)</td><td><code>$77D2</code></td><td>11</td><td><code>1. KEYBOARD</code></td></tr>
+<tr><td><code>$03</code> (3)</td><td><code>$77DE</code></td><td>21</td><td><code>2. CURSOR KEYS OR AGF</code></td></tr>
+<tr><td><code>$04</code> (4)</td><td><code>$77F4</code></td><td>21</td><td><code>3. SINCLAIR INTERFACE</code></td></tr>
+<tr><td><code>$05</code> (5)</td><td><code>$780A</code></td><td>23</td><td><code>4. KEMPSTON OR PORT 31</code></td></tr>
+<tr><td><code>$06</code> (6)</td><td><code>$7822</code></td><td>34</td><td><code>SELECT 1 TO 4 / ENTER TO START GAME</code></td></tr>
+<tr><td><code>$07</code> (7)</td><td><code>$7845</code></td><td>7</td><td><code>MOBILE</code></td></tr>
+<tr><td><code>$08</code> (8)</td><td><code>$784D</code></td><td>7</td><td><code>WEAPON</code></td></tr>
+<tr><td><code>$09</code> (9)</td><td><code>$7855</code></td><td>7</td><td><code>GRAPPLE</code></td></tr>
+<tr><td><code>$0A</code> (10)</td><td><code>$785D</code></td><td>6</td><td><code>UNIT..</code></td></tr>
+<tr><td><code>$0B</code> (11)</td><td><code>$7864</code></td><td>10</td><td><code>AUTOMATON</code></td></tr>
+<tr><td><code>$0C</code> (12)</td><td><code>$786F</code></td><td>6</td><td><code>CYBORG</code></td></tr>
+<tr><td><code>$0D</code> (13)</td><td><code>$7876</code></td><td>5</td><td><code>DROID</code></td></tr>
+<tr><td><code>$0E</code> (14)</td><td><code>$787C</code></td><td>5</td><td><code>ROBOT</code></td></tr>
+<tr><td><code>$0F</code> (15)</td><td><code>$7882</code></td><td>5</td><td><code>DRONE</code></td></tr>
+<tr><td><code>$10</code> (16)</td><td><code>$7888</code></td><td>6</td><td><code>DEVICE</code></td></tr>
+<tr><td><code>$11</code> (17)</td><td><code>$788F</code></td><td>2</td><td><code>  </code></td></tr>
+<tr><td><code>$12</code> (18)</td><td><code>$7892</code></td><td>9</td><td><code>COMMAND</code></td></tr>
+<tr><td><code>$13</code> (19)</td><td><code>$789C</code></td><td>8</td><td><code>SECURITY</code></td></tr>
+<tr><td><code>$14</code> (20)</td><td><code>$78A5</code></td><td>6</td><td><code>BATTLE</code></td></tr>
+<tr><td><code>$15</code> (21)</td><td><code>$78AC</code></td><td>5</td><td><code>LOGIC</code></td></tr>
+<tr><td><code>$16</code> (22)</td><td><code>$78B2</code></td><td>6</td><td><code>MEDIC</code></td></tr>
+<tr><td><code>$17</code> (23)</td><td><code>$78B9</code></td><td>6</td><td><code>REPAIR</code></td></tr>
+<tr><td><code>$18</code> (24)</td><td><code>$78C0</code></td><td>7</td><td><code>UTILITY</code></td></tr>
+<tr><td><code>$19</code> (25)</td><td><code>$78C8</code></td><td>7</td><td><code>MENIAL</code></td></tr>
+<tr><td><code>$1A</code> (26)</td><td><code>$78D0</code></td><td>6</td><td><code>COLOUR</code></td></tr>
+<tr><td><code>$1B</code> (27)</td><td><code>$78D7</code></td><td>5</td><td><code>TIME</code></td></tr>
+<tr><td><code>$1C</code> (28)</td><td><code>$78DD</code></td><td>5</td><td><code>CLASS</code></td></tr>
+<tr><td><code>$1D</code> (29)</td><td><code>$78E3</code></td><td>9</td><td><code>         </code></td></tr>
+<tr><td><code>$1E</code> (30)</td><td><code>$78ED</code></td><td>8</td><td><code>DEADLOCK</code></td></tr>
+<tr><td><code>$1F</code> (31)</td><td><code>$78F6</code></td><td>6</td><td><code>FAILED</code></td></tr>
+<tr><td><code>$20</code> (32)</td><td><code>$78FD</code></td><td>9</td><td><code>COMPLETE</code></td></tr>
+<tr><td><code>$21</code> (33)</td><td><code>$7907</code></td><td>5</td><td><code>DRIVE</code></td></tr>
+<tr><td><code>$22</code> (34)</td><td><code>$790D</code></td><td>6</td><td><code>POWER</code></td></tr>
+<tr><td><code>$23</code> (35)</td><td><code>$7914</code></td><td>7</td><td><code>WEAPON</code></td></tr>
+<tr><td><code>$24</code> (36)</td><td><code>$791C</code></td><td>7</td><td><code>CHASSIS</code></td></tr>
+<tr><td><code>$25</code> (37)</td><td><code>$7924</code></td><td>7</td><td><code>DEVICES</code></td></tr>
+<tr><td><code>$26</code> (38)</td><td><code>$792C</code></td><td>8</td><td><code>DAMAGED</code></td></tr>
+<tr><td><code>$27</code> (39)</td><td><code>$7935</code></td><td>10</td><td><code>INTERFACED</code></td></tr>
+<tr><td><code>$28</code> (40)</td><td><code>$7940</code></td><td>7</td><td><code>PREPARE</code></td></tr>
+<tr><td><code>$29</code> (41)</td><td><code>$7948</code></td><td>2</td><td><code>TO</code></td></tr>
+<tr><td><code>$2A</code> (42)</td><td><code>$794B</code></td><td>7</td><td><code>PART...</code></td></tr>
+<tr><td><code>$2B</code> (43)</td><td><code>$7953</code></td><td>6</td><td><code>PAUSED</code></td></tr>
+<tr><td><code>$2C</code> (44)</td><td><code>$795A</code></td><td>7</td><td><code>NOTES..</code></td></tr>
+<tr><td><code>$2D</code> (45)</td><td><code>$7962</code></td><td>7</td><td><code>CIRCUIT</code></td></tr>
+<tr><td><code>$2E</code> (46)</td><td><code>$796A</code></td><td>6</td><td><code>SELECT</code></td></tr>
+<tr><td><code>$2F</code> (47)</td><td><code>$7971</code></td><td>8</td><td><code>..EXIT..</code></td></tr>
+<tr><td><code>$30</code> (48)</td><td><code>$797A</code></td><td>28</td><td><code>                            </code></td></tr>
+<tr><td><code>$31</code> (49)</td><td><code>$7997</code></td><td>20</td><td><code>                    </code></td></tr>
+<tr><td><code>$32</code> (50)</td><td><code>$79AC</code></td><td>14</td><td><code>ACCESS GRANTED</code></td></tr>
+<tr><td><code>$33</code> (51)</td><td><code>$79BB</code></td><td>27</td><td><code>TRANSMISSION /  /  TERMINATED</code></td></tr>
+<tr><td><code>$34</code> (52)</td><td><code>$79D7</code></td><td>16</td><td><code>MEKNOTECH KLP 2</code></td></tr>
+<tr><td><code>$35</code> (53)</td><td><code>$79E8</code></td><td>7</td><td><code>COMBAT</code></td></tr>
+<tr><td><code>$36</code> (54)</td><td><code>$79F0</code></td><td>6</td><td><code>LOCKED</code></td></tr>
+<tr><td><code>$37</code> (55)</td><td><code>$79F7</code></td><td>2</td><td><code>IN</code></td></tr>
+<tr><td><code>$38</code> (56)</td><td><code>$79FA</code></td><td>8</td><td><code>REQUIRED</code></td></tr>
+<tr><td><code>$39</code> (57)</td><td><code>$7A03</code></td><td>5</td><td><code>PARTS</code></td></tr>
+<tr><td><code>$3A</code> (58)</td><td><code>$7A09</code></td><td>7</td><td><code>ENGAGE / </code></td></tr>
+<tr><td><code>$3B</code> (59)</td><td><code>$7A11</code></td><td>4</td><td><code>ZETA</code></td></tr>
+<tr><td><code>$3C</code> (60)</td><td><code>$7A16</code></td><td>7</td><td><code>EPSILON</code></td></tr>
+<tr><td><code>$3D</code> (61)</td><td><code>$7A1E</code></td><td>5</td><td><code>DELTA</code></td></tr>
+<tr><td><code>$3E</code> (62)</td><td><code>$7A24</code></td><td>7</td><td><code>GAMMA</code></td></tr>
+<tr><td><code>$3F</code> (63)</td><td><code>$7A2C</code></td><td>4</td><td><code>BETA</code></td></tr>
+<tr><td><code>$40</code> (64)</td><td><code>$7A31</code></td><td>5</td><td><code>ALPHA</code></td></tr>
+<tr><td><code>$41</code> (65)</td><td><code>$7A37</code></td><td>6</td><td><code>THRUST</code></td></tr>
+<tr><td><code>$42</code> (66)</td><td><code>$7A3E</code></td><td>12</td><td><code>PROGRAMMER</code></td></tr>
+<tr><td><code>$43</code> (67)</td><td><code>$7A4B</code></td><td>10</td><td><code>ANDREWOID</code></td></tr>
+<tr><td><code>$44</code> (68)</td><td><code>$7A56</code></td><td>7</td><td><code>AAAARGH</code></td></tr>
+<tr><td><code>$45</code> (69)</td><td><code>$7A5E</code></td><td>1</td><td><code> / </code></td></tr>
+<tr><td><code>$46</code> (70)</td><td><code>$7A60</code></td><td>4</td><td><code>DATA</code></td></tr>
+<tr><td><code>$47</code> (71)</td><td><code>$7A65</code></td><td>7</td><td><code>DISPLAY</code></td></tr>
+<tr><td><code>$48</code> (72)</td><td><code>$7A6D</code></td><td>9</td><td><code>TRANSPORT</code></td></tr>
+<tr><td><code>$49</code> (73)</td><td><code>$7A77</code></td><td>6</td><td><code>LINEAR</code></td></tr>
+<tr><td><code>$4A</code> (74)</td><td><code>$7A7E</code></td><td>5</td><td><code>MK 1</code></td></tr>
+<tr><td><code>$4B</code> (75)</td><td><code>$7A84</code></td><td>10</td><td><code>POWER REQ</code></td></tr>
+<tr><td><code>$4C</code> (76)</td><td><code>$7A8F</code></td><td>9</td><td><code>THRUST...</code></td></tr>
+<tr><td><code>$4D</code> (77)</td><td><code>$7A99</code></td><td>11</td><td><code>MAX POWER</code></td></tr>
+<tr><td><code>$4E</code> (78)</td><td><code>$7AA5</code></td><td>10</td><td><code>WEIGHT...</code></td></tr>
+<tr><td><code>$4F</code> (79)</td><td><code>$7AB0</code></td><td>2</td><td><code>10</code></td></tr>
+<tr><td><code>$50</code> (80)</td><td><code>$7AB3</code></td><td>2</td><td><code>20</code></td></tr>
+<tr><td><code>$51</code> (81)</td><td><code>$7AB6</code></td><td>2</td><td><code>30</code></td></tr>
+<tr><td><code>$52</code> (82)</td><td><code>$7AB9</code></td><td>2</td><td><code>40</code></td></tr>
+<tr><td><code>$53</code> (83)</td><td><code>$7ABC</code></td><td>2</td><td><code>50</code></td></tr>
+<tr><td><code>$54</code> (84)</td><td><code>$7ABF</code></td><td>2</td><td><code>60</code></td></tr>
+<tr><td><code>$55</code> (85)</td><td><code>$7AC2</code></td><td>2</td><td><code>80</code></td></tr>
+<tr><td><code>$56</code> (86)</td><td><code>$7AC5</code></td><td>3</td><td><code>100</code></td></tr>
+<tr><td><code>$57</code> (87)</td><td><code>$7AC9</code></td><td>3</td><td><code>120</code></td></tr>
+<tr><td><code>$58</code> (88)</td><td><code>$7ACD</code></td><td>3</td><td><code>130</code></td></tr>
+<tr><td><code>$59</code> (89)</td><td><code>$7AD1</code></td><td>3</td><td><code>140</code></td></tr>
+<tr><td><code>$5A</code> (90)</td><td><code>$7AD5</code></td><td>3</td><td><code>150</code></td></tr>
+<tr><td><code>$5B</code> (91)</td><td><code>$7AD9</code></td><td>3</td><td><code>160</code></td></tr>
+<tr><td><code>$5C</code> (92)</td><td><code>$7ADD</code></td><td>3</td><td><code>180</code></td></tr>
+<tr><td><code>$5D</code> (93)</td><td><code>$7AE1</code></td><td>3</td><td><code>200</code></td></tr>
+<tr><td><code>$5E</code> (94)</td><td><code>$7AE5</code></td><td>3</td><td><code>240</code></td></tr>
+<tr><td><code>$5F</code> (95)</td><td><code>$7AE9</code></td><td>3</td><td><code>320</code></td></tr>
+<tr><td><code>$60</code> (96)</td><td><code>$7AED</code></td><td>3</td><td><code>400</code></td></tr>
+<tr><td><code>$61</code> (97)</td><td><code>$7AF1</code></td><td>1</td><td><code>K</code></td></tr>
+<tr><td><code>$62</code> (98)</td><td><code>$7AF3</code></td><td>1</td><td><code>E</code></td></tr>
+<tr><td><code>$63</code> (99)</td><td><code>$7AF5</code></td><td>8</td><td><code>STANDARD</code></td></tr>
+<tr><td><code>$64</code> (100)</td><td><code>$7AFE</code></td><td>4</td><td><code>UNIT</code></td></tr>
+<tr><td><code>$65</code> (101)</td><td><code>$7B03</code></td><td>5</td><td><code>WEAK</code></td></tr>
+<tr><td><code>$66</code> (102)</td><td><code>$7B09</code></td><td>3</td><td><code>BUT</code></td></tr>
+<tr><td><code>$67</code> (103)</td><td><code>$7B0D</code></td><td>8</td><td><code>RELIABLE</code></td></tr>
+<tr><td><code>$68</code> (104)</td><td><code>$7B16</code></td><td>5</td><td><code>MK 2</code></td></tr>
+<tr><td><code>$69</code> (105)</td><td><code>$7B1C</code></td><td>9</td><td><code>IMPROVED</code></td></tr>
+<tr><td><code>$6A</code> (106)</td><td><code>$7B26</code></td><td>4</td><td><code>LOAD</code></td></tr>
+<tr><td><code>$6B</code> (107)</td><td><code>$7B2B</code></td><td>8</td><td><code>CAPACITY</code></td></tr>
+<tr><td><code>$6C</code> (108)</td><td><code>$7B34</code></td><td>8</td><td><code>ACHIEVED</code></td></tr>
+<tr><td><code>$6D</code> (109)</td><td><code>$7B3D</code></td><td>5</td><td><code>WITH</code></td></tr>
+<tr><td><code>$6E</code> (110)</td><td><code>$7B43</code></td><td>2</td><td><code>NO</code></td></tr>
+<tr><td><code>$6F</code> (111)</td><td><code>$7B46</code></td><td>8</td><td><code>INCREASE</code></td></tr>
+<tr><td><code>$70</code> (112)</td><td><code>$7B4F</code></td><td>5</td><td><code>MK 3</code></td></tr>
+<tr><td><code>$71</code> (113)</td><td><code>$7B55</code></td><td>2</td><td><code>AN</code></td></tr>
+<tr><td><code>$72</code> (114)</td><td><code>$7B58</code></td><td>10</td><td><code>OVERDRIVEN</code></td></tr>
+<tr><td><code>$73</code> (115)</td><td><code>$7B63</code></td><td>2</td><td><code>AT</code></td></tr>
+<tr><td><code>$74</code> (116)</td><td><code>$7B66</code></td><td>7</td><td><code>EXPENSE</code></td></tr>
+<tr><td><code>$75</code> (117)</td><td><code>$7B6E</code></td><td>2</td><td><code>OF</code></td></tr>
+<tr><td><code>$76</code> (118)</td><td><code>$7B71</code></td><td>5</td><td><code>EXTRA</code></td></tr>
+<tr><td><code>$77</code> (119)</td><td><code>$7B77</code></td><td>11</td><td><code>GRAVITRONIC</code></td></tr>
+<tr><td><code>$78</code> (120)</td><td><code>$7B83</code></td><td>3</td><td><code>ONE</code></td></tr>
+<tr><td><code>$79</code> (121)</td><td><code>$7B87</code></td><td>3</td><td><code>THE</code></td></tr>
+<tr><td><code>$7A</code> (122)</td><td><code>$7B8B</code></td><td>5</td><td><code>FIRST</code></td></tr>
+<tr><td><code>$7B</code> (123)</td><td><code>$7B91</code></td><td>4</td><td><code>ANTI</code></td></tr>
+<tr><td><code>$7C</code> (124)</td><td><code>$7B96</code></td><td>4</td><td><code>GRAV</code></td></tr>
+<tr><td><code>$7D</code> (125)</td><td><code>$7B9B</code></td><td>6</td><td><code>DRIVES</code></td></tr>
+<tr><td><code>$7E</code> (126)</td><td><code>$7BA2</code></td><td>5</td><td><code>MANY</code></td></tr>
+<tr><td><code>$7F</code> (127)</td><td><code>$7BA8</code></td><td>5</td><td><code>STILL</code></td></tr>
+<tr><td><code>$80</code> (128)</td><td><code>$7BAE</code></td><td>3</td><td><code>USE</code></td></tr>
+<tr><td><code>$81</code> (129)</td><td><code>$7BB2</code></td><td>3</td><td><code>DUE</code></td></tr>
+<tr><td><code>$82</code> (130)</td><td><code>$7BB6</code></td><td>11</td><td><code>RELIABILITY</code></td></tr>
+<tr><td><code>$83</code> (131)</td><td><code>$7BC2</code></td><td>4</td><td><code>LOW</code></td></tr>
+<tr><td><code>$84</code> (132)</td><td><code>$7BC7</code></td><td>4</td><td><code>COST</code></td></tr>
+<tr><td><code>$85</code> (133)</td><td><code>$7BCC</code></td><td>6</td><td><code>FITTED</code></td></tr>
+<tr><td><code>$86</code> (134)</td><td><code>$7BD3</code></td><td>6</td><td><code>DROIDS</code></td></tr>
+<tr><td><code>$87</code> (135)</td><td><code>$7BDA</code></td><td>5</td><td><code>HEAVY</code></td></tr>
+<tr><td><code>$88</code> (136)</td><td><code>$7BE0</code></td><td>4</td><td><code>DUTY</code></td></tr>
+<tr><td><code>$89</code> (137)</td><td><code>$7BE5</code></td><td>1</td><td><code>A</code></td></tr>
+<tr><td><code>$8A</code> (138)</td><td><code>$7BE7</code></td><td>6</td><td><code>ROBUST</code></td></tr>
+<tr><td><code>$8B</code> (139)</td><td><code>$7BEE</code></td><td>4</td><td><code>DUAL</code></td></tr>
+<tr><td><code>$8C</code> (140)</td><td><code>$7BF3</code></td><td>9</td><td><code>CHEMIFAX</code></td></tr>
+<tr><td><code>$8D</code> (141)</td><td><code>$7BFD</code></td><td>8</td><td><code>DESIGNED</code></td></tr>
+<tr><td><code>$8E</code> (142)</td><td><code>$7C06</code></td><td>5</td><td><code>MEET</code></td></tr>
+<tr><td><code>$8F</code> (143)</td><td><code>$7C0C</code></td><td>8</td><td><code>DEMANDS</code></td></tr>
+<tr><td><code>$90</code> (144)</td><td><code>$7C15</code></td><td>4</td><td><code>TWO</code></td></tr>
+<tr><td><code>$91</code> (145)</td><td><code>$7C1A</code></td><td>9</td><td><code>ULTRAGRAV</code></td></tr>
+<tr><td><code>$92</code> (146)</td><td><code>$7C24</code></td><td>4</td><td><code>HIGH</code></td></tr>
+<tr><td><code>$93</code> (147)</td><td><code>$7C29</code></td><td>5</td><td><code>SHORT</code></td></tr>
+<tr><td><code>$94</code> (148)</td><td><code>$7C2F</code></td><td>4</td><td><code>LIFE</code></td></tr>
+<tr><td><code>$95</code> (149)</td><td><code>$7C34</code></td><td>10</td><td><code>ROBOTRONIC</code></td></tr>
+<tr><td><code>$96</code> (150)</td><td><code>$7C3F</code></td><td>4</td><td><code>NEW</code></td></tr>
+<tr><td><code>$97</code> (151)</td><td><code>$7C44</code></td><td>5</td><td><code>BEING</code></td></tr>
+<tr><td><code>$98</code> (152)</td><td><code>$7C4A</code></td><td>6</td><td><code>TESTED</code></td></tr>
+<tr><td><code>$99</code> (153)</td><td><code>$7C51</code></td><td>5</td><td><code>LIGHT</code></td></tr>
+<tr><td><code>$9A</code> (154)</td><td><code>$7C57</code></td><td>3</td><td><code>FOR</code></td></tr>
+<tr><td><code>$9B</code> (155)</td><td><code>$7C5B</code></td><td>4</td><td><code>FAST</code></td></tr>
+<tr><td><code>$9C</code> (156)</td><td><code>$7C60</code></td><td>9</td><td><code>TRIOBATIC</code></td></tr>
+<tr><td><code>$9D</code> (157)</td><td><code>$7C6A</code></td><td>7</td><td><code>CYBONIC</code></td></tr>
+<tr><td><code>$9E</code> (158)</td><td><code>$7C72</code></td><td>8</td><td><code>DURALITE</code></td></tr>
+<tr><td><code>$9F</code> (159)</td><td><code>$7C7B</code></td><td>4</td><td><code>NONE</code></td></tr>
+<tr><td><code>$A0</code> (160)</td><td><code>$7C80</code></td><td>8</td><td><code>REPLACED</code></td></tr>
+<tr><td><code>$A1</code> (161)</td><td><code>$7C89</code></td><td>5</td><td><code>WHEN</code></td></tr>
+<tr><td><code>$A2</code> (162)</td><td><code>$7C8F</code></td><td>8</td><td><code>DAMAGED</code></td></tr>
+<tr><td><code>$A3</code> (163)</td><td><code>$7C98</code></td><td>9</td><td><code>TRIALIUM</code></td></tr>
+<tr><td><code>$A4</code> (164)</td><td><code>$7CA2</code></td><td>9</td><td><code>CHROMITE</code></td></tr>
+<tr><td><code>$A5</code> (165)</td><td><code>$7CAC</code></td><td>6</td><td><code>LONGER</code></td></tr>
+<tr><td><code>$A6</code> (166)</td><td><code>$7CB3</code></td><td>5</td><td><code>MADE</code></td></tr>
+<tr><td><code>$A7</code> (167)</td><td><code>$7CB9</code></td><td>3</td><td><code>OLD</code></td></tr>
+<tr><td><code>$A8</code> (168)</td><td><code>$7CBD</code></td><td>8</td><td><code>PLASTEEL</code></td></tr>
+<tr><td><code>$A9</code> (169)</td><td><code>$7CC6</code></td><td>4</td><td><code>RAM</code></td></tr>
+<tr><td><code>$AA</code> (170)</td><td><code>$7CCB</code></td><td>7</td><td><code>SHIELDS</code></td></tr>
+<tr><td><code>$AB</code> (171)</td><td><code>$7CD3</code></td><td>7</td><td><code>PROTECT</code></td></tr>
+<tr><td><code>$AC</code> (172)</td><td><code>$7CDB</code></td><td>8</td><td><code>MEMORY</code></td></tr>
+<tr><td><code>$AD</code> (173)</td><td><code>$7CE4</code></td><td>8</td><td><code>STRESSED</code></td></tr>
+<tr><td><code>$AE</code> (174)</td><td><code>$7CED</code></td><td>6</td><td><code>LUXURY</code></td></tr>
+<tr><td><code>$AF</code> (175)</td><td><code>$7CF4</code></td><td>5</td><td><code>PULSE</code></td></tr>
+<tr><td><code>$B0</code> (176)</td><td><code>$7CFA</code></td><td>5</td><td><code>LASER</code></td></tr>
+<tr><td><code>$B1</code> (177)</td><td><code>$7D00</code></td><td>10</td><td><code>INDUSTRIAL</code></td></tr>
+<tr><td><code>$B2</code> (178)</td><td><code>$7D0B</code></td><td>3</td><td><code>AND</code></td></tr>
+<tr><td><code>$B3</code> (179)</td><td><code>$7D0F</code></td><td>13</td><td><code>DISINTEGRATOR</code></td></tr>
+<tr><td><code>$B4</code> (180)</td><td><code>$7D1D</code></td><td>6</td><td><code>DEADLY</code></td></tr>
+<tr><td><code>$B5</code> (181)</td><td><code>$7D24</code></td><td>10</td><td><code>AUTOCANNON</code></td></tr>
+<tr><td><code>$B6</code> (182)</td><td><code>$7D2F</code></td><td>6</td><td><code>GILLEN</code></td></tr>
+<tr><td><code>$B7</code> (183)</td><td><code>$7D36</code></td><td>4</td><td><code>SHIP</code></td></tr>
+<tr><td><code>$B8</code> (184)</td><td><code>$7D3B</code></td><td>9</td><td><code>DISRUPTOR</code></td></tr>
+<tr><td><code>$B9</code> (185)</td><td><code>$7D45</code></td><td>6</td><td><code>TARGET</code></td></tr>
+<tr><td><code>$BA</code> (186)</td><td><code>$7D4C</code></td><td>2</td><td><code>ON</code></td></tr>
+<tr><td><code>$BB</code> (187)</td><td><code>$7D4F</code></td><td>3</td><td><code>ALL</code></td></tr>
+<tr><td><code>$BC</code> (188)</td><td><code>$7D53</code></td><td>5</td><td><code>RANGE</code></td></tr>
+<tr><td><code>$BD</code> (189)</td><td><code>$7D59</code></td><td>8</td><td><code>DETECTOR</code></td></tr>
+<tr><td><code>$BE</code> (190)</td><td><code>$7D62</code></td><td>6</td><td><code>ACTIVE</code></td></tr>
+<tr><td><code>$BF</code> (191)</td><td><code>$7D69</code></td><td>6</td><td><code>LEVELS</code></td></tr>
+<tr><td><code>$C0</code> (192)</td><td><code>$7D70</code></td><td>3</td><td><code>RED</code></td></tr>
+<tr><td><code>$C1</code> (193)</td><td><code>$7D74</code></td><td>9</td><td><code>OVERDRIVE</code></td></tr>
+<tr><td><code>$C2</code> (194)</td><td><code>$7D7E</code></td><td>5</td><td><code>BOOST</code></td></tr>
+<tr><td><code>$C3</code> (195)</td><td><code>$7D84</code></td><td>7</td><td><code>WEIGHT</code></td></tr>
+<tr><td><code>$C4</code> (196)</td><td><code>$7D8C</code></td><td>6</td><td><code>THRUST</code></td></tr>
+<tr><td><code>$C5</code> (197)</td><td><code>$7D93</code></td><td>5</td><td><code>FROM</code></td></tr>
+<tr><td><code>$C6</code> (198)</td><td><code>$7D99</code></td><td>8</td><td><code>THRUSTER</code></td></tr>
+<tr><td><code>$C7</code> (199)</td><td><code>$7DA2</code></td><td>5</td><td><code>CLOSE</code></td></tr>
+<tr><td><code>$C8</code> (200)</td><td><code>$7DA8</code></td><td>8</td><td><code>CORALLOY</code></td></tr>
+<tr><td><code>$C9</code> (201)</td><td><code>$7DB1</code></td><td>11</td><td><code>THE CITY OF</code></td></tr>
+<tr><td><code>$CA</code> (202)</td><td><code>$7DBD</code></td><td>16</td><td><code>WELL DONE KLP 2</code></td></tr>
+<tr><td><code>$CB</code> (203)</td><td><code>$7DCE</code></td><td>9</td><td><code>BURNT OUT</code></td></tr>
+<tr><td><code>$CC</code> (204)</td><td><code>$7DD8</code></td><td>9</td><td><code>QUAZATRON</code></td></tr>
+<tr><td><code>$CD</code> (205)</td><td><code>$7DE2</code></td><td>9</td><td><code>BEEBATRON</code></td></tr>
+<tr><td><code>$CE</code> (206)</td><td><code>$7DEC</code></td><td>9</td><td><code>COMMODO</code></td></tr>
+<tr><td><code>$CF</code> (207)</td><td><code>$7DF6</code></td><td>10</td><td><code>AMSTRADOS</code></td></tr>
+<tr><td><code>$D0</code> (208)</td><td><code>$7E01</code></td><td>9</td><td><code>SPECTORON</code></td></tr>
+<tr><td><code>$D1</code> (209)</td><td><code>$7E0B</code></td><td>8</td><td><code>ATARILIX</code></td></tr>
+<tr><td><code>$D2</code> (210)</td><td><code>$7E14</code></td><td>7</td><td><code>AMIGOS</code></td></tr>
+<tr><td><code>$D3</code> (211)</td><td><code>$7E1C</code></td><td>6</td><td><code>IBMOS</code></td></tr>
+<tr><td><code>$D4</code> (212)</td><td><code>$7E23</code></td><td>10</td><td><code>COMPLETED</code></td></tr>
+<tr><td><code>$D5</code> (213)</td><td><code>$7E2E</code></td><td>1</td><td><code> </code></td></tr>
+<tr><td><code>$D6</code> (214)</td><td><code>$7E30</code></td><td>2</td><td><code>70</code></td></tr>
+<tr><td><code>$D7</code> (215)</td><td><code>$7E33</code></td><td>2</td><td><code>90</code></td></tr>
+<tr><td><code>$D8</code> (216)</td><td><code>$7E36</code></td><td>10</td><td><code>PRESS FIRE</code></td></tr>
+<tr><td><code>$D9</code> (217)</td><td><code>$7E41</code></td><td>5</td><td><code>10-50</code></td></tr>
+<tr><td><code>$DA</code> (218)</td><td><code>$7E47</code></td><td>5</td><td><code>SCORE</code></td></tr>
+<tr><td><code>$DB</code> (219)</td><td><code>$7E4D</code></td><td>7</td><td><code>CLEARED</code></td></tr>
+<tr><td><code>$DC</code> (220)</td><td><code>$7E55</code></td><td>3</td><td><code>PTS</code></td></tr>
+<tr><td><code>$DD</code> (221)</td><td><code>$7E59</code></td><td>5</td><td><code>LEVEL</code></td></tr>
+<tr><td><code>$DE</code> (222)</td><td><code>$7E5F</code></td><td>3</td><td><code>500</code></td></tr>
+<tr><td><code>$DF</code> (223)</td><td><code>$7E63</code></td><td>4</td><td><code>2000</code></td></tr>
+<tr><td><code>$E0</code> (224)</td><td><code>$7E68</code></td><td>5</td><td><code>START</code></td></tr>
+<tr><td><code>$E1</code> (225)</td><td><code>$7E6E</code></td><td>40</td><td><code>INPUT YOUR INITIALS / WITH MOVE AND FIRE</code></td></tr>
+<tr><td><code>$E2</code> (226)</td><td><code>$7E97</code></td><td>4</td><td><code>CITY</code></td></tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

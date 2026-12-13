@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B872</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47216.html">B870</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47218">Map</a></td>
+<td class="next">
+Next: <a href="47228.html">B87C</a>
+</td>
+</tr>
+</table>
+<div class="description">B872: Print target enemy droid code in HUD box</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Displays the 2-character enemy droid designation (<a href="45061.html#45154">B062</a>) at 50B5.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47218"></span>B872</td>
+<td class="instruction">LD DE,$50B5</td>
+<td class="comment-1" rowspan="1">Point DE at HUD target droid code display ($50B5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47221"></span>B875</td>
+<td class="instruction">LD HL,<a href="45061.html#45154">$B062</a></td>
+<td class="comment-1" rowspan="1">Point HL at length byte (2) of HUD target enemy droid code string</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47224"></span>B878</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47227"></span>B87B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47216.html">B870</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47218">Map</a></td>
+<td class="next">
+Next: <a href="47228.html">B87C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

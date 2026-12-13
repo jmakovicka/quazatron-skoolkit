@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at AFCF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44800.html">AF00</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45007">Map</a></td>
+<td class="next">
+Next: <a href="45061.html">B005</a>
+</td>
+</tr>
+</table>
+<div class="description">AFCF: Input device port/bit-mask tables</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Key-scan and Kempston joystick bit-mask tables read by <a href="46623.html">B61F</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45007"></span>AFCF</td>
+<td class="instruction">DEFB $02,$01,$04,$08,$10,$00</td>
+<td class="comment-1" rowspan="1">Kempston joystick bit masks (Left, Right, Down, Up, Fire, terminator)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45013"></span>AFD5</td>
+<td class="instruction">DEFB $FE,$FD,$E0</td>
+<td class="comment-1" rowspan="6">Keyboard scan table (port LO, port HI, mask x 5 + terminator)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45016"></span>AFD8</td>
+<td class="instruction">DEFB $FE,$FE,$E0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45019"></span>AFDB</td>
+<td class="instruction">DEFB $FE,$7F,$E0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45022"></span>AFDE</td>
+<td class="instruction">DEFB $FE,$BF,$E1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45025"></span>AFE1</td>
+<td class="instruction">DEFB $FE,$BF,$FE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45028"></span>AFE4</td>
+<td class="instruction">DEFB $00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45029"></span>AFE5</td>
+<td class="instruction">DEFB $FE,$EF,$F7</td>
+<td class="comment-1" rowspan="6">Cursor Keys / AGF scan table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45032"></span>AFE8</td>
+<td class="instruction">DEFB $FE,$EF,$EF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45035"></span>AFEB</td>
+<td class="instruction">DEFB $FE,$F7,$EF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45038"></span>AFEE</td>
+<td class="instruction">DEFB $FE,$EF,$FB</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45041"></span>AFF1</td>
+<td class="instruction">DEFB $FE,$EF,$FE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45044"></span>AFF4</td>
+<td class="instruction">DEFB $00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45045"></span>AFF5</td>
+<td class="instruction">DEFB $FE,$EF,$FD</td>
+<td class="comment-1" rowspan="6">Sinclair Interface 2 scan table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45048"></span>AFF8</td>
+<td class="instruction">DEFB $FE,$EF,$FB</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45051"></span>AFFB</td>
+<td class="instruction">DEFB $FE,$EF,$EF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45054"></span>AFFE</td>
+<td class="instruction">DEFB $FE,$EF,$F7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45057"></span>B001</td>
+<td class="instruction">DEFB $FE,$EF,$FE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45060"></span>B004</td>
+<td class="instruction">DEFB $00</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44800.html">AF00</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45007">Map</a></td>
+<td class="next">
+Next: <a href="45061.html">B005</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

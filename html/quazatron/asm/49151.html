@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at BFFF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48696.html">BE38</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49151">Map</a></td>
+<td class="next">
+Next: <a href="49219.html">C043</a>
+</td>
+</tr>
+</table>
+<div class="description">BFFF: Stack vertical isometric cliff wall segments</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws A stacked wall segments (top, middle, base) in the active level wall style (<a href="45061.html#45064">B008</a>).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Height difference in elevation units</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49151"></span>BFFF</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49152"></span>C000</td>
+<td class="instruction">JR Z,<a href="49151.html#49218">$C042</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49154"></span>C002</td>
+<td class="instruction">LD (<a href="44800.html#44807">$AF07</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in vertical cliff wall stack counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49157"></span>C005</td>
+<td class="instruction">LD C,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49159"></span>C007</td>
+<td class="instruction">LD A,(<a href="45061.html#45064">$B008</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active level isometric wall texture base (2, 10, 18 or 26)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49162"></span>C00A</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49163"></span>C00B</td>
+<td class="instruction">CALL <a href="48648.html">$BE08</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48648.html">BE08</a> to plot isometric architectural half-tile sprite at current column Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49166"></span>C00E</td>
+<td class="instruction">CALL <a href="49562.html">$C19A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49562.html">C19A</a> to advance isometric column Y coordinate ($AF29) by 8 pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49169"></span>C011</td>
+<td class="instruction">LD A,(<a href="44800.html#44807">$AF07</a>)</td>
+<td class="comment-1" rowspan="1">Load A from vertical cliff wall stack counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49172"></span>C014</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49173"></span>C015</td>
+<td class="instruction">JR Z,<a href="49151.html#49218">$C042</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49175"></span>C017</td>
+<td class="instruction">LD (<a href="44800.html#44807">$AF07</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in vertical cliff wall stack counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49178"></span>C01A</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49180"></span>C01C</td>
+<td class="instruction">JR Z,<a href="49151.html#49206">$C036</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49182"></span>C01E</td>
+<td class="instruction">LD C,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49184"></span>C020</td>
+<td class="instruction">LD A,(<a href="45061.html#45064">$B008</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active level isometric wall texture base (2, 10, 18 or 26)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49187"></span>C023</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49188"></span>C024</td>
+<td class="instruction">CALL <a href="48648.html">$BE08</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48648.html">BE08</a> to plot isometric architectural half-tile sprite at current column Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49191"></span>C027</td>
+<td class="instruction">CALL <a href="49562.html">$C19A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49562.html">C19A</a> to advance isometric column Y coordinate ($AF29) by 8 pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49194"></span>C02A</td>
+<td class="instruction">LD A,(<a href="44800.html#44905">$AF69</a>)</td>
+<td class="comment-1" rowspan="1">Load A from column clipped below viewport flag ($FF = stop column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49197"></span>C02D</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49199"></span>C02F</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49200"></span>C030</td>
+<td class="instruction">LD A,(<a href="44800.html#44807">$AF07</a>)</td>
+<td class="comment-1" rowspan="1">Load A from vertical cliff wall stack counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49203"></span>C033</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49204"></span>C034</td>
+<td class="instruction">JR <a href="49151.html#49175">$C017</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49206"></span>C036</td>
+<td class="instruction">LD C,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49208"></span>C038</td>
+<td class="instruction">LD A,(<a href="45061.html#45064">$B008</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active level isometric wall texture base (2, 10, 18 or 26)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49211"></span>C03B</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49212"></span>C03C</td>
+<td class="instruction">CALL <a href="48648.html">$BE08</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48648.html">BE08</a> to plot isometric architectural half-tile sprite at current column Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49215"></span>C03F</td>
+<td class="instruction">CALL <a href="49562.html">$C19A</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49562.html">C19A</a> to advance isometric column Y coordinate ($AF29) by 8 pixels</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49218"></span>C042</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48696.html">BE38</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49151">Map</a></td>
+<td class="next">
+Next: <a href="49219.html">C043</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CCBE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52374.html">CC96</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52414">Map</a></td>
+<td class="next">
+Next: <a href="52471.html">CCF7</a>
+</td>
+</tr>
+</table>
+<div class="description">CCBE: Advance Grapple pulse row cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Updates active pulse coordinates (CED7/CED8) and side pointers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52414"></span>CCBE</td>
+<td class="instruction">LD ($CED7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active pulse row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52417"></span>CCC1</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52418"></span>CCC2</td>
+<td class="instruction">LD ($CED8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active pulse column/side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52421"></span>CCC5</td>
+<td class="instruction">LD A,($CEB7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52424"></span>CCC8</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52425"></span>CCC9</td>
+<td class="instruction">LD HL,$4084</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52428"></span>CCCC</td>
+<td class="instruction">JR NZ,<a href="52414.html#52433">$CCD1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52430"></span>CCCE</td>
+<td class="instruction">LD HL,$409B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52433"></span>CCD1</td>
+<td class="instruction">LD A,($CED4)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52436"></span>CCD4</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52437"></span>CCD5</td>
+<td class="instruction">LD A,($CED7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52440"></span>CCD8</td>
+<td class="instruction">LD ($CEBE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52443"></span>CCDB</td>
+<td class="instruction">CALL <a href="52471.html">$CCF7</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52471.html">CCF7</a> to advance screen address HL down (A + 2) character rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52446"></span>CCDE</td>
+<td class="instruction">LD A,($CECD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52449"></span>CCE1</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52450"></span>CCE2</td>
+<td class="instruction">LD A,($CED7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52453"></span>CCE5</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52454"></span>CCE6</td>
+<td class="instruction">LD A,($CED8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse column/side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52457"></span>CCE9</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52458"></span>CCEA</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52459"></span>CCEB</td>
+<td class="instruction">LD E,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52461"></span>CCED</td>
+<td class="instruction">LD HL,($CEBE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52464"></span>CCF0</td>
+<td class="instruction">CALL <a href="52471.html">$CCF7</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52471.html">CCF7</a> to advance screen address HL down (A + 2) character rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52467"></span>CCF3</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52469"></span>CCF5</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52470"></span>CCF6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52374.html">CC96</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52414">Map</a></td>
+<td class="next">
+Next: <a href="52471.html">CCF7</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

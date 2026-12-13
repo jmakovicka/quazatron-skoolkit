@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Facts">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Trivia</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#hiddenHexMonitor">Steve Turner's built-in live hex memory monitor</a></li>
+<li><a href="#developerDroids">Graftgold developer Easter-egg droids ('ST' and 'AB')</a></li>
+<li><a href="#disposableDossier">Loading briefing dossier reclaimed as isometric backbuffer</a></li>
+<li><a href="#computerCities">Eight home-computer-themed cities</a></li>
+<li><a href="#selfModBlitter">Self-modifying 7-step bit-shift sprite blitter</a></li>
+<li><a href="#defaultHighScore">Steve Turner's initials in the default high score</a></li>
+</ul>
+<div><span id="hiddenHexMonitor"></span></div>
+<div class="box box-1">
+<div class="box-title">Steve Turner's built-in live hex memory monitor</div>
+<div class="paragraph">
+Quazatron still ships with a complete, working 269-byte interactive hex memory
+monitor and editor at <a href="../asm/45812.html">B2F4</a>–<a href="../asm/46069.html#46080">B400</a>, disabled only by changing a single byte
+at B303 to <code>RET</code>! When re-enabled (see <a href="pokes.html">Pokes</a>), it
+overlays the top line of the screen with <code>AAAA VV MM B0B1B2B3 B4B5B6B7</code>
+(watched address, byte value, read/write mode, and 8 live memory bytes) and lets
+you navigate and edit RAM live with keys 5–8.
+</div>
+</div>
+<div><span id="developerDroids"></span></div>
+<div class="box box-2">
+<div class="box-title">Graftgold developer Easter-egg droids ('ST' and 'AB')</div>
+<div class="paragraph">
+Routine <a href="../asm/47568.html">B9D0</a> contains special-case decoding for two secret high-ranking droid
+classes in <a href="../asm/27582.html">6BBE</a>: class 27 (code <strong>ST</strong>) displays as
+<strong>PROGRAMMER</strong> (for <em>Steve Turner</em>, Quazatron's author), and
+class 31 (code <strong>AB</strong>) displays as <strong>ANDREWOID</strong> (for
+<em>Andrew Braybrook</em>, Steve Turner's Graftgold partner and creator of the
+Commodore 64 classic <em>Paradroid</em> that inspired Quazatron).
+</div>
+</div>
+<div><span id="disposableDossier"></span></div>
+<div class="box box-1">
+<div class="box-title">Loading briefing dossier reclaimed as isometric backbuffer</div>
+<div class="paragraph">
+The three pages of backstory displayed while the tape loads (<a href="../asm/32512.html">7F00</a>–84FF:
+<em>The Planet Quartech</em>, <em>Grapple Device</em>, and <em>KLP 2 Alias
+Klepto</em>) and the tape loader itself (8500–85FF) are cleverly placed in
+disposable memory. As soon as gameplay begins, the isometric viewport renderer
+(<a href="../asm/48696.html">BE38</a>) and blitter (<a href="../asm/49242.html">C05A</a>) reuse 8080–95FF as the offscreen pixel
+backbuffer, overwriting the briefing text completely!
+</div>
+</div>
+<div><span id="computerCities"></span></div>
+<div class="box box-2">
+<div class="box-title">Eight home-computer-themed cities</div>
+<div class="paragraph">
+The word dictionary (<a href="../asm/30656.html#32216">7DD8</a>–7E22) reveals the names of all eight cities KLP 2
+transports through, each playfully named after a 1980s home computer:
+<strong>QUAZATRON</strong>, <strong>BEEBATRON</strong> (BBC Micro),
+<strong>COMMODO</strong> (Commodore), <strong>AMSTRADOS</strong> (Amstrad),
+<strong>SPECTORON</strong> (ZX Spectrum), <strong>ATARILIX</strong> (Atari),
+<strong>AMIGOS</strong> (Amiga), and <strong>IBMOS</strong> (IBM PC).
+</div>
+</div>
+<div><span id="selfModBlitter"></span></div>
+<div class="box box-1">
+<div class="box-title">Self-modifying 7-step bit-shift sprite blitter</div>
+<div class="paragraph">
+To render pixel-shifted isometric sprites at playable speed on a 3.5 MHz Z80,
+<a href="../asm/45181.html">B07D</a> uses self-modifying code to patch both a <code>JR</code> offset into an
+unrolled chain of seven <code>ADD HL,HL</code> shifts (B153–B15B) and the
+combining opcodes (<code>CPL; AND (HL)</code>, <code>NOP; OR (HL)</code>, or
+<code>NOP; NOP</code>) right inside three unrolled inner loops.
+</div>
+</div>
+<div><span id="defaultHighScore"></span></div>
+<div class="box box-2">
+<div class="box-title">Steve Turner's initials in the default high score</div>
+<div class="paragraph">
+The default high score stored at <a href="../asm/58920.html">E628</a>–<a href="../asm/58920.html#58936">E638</a> is <code>003000 SRT</code> —
+the initials of author <strong>Steve R. Turner</strong>.
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

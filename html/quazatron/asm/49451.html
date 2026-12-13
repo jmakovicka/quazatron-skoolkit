@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at C12B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49242.html">C05A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49451">Map</a></td>
+<td class="next">
+Next: <a href="49561.html">C199</a>
+</td>
+</tr>
+</table>
+<div class="description">C12B: Update void/playfield column attribute boundary table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Records terrain top/bottom pixel boundaries per character column in <a href="45061.html#45092">B024</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="49451"></span>C12B</td>
+<td class="instruction">LD A,(<a href="44800.html#44814">$AF0E</a>)</td>
+<td class="comment-1" rowspan="1">Load A from sprite blitter base X pixel offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49454"></span>C12E</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49455"></span>C12F</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49456"></span>C130</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49457"></span>C131</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49458"></span>C132</td>
+<td class="instruction">AND $1F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49460"></span>C134</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49461"></span>C135</td>
+<td class="instruction">LD A,(<a href="44800.html#44820">$AF14</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination screen column (0-31)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49464"></span>C138</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49465"></span>C139</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49466"></span>C13A</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49468"></span>C13C</td>
+<td class="instruction">LD HL,<a href="45061.html#45092">$B024</a></td>
+<td class="comment-1" rowspan="1">Point HL at 32-column terrain/void vertical attribute boundary buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49471"></span>C13F</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49472"></span>C140</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49473"></span>C141</td>
+<td class="instruction">LD (<a href="45061.html#45128">$B048</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in column attribute boundary temp value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49476"></span>C144</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49477"></span>C145</td>
+<td class="instruction">LD HL,(<a href="44800.html#44841">$AF29</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49480"></span>C148</td>
+<td class="instruction">LD BC,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49483"></span>C14B</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49484"></span>C14C</td>
+<td class="instruction">LD A,(<a href="44800.html#44821">$AF15</a>)</td>
+<td class="comment-1" rowspan="1">Load A from blitter destination pixel Y (0-151)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49487"></span>C14F</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49488"></span>C150</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49489"></span>C151</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49490"></span>C152</td>
+<td class="instruction">RR H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49492"></span>C154</td>
+<td class="instruction">RR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49494"></span>C156</td>
+<td class="instruction">RR H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49496"></span>C158</td>
+<td class="instruction">RR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49498"></span>C15A</td>
+<td class="instruction">RR H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49500"></span>C15C</td>
+<td class="instruction">RR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49502"></span>C15E</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49503"></span>C15F</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49505"></span>C161</td>
+<td class="instruction">JR NC,<a href="49451.html#49527">$C177</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49507"></span>C163</td>
+<td class="instruction">CP $13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49509"></span>C165</td>
+<td class="instruction">JR NC,<a href="49451.html#49541">$C185</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49511"></span>C167</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49512"></span>C168</td>
+<td class="instruction">LD A,(<a href="45061.html#45128">$B048</a>)</td>
+<td class="comment-1" rowspan="1">Load A from column attribute boundary temp value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49515"></span>C16B</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49517"></span>C16D</td>
+<td class="instruction">JR Z,<a href="49451.html#49525">$C175</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49519"></span>C16F</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49521"></span>C171</td>
+<td class="instruction">JR Z,<a href="49451.html#49524">$C174</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49523"></span>C173</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49524"></span>C174</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49525"></span>C175</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49526"></span>C176</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49527"></span>C177</td>
+<td class="instruction">LD A,(<a href="45061.html#45128">$B048</a>)</td>
+<td class="comment-1" rowspan="1">Load A from column attribute boundary temp value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49530"></span>C17A</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49532"></span>C17C</td>
+<td class="instruction">JR Z,<a href="49451.html#49552">$C190</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49534"></span>C17E</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49536"></span>C180</td>
+<td class="instruction">JR NZ,<a href="49451.html#49555">$C193</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49538"></span>C182</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49540"></span>C184</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49541"></span>C185</td>
+<td class="instruction">LD A,(<a href="45061.html#45128">$B048</a>)</td>
+<td class="comment-1" rowspan="1">Load A from column attribute boundary temp value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="49544"></span>C188</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49546"></span>C18A</td>
+<td class="instruction">JR Z,<a href="49451.html#49555">$C193</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49548"></span>C18C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49549"></span>C18D</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49551"></span>C18F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49552"></span>C190</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49554"></span>C192</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="49555"></span>C193</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49557"></span>C195</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49558"></span>C196</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="49560"></span>C198</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49242.html">C05A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49451">Map</a></td>
+<td class="next">
+Next: <a href="49561.html">C199</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

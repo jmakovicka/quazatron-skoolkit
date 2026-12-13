@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at C700</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50912.html">C6E0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50944">Map</a></td>
+<td class="next">
+Next: <a href="52061.html">CB5D</a>
+</td>
+</tr>
+</table>
+<div class="description">C700: Grapple circuit-board minigame</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Full Paradroid-style real-time circuit-board duel: announces the target droid, procedurally generates the 12-row dual-side circuit board in scratch RAM (E700-E7BF), renders the circuit layout, computes each side's pulse budget from their Power units, lets the player pick a colour, runs the timed pulse-placement duel against the enemy AI, and resolves victory (<a href="48043.html">BBAB</a>), deadlock (rematch), or defeat burnout (CB56).
+</div>
+<div class="paragraph">
+BOARD MEMORY LAYOUT (E700-E7BF 192 bytes): Two mirrored 12-row x 4-column grids of 2-byte cells (8 bytes/row): Left side occupies E700-E75F (48 cells) and Right side occupies E760-E7BF (48 cells). Each 2-byte cell holds (type, attr_flags): type 0 = blank/wire break ($25), 1 = 3-row vertical bridge top cap ($75), 2 = vertical bridge middle bar ($76), 3 = vertical bridge bottom cap ($77), 4 = inverter/crossover node ($9B, flips pulse to opponent's colour), 5 = directional diode/bridge entry ($74/$73 mirrored), 6 = plain horizontal wire ($78, initial default), 7 = directional repeater/booster diode ($73/$74 mirrored). Byte 1 stores the screen attribute colour in bits 0-6 and a wire-break flag in bit 7 (80): when set, the renderer (C8B8) erases the 2 horizontal wire cells immediately following that gate.
+</div>
+<div class="paragraph">
+PROCEDURAL GENERATION (C73A-C87A): After pre-filling all 96 cells with ($06, $10) plain wire, the generator scans both sides (CEB7 = 2 then 1), all 12 rows (CEB8 = 12..1), and the 2 interior gate columns (CEB9 = 2..1, i.e. columns 1 and 2; columns 0 and 3 are updated as neighbours of bridges/breaks). For each plain wire cell (type 6), a 4-bit PRNG roll (<a href="46499.html">B5A3</a> &amp; $0F, 0-15) selects: 0 (1/16) = type 7 diode; 1 (1/16, if &gt;=3 rows left and col-1 is not a bridge) = 3-row 1-to-2 forward splitter bridge spanning rows r..r+2; 2 (1/16, if &gt;=3 rows left and col+1 is not a bridge) = 3-row 2-to-1 merger bridge spanning rows r..r+2; 3 (1/16, inner col only) = type 4 opponent-coloured inverter node; 4 (1/16, inner col only) = type 5 wire-breaking diode; 5-15 (11/16) = leave as plain horizontal wire. Existing gap cells (type 0) either propagate a gap into col+1 or (1/16) sprout a splitter bridge; existing diode cells (type 5) have a 1/16 chance to sprout a merger bridge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50944"></span>
+<div class="comments">
+<div class="paragraph">
+Announce target droid ('PREPARE TO ENGAGE SECURITY DEVICE'), clear the viewport, paint the red circuit-board background ($CF53), and draw the static frame plus 12 solid horizontal wire rows ($CF10).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50944"></span>C700</td>
+<td class="instruction">CALL <a href="47355.html">$B8FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47355.html">B8FB</a> to draw blank framed screen with QUAZATRON title logo</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50947"></span>C703</td>
+<td class="instruction">LD DE,$4823</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50950"></span>C706</td>
+<td class="instruction">CALL <a href="47568.html">$B9D0</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47568.html">B9D0</a> to print full droid designation and class name at DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50953"></span>C709</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50955"></span>C70B</td>
+<td class="instruction">LD DE,$4867</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50958"></span>C70E</td>
+<td class="instruction">CALL <a href="45669.html">$B265</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45669.html">B265</a> to print word-indexed sentence from $73B9 at DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50961"></span>C711</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50962"></span>C712</td>
+<td class="instruction">CALL <a href="52893.html">$CE9D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52893.html">CE9D</a> to display Grapple phase/result banner (DEADLOCK/FAILED/COMPLETE)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50965"></span>C715</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50966"></span>C716</td>
+<td class="instruction">CALL <a href="45769.html">$B2C9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45769.html">B2C9</a> to fill top 19 viewport bitmap rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50969"></span>C719</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50971"></span>C71B</td>
+<td class="instruction">CALL <a href="45799.html">$B2E7</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45799.html">B2E7</a> to fill top 19 viewport attribute rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50974"></span>C71E</td>
+<td class="instruction">LD HL,$CF53</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50977"></span>C721</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50980"></span>C724</td>
+<td class="instruction">LD HL,$CF10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50983"></span>C727</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50986"></span>
+<div class="comments">
+<div class="paragraph">
+Board memory initialisation: pre-fill all 96 two-byte cells in $E700-$E7BF (2 sides x 12 rows x 4 columns) with type $06 (plain horizontal wire) and attr $10 (neutral).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50986"></span>C72A</td>
+<td class="instruction">LD HL,$E700</td>
+<td class="comment-1" rowspan="1">Start of 192-byte Grapple board matrix ($E700-$E7BF: 2 sides x 12 rows x 4 cols x 2 bytes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50989"></span>C72D</td>
+<td class="instruction">LD (<a href="52914.html#52922">$CEBA</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50992"></span>C730</td>
+<td class="instruction">LD B,$60</td>
+<td class="comment-1" rowspan="1">Loop 96 times ($60 cells) to initialise every cell to plain wire</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50994"></span>C732</td>
+<td class="instruction">LD (HL),$06</td>
+<td class="comment-1" rowspan="1">Set cell byte 0 = $06 (plain horizontal wire)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50996"></span>C734</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50997"></span>C735</td>
+<td class="instruction">LD (HL),$10</td>
+<td class="comment-1" rowspan="1">Set cell byte 1 = $10 (neutral attribute, bit 7 clear = wire intact)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50999"></span>C737</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51000"></span>C738</td>
+<td class="instruction">DJNZ <a href="50944.html#50994">$C732</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51002"></span>
+<div class="comments">
+<div class="paragraph">
+Outer generation loop: generate Left side ($CEB7=2, $E700-$E75F) then Right side ($CEB7=1, $E760-$E7BF). $CC20 loads HL = side base and sets B = side colour ($CECD), C = B | $80 (side colour + wire-break bit).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51002"></span>C73A</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Start with Left side ($CEB7 = 2); second pass generates Right side ($CEB7 = 1)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51004"></span>C73C</td>
+<td class="instruction">LD ($CEB7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51007"></span>C73F</td>
+<td class="instruction">CALL <a href="52256.html">$CC20</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52256.html">CC20</a> to configure left/right Grapple board side parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51010"></span>C742</td>
+<td class="instruction">LD A,($CECD)</td>
+<td class="comment-1" rowspan="1">Load side's primary colour attribute ($16 left / $11 right) into B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51013"></span>C745</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51014"></span>C746</td>
+<td class="instruction">OR $80</td>
+<td class="comment-1" rowspan="1">Set bit 7 ($80) in C = side colour + wire-break flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51016"></span>C748</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51017"></span>C749</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1">Process all 12 circuit rows ($CEB8 = $0C down to 1)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51019"></span>C74B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip column 0 (+2 bytes) so generation starts at interior column 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51020"></span>C74C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51021"></span>C74D</td>
+<td class="instruction">LD ($CEB8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51024"></span>C750</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Process 2 interior gate columns per row ($CEB9 = 2 for col 1, 1 for col 2)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51026"></span>C752</td>
+<td class="instruction">LD ($CEB9),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51029"></span>
+<div class="comments">
+<div class="paragraph">
+Cell dispatch: inspect current cell in inner gate columns 1 and 2 ($CEB9 = 2, 1). Already-placed type 0 (gap) branches to $C778; type 5 (diode) rolls 1/16 to sprout a merger bridge ($C81E); untouched type 6 (plain wire) branches to $C791.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51029"></span>C755</td>
+<td class="instruction">LD (<a href="52914.html#52922">$CEBA</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51032"></span>C758</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51033"></span>C759</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1">Type $06 (untouched plain wire) -&gt; jump to PRNG gate selector ($C791)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51035"></span>C75B</td>
+<td class="instruction">JR Z,<a href="50944.html#51089">$C791</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51037"></span>C75D</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51038"></span>C75E</td>
+<td class="instruction">JR Z,<a href="50944.html#51064">$C778</a></td>
+<td class="comment-1" rowspan="1">Type $00 (blank gap created by earlier bridge) -&gt; handle at $C778</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51040"></span>C760</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1">Type $05 (diode created by earlier bridge) -&gt; 1/16 chance to chain a merger bridge</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51042"></span>C762</td>
+<td class="instruction">JP NZ,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51045"></span>C765</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51048"></span>C768</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1">Roll 1-in-16 chance (A &amp; $0F == 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51050"></span>C76A</td>
+<td class="instruction">JP NZ,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51053"></span>C76D</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51056"></span>C770</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1">Ensure at least 3 rows remain ($CEB8 &gt;= 3) so a 3-row bridge fits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51058"></span>C772</td>
+<td class="instruction">JP NC,<a href="50944.html#51230">$C81E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51061"></span>C775</td>
+<td class="instruction">JP <a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51064"></span>
+<div class="comments">
+<div class="paragraph">
+Existing blank gap (type 0): 1-in-16 chance (if &gt;=3 rows remain) to graft a 3-row splitter bridge at $C7D3; otherwise propagate the blank gap ($00, $90) one column forward into col+1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51064"></span>C778</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51067"></span>C77B</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1">Roll 1-in-16 chance to graft a 3-row splitter bridge onto this blank gap</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51069"></span>C77D</td>
+<td class="instruction">JR NZ,<a href="50944.html#51079">$C787</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51071"></span>C77F</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51074"></span>C782</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51076"></span>C784</td>
+<td class="instruction">JP NC,<a href="50944.html#51155">$C7D3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51079"></span>C787</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51080"></span>C788</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51081"></span>C789</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Propagate blank gap into col+1: type = $00 (blank), flags = $90 (wire broken)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51083"></span>C78B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51084"></span>C78C</td>
+<td class="instruction">LD (HL),$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51086"></span>C78E</td>
+<td class="instruction">JP <a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51089"></span>
+<div class="comments">
+<div class="paragraph">
+Untouched horizontal wire (type 6): roll PRNG ($B5A3) &amp; $0F (0..15): 0 -&gt; type 7 diode ($C7AD); 1 -&gt; 3-row splitter bridge ($C7B4); 2 -&gt; 3-row merger bridge ($C800); 3 -&gt; inverter node ($C844); 4 -&gt; blocking diode ($C854); 5..15 -&gt; keep plain wire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51089"></span>C791</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51092"></span>C794</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1">Mask PRNG to 4 bits (0..15) to pick random circuit element</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51094"></span>C796</td>
+<td class="instruction">JR Z,<a href="50944.html#51117">$C7AD</a></td>
+<td class="comment-1" rowspan="1">Roll == 0 (1/16): place type $07 directional booster/diode ($C7AD)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51096"></span>C798</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1">Roll == 1 (1/16): attempt 3-row forward splitter bridge ($C7B4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51098"></span>C79A</td>
+<td class="instruction">JR Z,<a href="50944.html#51124">$C7B4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51100"></span>C79C</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1">Roll == 2 (1/16): attempt 3-row merger bridge ($C800)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51102"></span>C79E</td>
+<td class="instruction">JR Z,<a href="50944.html#51200">$C800</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51104"></span>C7A0</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1">Roll == 3 (1/16): attempt type $04 opponent-coloured inverter ($C844)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51106"></span>C7A2</td>
+<td class="instruction">JP Z,<a href="50944.html#51268">$C844</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51109"></span>C7A5</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="1">Roll == 4 (1/16): attempt type $05 wire-breaking diode ($C854)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51111"></span>C7A7</td>
+<td class="instruction">JP Z,<a href="50944.html#51284">$C854</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51114"></span>C7AA</td>
+<td class="instruction">JP <a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1">Rolls 5..15 (11/16): keep cell as plain horizontal wire ($06)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51117"></span>C7AD</td>
+<td class="instruction">LD (HL),$07</td>
+<td class="comment-1" rowspan="1">Write type $07 (directional diode) with side colour B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51119"></span>C7AF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51120"></span>C7B0</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51121"></span>C7B1</td>
+<td class="instruction">JP <a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51124"></span>
+<div class="comments">
+<div class="paragraph">
+3-row forward 1-to-2 splitter bridge (R == 1): requires &gt;=3 rows remaining and col-1 not already a bridge (types 1/2/3). Places entry diode (5,C) at col-1, top cap (1,B) at row r, middle bar (2,C) + cut wire at row r+1, and entry diode + bottom cap (3,B) at row r+2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51124"></span>C7B4</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51127"></span>C7B7</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1">Abort splitter bridge if fewer than 3 rows remain ($CEB8 &lt; 3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51129"></span>C7B9</td>
+<td class="instruction">JP C,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51132"></span>C7BC</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Step back to col-1 and abort if col-1 is already part of a vertical bridge (types 1/2/3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51133"></span>C7BD</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51134"></span>C7BE</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51135"></span>C7BF</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51137"></span>C7C1</td>
+<td class="instruction">JP Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51140"></span>C7C4</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51142"></span>C7C6</td>
+<td class="instruction">JP Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51145"></span>C7C9</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51147"></span>C7CB</td>
+<td class="instruction">JP Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51150"></span>C7CE</td>
+<td class="instruction">LD (HL),$05</td>
+<td class="comment-1" rowspan="1">Write col-1 = type $05 (diode entry) with wire-break colour C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51152"></span>C7D0</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51153"></span>C7D1</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51154"></span>C7D2</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51155"></span>C7D3</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="1">Row r, col: write type $01 (vertical bridge top cap) with side colour B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51157"></span>C7D5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51158"></span>C7D6</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51159"></span>C7D7</td>
+<td class="instruction">LD DE,$0007</td>
+<td class="comment-1" rowspan="1">Advance +7 bytes (to row r+1, col: 1 row = 8 bytes minus 1 byte already incremented)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51162"></span>C7DA</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51163"></span>C7DB</td>
+<td class="instruction">LD (HL),$02</td>
+<td class="comment-1" rowspan="1">Row r+1, col: write type $02 (vertical bridge middle bar) with wire-break colour C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51165"></span>C7DD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51166"></span>C7DE</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51167"></span>C7DF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51168"></span>C7E0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">If row r+1, col+1 is still plain wire ($06), cut it into blank gap ($00, $90)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51169"></span>C7E1</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51171"></span>C7E3</td>
+<td class="instruction">JR NZ,<a href="50944.html#51180">$C7EC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51173"></span>C7E5</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51175"></span>C7E7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51176"></span>C7E8</td>
+<td class="instruction">LD (HL),$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51178"></span>C7EA</td>
+<td class="instruction">JR <a href="50944.html#51181">$C7ED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51180"></span>C7EC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51181"></span>C7ED</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51182"></span>C7EE</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51183"></span>C7EF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51184"></span>C7F0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Row r+2, col-1: if plain wire ($06), convert to entry diode ($05); always apply colour C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51185"></span>C7F1</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51187"></span>C7F3</td>
+<td class="instruction">JR NZ,<a href="50944.html#51191">$C7F7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51189"></span>C7F5</td>
+<td class="instruction">LD (HL),$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51191"></span>C7F7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51192"></span>C7F8</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51193"></span>C7F9</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51194"></span>C7FA</td>
+<td class="instruction">LD (HL),$03</td>
+<td class="comment-1" rowspan="1">Row r+2, col: write type $03 (vertical bridge bottom cap) with side colour B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51196"></span>C7FC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51197"></span>C7FD</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51198"></span>C7FE</td>
+<td class="instruction">JR <a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51200"></span>
+<div class="comments">
+<div class="paragraph">
+3-row 2-to-1 merger bridge (R == 2): requires &gt;=3 rows remaining and col+1 not already a bridge (types 1/2/3). Cuts col+1 on rows r and r+2 with ($00,$90), and places vertical bar caps (1,C), (2,B), (3,C) across rows r..r+2 with entry diode (5,C) at col-1 of row r+1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51200"></span>C800</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51203"></span>C803</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1">Abort merger bridge if fewer than 3 rows remain ($CEB8 &lt; 3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51205"></span>C805</td>
+<td class="instruction">JR C,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51207"></span>C807</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Inspect col+1 and abort if it is already part of a vertical bridge (types 1/2/3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51208"></span>C808</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51209"></span>C809</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51210"></span>C80A</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51212"></span>C80C</td>
+<td class="instruction">JR Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51214"></span>C80E</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51216"></span>C810</td>
+<td class="instruction">JR Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51218"></span>C812</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51220"></span>C814</td>
+<td class="instruction">JR Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51222"></span>C816</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Cut row r, col+1 to blank gap ($00, $90) and step back to row r, col</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51224"></span>C818</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51225"></span>C819</td>
+<td class="instruction">LD (HL),$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51227"></span>C81B</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51228"></span>C81C</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51229"></span>C81D</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51230"></span>C81E</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="1">Row r, col: write type $01 (vertical bridge top cap) with wire-break colour C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51232"></span>C820</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51233"></span>C821</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51234"></span>C822</td>
+<td class="instruction">LD DE,$0005</td>
+<td class="comment-1" rowspan="1">Advance +5 bytes to row r+1, col-1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51237"></span>C825</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51238"></span>C826</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Row r+1, col-1: if plain wire ($06), convert to entry diode ($05, C)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51239"></span>C827</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51241"></span>C829</td>
+<td class="instruction">JR NZ,<a href="50944.html#51245">$C82D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51243"></span>C82B</td>
+<td class="instruction">LD (HL),$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51245"></span>C82D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51246"></span>C82E</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51247"></span>C82F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51248"></span>C830</td>
+<td class="instruction">LD (HL),$02</td>
+<td class="comment-1" rowspan="1">Row r+1, col: write type $02 (vertical bridge middle bar) with side colour B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51250"></span>C832</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51251"></span>C833</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51252"></span>C834</td>
+<td class="instruction">LD DE,$0007</td>
+<td class="comment-1" rowspan="1">Advance +7 bytes to row r+2, col</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51255"></span>C837</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51256"></span>C838</td>
+<td class="instruction">LD (HL),$03</td>
+<td class="comment-1" rowspan="1">Row r+2, col: write type $03 (bottom cap, C) and cut col+1 to blank gap ($00, $90)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51258"></span>C83A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51259"></span>C83B</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51260"></span>C83C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51261"></span>C83D</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51263"></span>C83F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51264"></span>C840</td>
+<td class="instruction">LD (HL),$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51266"></span>C842</td>
+<td class="instruction">JR <a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51268"></span>
+<div class="comments">
+<div class="paragraph">
+Single-cell gates (R == 3 or R == 4, inner column $CEB9 == 1 only): R=3 places type 4 Inverter node in opponent's colour ($CECE); R=4 places type 5 wire-breaking diode.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51268"></span>C844</td>
+<td class="instruction">LD A,($CEB9)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51271"></span>C847</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1">Skip inverter placement in outer column ($CEB9 == 2); only place in inner column ($CEB9 == 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51273"></span>C849</td>
+<td class="instruction">JR Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51275"></span>C84B</td>
+<td class="instruction">LD (HL),$04</td>
+<td class="comment-1" rowspan="1">Write type $04 (inverter/crossover node) with opponent's colour ($CECE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51277"></span>C84D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51278"></span>C84E</td>
+<td class="instruction">LD A,($CECE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51281"></span>C851</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51282"></span>C852</td>
+<td class="instruction">JR <a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51284"></span>C854</td>
+<td class="instruction">LD A,($CEB9)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51287"></span>C857</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1">Skip blocking diode in outer column ($CEB9 == 2); only place in inner column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51289"></span>C859</td>
+<td class="instruction">JR Z,<a href="50944.html#51295">$C85F</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51291"></span>C85B</td>
+<td class="instruction">LD (HL),$05</td>
+<td class="comment-1" rowspan="1">Write type $05 (directional diode) with wire-break colour C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51293"></span>C85D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51294"></span>C85E</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51295"></span>
+<div class="comments">
+<div class="paragraph">
+Advance pointers across columns ($CEB9: 2-&gt;1, +2 bytes/cell), rows ($CEB8: 12..1, skipping col 3 &amp; next col 0), and sides ($CEB7: 2-&gt;1).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51295"></span>C85F</td>
+<td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51298"></span>C862</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Advance matrix pointer +2 bytes to next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51299"></span>C863</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51300"></span>C864</td>
+<td class="instruction">LD A,($CEB9)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51303"></span>C867</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51304"></span>C868</td>
+<td class="instruction">JP NZ,<a href="50944.html#51026">$C752</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51307"></span>C86B</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51310"></span>C86E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">End of row: skip col 3 (+2 bytes) and loop to next row ($C74B skips next col 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51311"></span>C86F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51312"></span>C870</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51313"></span>C871</td>
+<td class="instruction">JP NZ,<a href="50944.html#51019">$C74B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51316"></span>C874</td>
+<td class="instruction">LD A,($CEB7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51319"></span>C877</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51320"></span>C878</td>
+<td class="instruction">JP NZ,<a href="50944.html#51004">$C73C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51323"></span>
+<div class="comments">
+<div class="paragraph">
+Circuit board rendering pass: walk both sides ($CEB7=2,1), all 12 rows ($CEB8=12..1), and the 3 visible gate columns ($CEB9=3..1, 3 character cells apart). Skip plain wire (type 6, already drawn by $CF10), mirror diodes 5/7 via $CED3/$CED4, plot glyph via $CBD2, and set colour attribute.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51323"></span>C87B</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Begin visual rendering pass: Left side ($CEB7 = 2) then Right side ($CEB7 = 1)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51325"></span>C87D</td>
+<td class="instruction">LD ($CEB7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51328"></span>C880</td>
+<td class="instruction">CALL <a href="52256.html">$CC20</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52256.html">CC20</a> to configure left/right Grapple board side parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51331"></span>C883</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1">Render 12 rows ($CEB8 = $0C) x 3 visible gate columns ($CEB9 = 3, cols 0..2)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51333"></span>C885</td>
+<td class="instruction">LD ($CEB8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51336"></span>C888</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51338"></span>C88A</td>
+<td class="instruction">LD ($CEB9),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51341"></span>C88D</td>
+<td class="instruction">LD (<a href="52914.html#52922">$CEBA</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51344"></span>C890</td>
+<td class="instruction">LD ($CEBE),DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51348"></span>C894</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51349"></span>C895</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1">Skip plotting plain wire ($06) — already drawn as continuous rails by $CF10</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51351"></span>C897</td>
+<td class="instruction">JR Z,<a href="50944.html#51411">$C8D3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51353"></span>C899</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="1">Mirror type $07 glyph index via $CED4 ($07 left / $05 right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51355"></span>C89B</td>
+<td class="instruction">JR NZ,<a href="50944.html#51362">$C8A2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51357"></span>C89D</td>
+<td class="instruction">LD A,($CED4)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51360"></span>C8A0</td>
+<td class="instruction">JR <a href="50944.html#51369">$C8A9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51362"></span>C8A2</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1">Mirror type $05 glyph index via $CED3 ($05 left / $07 right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51364"></span>C8A4</td>
+<td class="instruction">JR NZ,<a href="50944.html#51369">$C8A9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51366"></span>C8A6</td>
+<td class="instruction">LD A,($CED3)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51369"></span>C8A9</td>
+<td class="instruction">CALL <a href="52178.html">$CBD2</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52178.html">CBD2</a> to look up and plot Grapple circuit node glyph</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51372"></span>C8AC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51373"></span>C8AD</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51374"></span>C8AE</td>
+<td class="instruction">AND $7F</td>
+<td class="comment-1" rowspan="1">Write cell colour attribute (bits 0-6) to screen attribute byte (DE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51376"></span>C8B0</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51377"></span>C8B1</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51378"></span>C8B2</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1">Test bit 7 ($80): if set, erase the 2 horizontal wire cells immediately ahead</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51380"></span>C8B4</td>
+<td class="instruction">JR NZ,<a href="50944.html#51384">$C8B8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51382"></span>C8B6</td>
+<td class="instruction">JR <a href="50944.html#51411">$C8D3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51384"></span>
+<div class="comments">
+<div class="paragraph">
+Wire-break erase pass: if bit 7 ($80) of cell byte 1 was set, overwrite the 2 horizontal wire cells immediately ahead of the gate with spaces ($CEC2), then normalise byte 1 to $90 (blocked) or $10 (open) for live signal simulation.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51384"></span>C8B8</td>
+<td class="instruction">LD DE,($CEBE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51388"></span>C8BC</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51390"></span>C8BE</td>
+<td class="instruction">LD (<a href="44800.html#44806">$AF06</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51393"></span>C8C1</td>
+<td class="instruction">LD HL,($CEBC)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple screen pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51396"></span>C8C4</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51397"></span>C8C5</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51398"></span>C8C6</td>
+<td class="instruction">LD HL,<a href="52914.html#52930">$CEC2</a></td>
+<td class="comment-1" rowspan="1">Print 1-space string ($CEC2) twice along direction $CEBC (+1 left / -1 right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51401"></span>C8C9</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51404"></span>C8CC</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51405"></span>C8CD</td>
+<td class="instruction">LD A,(<a href="44800.html#44806">$AF06</a>)</td>
+<td class="comment-1" rowspan="1">Load A from general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51408"></span>C8D0</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51409"></span>C8D1</td>
+<td class="instruction">JR NZ,<a href="50944.html#51390">$C8BE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51411"></span>C8D3</td>
+<td class="instruction">LD HL,($CEBE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51414"></span>C8D6</td>
+<td class="instruction">LD DE,($CEBC)</td>
+<td class="comment-1" rowspan="1">Load DE from Grapple screen pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51418"></span>C8DA</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Advance screen cursor 3 columns horizontally (3 * $CEBC) to next gate column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51419"></span>C8DB</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51420"></span>C8DC</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51421"></span>C8DD</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51422"></span>C8DE</td>
+<td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51425"></span>C8E1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51426"></span>C8E2</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51427"></span>C8E3</td>
+<td class="instruction">AND $80</td>
+<td class="comment-1" rowspan="1">Normalise cell byte 1 for runtime simulation: $90 if blocked (bit 7 set), else $10</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51429"></span>C8E5</td>
+<td class="instruction">JR Z,<a href="50944.html#51435">$C8EB</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51431"></span>C8E7</td>
+<td class="instruction">LD (HL),$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51433"></span>C8E9</td>
+<td class="instruction">JR <a href="50944.html#51437">$C8ED</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51435"></span>C8EB</td>
+<td class="instruction">LD (HL),$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51437"></span>C8ED</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51438"></span>C8EE</td>
+<td class="instruction">LD A,($CEB9)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51441"></span>C8F1</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51442"></span>C8F2</td>
+<td class="instruction">JP NZ,<a href="50944.html#51338">$C88A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51445"></span>C8F5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51446"></span>C8F6</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51447"></span>C8F7</td>
+<td class="instruction">LD (<a href="52914.html#52922">$CEBA</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51450"></span>C8FA</td>
+<td class="instruction">LD HL,($CEBC)</td>
+<td class="comment-1" rowspan="1">Rewind 9 character columns (3 gates x 3 cols) and step down 1 row via $B070</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51453"></span>C8FD</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51454"></span>C8FE</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51455"></span>C8FF</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51456"></span>C900</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51457"></span>C901</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51458"></span>C902</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51459"></span>C903</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51460"></span>C904</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51461"></span>C905</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51463"></span>C907</td>
+<td class="instruction">CALL <a href="45168.html">$B070</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45168.html">B070</a> to advance screen address HL down one character row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51466"></span>C90A</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51467"></span>C90B</td>
+<td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51470"></span>C90E</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51473"></span>C911</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51474"></span>C912</td>
+<td class="instruction">JP NZ,<a href="50944.html#51333">$C885</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51477"></span>C915</td>
+<td class="instruction">LD A,($CEB7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51480"></span>C918</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51481"></span>C919</td>
+<td class="instruction">JP NZ,<a href="50944.html#51325">$C87D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51484"></span>
+<div class="comments">
+<div class="paragraph">
+Calculate pulse budgets from Power units ($AF84 enemy -&gt; $CEC6 capped at 13; $AF89 KLP 2 -&gt; $CEC4), reset player colour choice ($CEC8), and load 99-tick BCD countdown timer ($CEDB = $99).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51484"></span>C91C</td>
+<td class="instruction">LD A,(<a href="44800.html#44932">$AF84</a>)</td>
+<td class="comment-1" rowspan="1">Compute enemy droid pulse budget = min(13, ($AF84 &amp; 7) * 2 + 4) -&gt; $CEC6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51487"></span>C91F</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51489"></span>C921</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51490"></span>C922</td>
+<td class="instruction">ADD A,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51492"></span>C924</td>
+<td class="instruction">CP $0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51494"></span>C926</td>
+<td class="instruction">JR C,<a href="50944.html#51498">$C92A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51496"></span>C928</td>
+<td class="instruction">LD A,$0D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51498"></span>C92A</td>
+<td class="instruction">LD ($CEC6),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51501"></span>C92D</td>
+<td class="instruction">LD A,(<a href="44800.html#44937">$AF89</a>)</td>
+<td class="comment-1" rowspan="1">Compute KLP 2 pulse budget = ($AF89 &amp; 7) * 2 + 3 -&gt; $CEC4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51504"></span>C930</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51506"></span>C932</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51507"></span>C933</td>
+<td class="instruction">ADD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51509"></span>C935</td>
+<td class="instruction">LD ($CEC4),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51512"></span>C938</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51513"></span>C939</td>
+<td class="instruction">LD ($CEC8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51516"></span>C93C</td>
+<td class="instruction">LD A,$99</td>
+<td class="comment-1" rowspan="1">Initialise Grapple countdown timer ($CEDB) to $99 (99 BCD)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51518"></span>C93E</td>
+<td class="instruction">LD ($CEDB),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51521"></span>C941</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51523"></span>C943</td>
+<td class="instruction">LD ($CEB7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51526"></span>C946</td>
+<td class="instruction">CALL <a href="52256.html">$CC20</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52256.html">CC20</a> to configure left/right Grapple board side parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51529"></span>C949</td>
+<td class="instruction">CALL <a href="52374.html">$CC96</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52374.html">CC96</a> to update Grapple score bar and central node majority indicator</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51532"></span>C94C</td>
+<td class="instruction">LD A,($CEB7)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51535"></span>C94F</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51536"></span>C950</td>
+<td class="instruction">JR NZ,<a href="50944.html#51523">$C943</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51538"></span>C952</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51541"></span>C955</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51542"></span>C956</td>
+<td class="instruction">LD A,$30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51544"></span>C958</td>
+<td class="instruction">JR Z,<a href="50944.html#51548">$C95C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51546"></span>C95A</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51548"></span>C95C</td>
+<td class="instruction">LD ($CF05),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51551"></span>C95F</td>
+<td class="instruction">LD HL,$CF01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51554"></span>C962</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51557"></span>C965</td>
+<td class="instruction">LD HL,$CEE8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51560"></span>C968</td>
+<td class="instruction">LD DE,$CEE3</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51563"></span>C96B</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51566"></span>C96E</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51567"></span>C96F</td>
+<td class="instruction">JR Z,<a href="50944.html#51570">$C972</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51569"></span>C971</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51570"></span>C972</td>
+<td class="instruction">LD A,$17</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51572"></span>C974</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51573"></span>C975</td>
+<td class="instruction">LD (HL),$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51575"></span>C977</td>
+<td class="instruction">LD HL,$CEDF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51578"></span>C97A</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51581"></span>C97D</td>
+<td class="instruction">LD B,$8E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51583"></span>C97F</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51586"></span>C982</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51587"></span>C983</td>
+<td class="instruction">LD DE,$4021</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51590"></span>C986</td>
+<td class="instruction">CALL <a href="45542.html">$B1E6</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html">B1E6</a> to look up UI tile string in $69C5 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51593"></span>C989</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51596"></span>C98C</td>
+<td class="instruction">LD B,$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51598"></span>C98E</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51601"></span>C991</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51602"></span>C992</td>
+<td class="instruction">LD DE,$4041</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51605"></span>C995</td>
+<td class="instruction">CALL <a href="45542.html">$B1E6</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html">B1E6</a> to look up UI tile string in $69C5 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51608"></span>C998</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51611"></span>C99B</td>
+<td class="instruction">LD B,$8F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51613"></span>C99D</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51616"></span>C9A0</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51618"></span>C9A2</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51619"></span>C9A3</td>
+<td class="instruction">LD DE,$403D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51622"></span>C9A6</td>
+<td class="instruction">CALL <a href="45542.html">$B1E6</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html">B1E6</a> to look up UI tile string in $69C5 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51625"></span>C9A9</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51628"></span>C9AC</td>
+<td class="instruction">LD B,$91</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51630"></span>C9AE</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51633"></span>C9B1</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51635"></span>C9B3</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51636"></span>C9B4</td>
+<td class="instruction">LD DE,$405D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51639"></span>C9B7</td>
+<td class="instruction">CALL <a href="45542.html">$B1E6</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45542.html">B1E6</a> to look up UI tile string in $69C5 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51642"></span>C9BA</td>
+<td class="instruction">CALL <a href="45563.html">$B1FB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45563.html">B1FB</a> to print custom-encoded string at DE (saving line start)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51645"></span>C9BD</td>
+<td class="instruction">CALL <a href="52344.html">$CC78</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52344.html">CC78</a> to assign player and enemy Grapple colours (Green/Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51648"></span>C9C0</td>
+<td class="instruction">LD A,$1A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51650"></span>C9C2</td>
+<td class="instruction">CALL <a href="46574.html">$B5EE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46574.html">B5EE</a> to display status word A in bottom-left HUD bar ("COLOUR")</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51653"></span>C9C5</td>
+<td class="instruction">CALL <a href="52857.html">$CE79</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52857.html">CE79</a> to decrement active Grapple pulse timers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51656"></span>C9C8</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51657"></span>C9C9</td>
+<td class="instruction">JR Z,<a href="50944.html#51722">$CA0A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51659"></span>C9CB</td>
+<td class="instruction">ADD A,$60</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51661"></span>C9CD</td>
+<td class="instruction">LD HL,$0300</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51664"></span>C9D0</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51665"></span>C9D1</td>
+<td class="instruction">LD A,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51667"></span>C9D3</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51668"></span>C9D4</td>
+<td class="instruction">XOR $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51670"></span>C9D6</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Write border colour / beeper bit to ULA port $FE</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51672"></span>C9D8</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51673"></span>C9D9</td>
+<td class="instruction">JR Z,<a href="50944.html#51667">$C9D3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51675"></span>C9DB</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51676"></span>C9DC</td>
+<td class="instruction">JR NZ,<a href="50944.html#51672">$C9D8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51678"></span>C9DE</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51679"></span>C9DF</td>
+<td class="instruction">JR NZ,<a href="50944.html#51672">$C9D8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51681"></span>C9E1</td>
+<td class="instruction">LD HL,$4800</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51684"></span>C9E4</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51685"></span>C9E5</td>
+<td class="instruction">JR NZ,<a href="50944.html#51684">$C9E4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51687"></span>C9E7</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51688"></span>C9E8</td>
+<td class="instruction">JR NZ,<a href="50944.html#51684">$C9E4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51690"></span>C9EA</td>
+<td class="instruction">CALL <a href="46623.html">$B61F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46623.html">B61F</a> to read active keyboard or joystick controls</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51693"></span>C9ED</td>
+<td class="instruction">LD A,(<a href="44800.html#45002">$AFCA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51696"></span>C9F0</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51697"></span>C9F1</td>
+<td class="instruction">JR NZ,<a href="50944.html#51722">$CA0A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51699"></span>C9F3</td>
+<td class="instruction">LD A,(<a href="44800.html#45005">$AFCD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51702"></span>C9F6</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51703"></span>C9F7</td>
+<td class="instruction">LD A,(<a href="44800.html#45006">$AFCE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51706"></span>C9FA</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51707"></span>C9FB</td>
+<td class="instruction">JR Z,<a href="50944.html#51653">$C9C5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51709"></span>C9FD</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51711"></span>C9FF</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51713"></span>CA01</td>
+<td class="instruction">JR C,<a href="50944.html#51716">$CA04</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51715"></span>CA03</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51716"></span>CA04</td>
+<td class="instruction">LD ($CEC8),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51719"></span>CA07</td>
+<td class="instruction">JP <a href="50944.html#51538">$C952</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51722"></span>CA0A</td>
+<td class="instruction">LD A,$99</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51724"></span>CA0C</td>
+<td class="instruction">LD ($CEDB),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51727"></span>CA0F</td>
+<td class="instruction">LD A,$0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51729"></span>CA11</td>
+<td class="instruction">LD (<a href="52914.html#52970">$CEEA</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple score / controlled nodes counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51732"></span>CA14</td>
+<td class="instruction">LD A,$1B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51734"></span>CA16</td>
+<td class="instruction">CALL <a href="46574.html">$B5EE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46574.html">B5EE</a> to display status word A in bottom-left HUD bar ("TIME")</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51737"></span>CA19</td>
+<td class="instruction">LD HL,(<a href="25004.html#25020">$61BC</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from master pointer to 184-glyph custom font ($6DF9)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51740"></span>CA1C</td>
+<td class="instruction">LD DE,$038B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51743"></span>CA1F</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51744"></span>CA20</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51745"></span>CA21</td>
+<td class="instruction">RRC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51747"></span>CA23</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51748"></span>CA24</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51749"></span>CA25</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51750"></span>CA26</td>
+<td class="instruction">RRC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51752"></span>CA28</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51753"></span>CA29</td>
+<td class="instruction">LD DE,$0007</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51756"></span>CA2C</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51757"></span>CA2D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51758"></span>CA2E</td>
+<td class="instruction">RLC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51760"></span>CA30</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51761"></span>CA31</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51762"></span>CA32</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51763"></span>CA33</td>
+<td class="instruction">RLC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51765"></span>CA35</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51766"></span>CA36</td>
+<td class="instruction">LD HL,$CECC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51769"></span>CA39</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51770"></span>CA3A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51771"></span>CA3B</td>
+<td class="instruction">AND $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51773"></span>CA3D</td>
+<td class="instruction">JR NZ,<a href="50944.html#51815">$CA67</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51775"></span>CA3F</td>
+<td class="instruction">LD A,($CEDB)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51778"></span>CA42</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51779"></span>CA43</td>
+<td class="instruction">JR Z,<a href="50944.html#51808">$CA60</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51781"></span>CA45</td>
+<td class="instruction">ADD A,$60</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51783"></span>CA47</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51784"></span>CA48</td>
+<td class="instruction">LD HL,$0301</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51787"></span>CA4B</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51789"></span>CA4D</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51790"></span>CA4E</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Write border colour / beeper bit to ULA port $FE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51792"></span>CA50</td>
+<td class="instruction">XOR $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51794"></span>CA52</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51795"></span>CA53</td>
+<td class="instruction">JR Z,<a href="50944.html#51789">$CA4D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51797"></span>CA55</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51798"></span>CA56</td>
+<td class="instruction">JR NZ,<a href="50944.html#51794">$CA52</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51800"></span>CA58</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51801"></span>CA59</td>
+<td class="instruction">JR NZ,<a href="50944.html#51794">$CA52</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51803"></span>CA5B</td>
+<td class="instruction">CALL <a href="52857.html">$CE79</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52857.html">CE79</a> to decrement active Grapple pulse timers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51806"></span>CA5E</td>
+<td class="instruction">JR <a href="50944.html#51815">$CA67</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51808"></span>CA60</td>
+<td class="instruction">LD HL,<a href="52914.html#52970">$CEEA</a></td>
+<td class="comment-1" rowspan="1">Point HL at Grapple score / controlled nodes counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51811"></span>CA63</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51812"></span>CA64</td>
+<td class="instruction">JP Z,<a href="50944.html#52001">$CB21</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51815"></span>CA67</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51818"></span>CA6A</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51820"></span>CA6C</td>
+<td class="instruction">JR Z,<a href="50944.html#51824">$CA70</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51822"></span>CA6E</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51824"></span>CA70</td>
+<td class="instruction">LD ($CEB7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51827"></span>CA73</td>
+<td class="instruction">CALL <a href="52256.html">$CC20</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52256.html">CC20</a> to configure left/right Grapple board side parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51830"></span>CA76</td>
+<td class="instruction">CALL <a href="46623.html">$B61F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46623.html">B61F</a> to read active keyboard or joystick controls</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51833"></span>CA79</td>
+<td class="instruction">LD A,($CEDB)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51836"></span>CA7C</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51837"></span>CA7D</td>
+<td class="instruction">JR Z,<a href="50944.html#51889">$CAB1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51839"></span>CA7F</td>
+<td class="instruction">LD A,($CEC5)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51842"></span>CA82</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51844"></span>CA84</td>
+<td class="instruction">JR Z,<a href="50944.html#51889">$CAB1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51846"></span>CA86</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51847"></span>CA87</td>
+<td class="instruction">LD ($CED7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active pulse row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51850"></span>CA8A</td>
+<td class="instruction">LD A,(<a href="44800.html#45005">$AFCD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51853"></span>CA8D</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51854"></span>CA8E</td>
+<td class="instruction">LD A,(<a href="44800.html#45006">$AFCE</a>)</td>
+<td class="comment-1" rowspan="1">Load A from signed vertical input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51857"></span>CA91</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51858"></span>CA92</td>
+<td class="instruction">JR Z,<a href="50944.html#51880">$CAA8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51860"></span>CA94</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51861"></span>CA95</td>
+<td class="instruction">CP $0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51863"></span>CA97</td>
+<td class="instruction">JR C,<a href="50944.html#51874">$CAA2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51865"></span>CA99</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51867"></span>CA9B</td>
+<td class="instruction">JR C,<a href="50944.html#51873">$CAA1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51869"></span>CA9D</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51871"></span>CA9F</td>
+<td class="instruction">JR <a href="50944.html#51874">$CAA2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51873"></span>CAA1</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51874"></span>CAA2</td>
+<td class="instruction">LD ($CEC5),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51877"></span>CAA5</td>
+<td class="instruction">CALL <a href="52414.html">$CCBE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52414.html">CCBE</a> to update Grapple pulse cursor position and side pointers</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51880"></span>CAA8</td>
+<td class="instruction">LD A,(<a href="44800.html#45002">$AFCA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51883"></span>CAAB</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51884"></span>CAAC</td>
+<td class="instruction">JR Z,<a href="50944.html#51889">$CAB1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51886"></span>CAAE</td>
+<td class="instruction">CALL <a href="52094.html">$CB7E</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52094.html">CB7E</a> to calculate remaining Grapple board rows (12 - row)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51889"></span>CAB1</td>
+<td class="instruction">CALL <a href="52485.html">$CD05</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52485.html">CD05</a> to animate active Grapple electrical pulse along circuit rail</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51892"></span>CAB4</td>
+<td class="instruction">LD A,(<a href="52914.html#52970">$CEEA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple score / controlled nodes counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51895"></span>CAB7</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51897"></span>CAB9</td>
+<td class="instruction">JR NZ,<a href="50944.html#51907">$CAC3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51899"></span>CABB</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51902"></span>CABE</td>
+<td class="instruction">AND $40</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51904"></span>CAC0</td>
+<td class="instruction">JP Z,<a href="50944.html#52001">$CB21</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51907"></span>CAC3</td>
+<td class="instruction">LD A,($CEC8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51910"></span>CAC6</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51911"></span>CAC7</td>
+<td class="instruction">LD ($CEB7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active side selector (1=left, 2=right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51914"></span>CACA</td>
+<td class="instruction">CALL <a href="52256.html">$CC20</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52256.html">CC20</a> to configure left/right Grapple board side parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51917"></span>CACD</td>
+<td class="instruction">LD A,($CECC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51920"></span>CAD0</td>
+<td class="instruction">AND $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51922"></span>CAD2</td>
+<td class="instruction">JR NZ,<a href="50944.html#51995">$CB1B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51924"></span>CAD4</td>
+<td class="instruction">LD A,($CEDB)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse timer array</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51927"></span>CAD7</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51928"></span>CAD8</td>
+<td class="instruction">JR Z,<a href="50944.html#51995">$CB1B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51930"></span>CADA</td>
+<td class="instruction">LD A,($CEC7)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51933"></span>CADD</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51935"></span>CADF</td>
+<td class="instruction">JR Z,<a href="50944.html#51995">$CB1B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51937"></span>CAE1</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51939"></span>CAE3</td>
+<td class="instruction">JR NZ,<a href="50944.html#51944">$CAE8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51941"></span>CAE5</td>
+<td class="instruction">CALL <a href="52061.html">$CB5D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52061.html">CB5D</a> to pick random Grapple circuit row (0-11)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51944"></span>CAE8</td>
+<td class="instruction">LD A,($CEC7)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51947"></span>CAEB</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51948"></span>CAEC</td>
+<td class="instruction">LD ($CED7),A</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active pulse row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51951"></span>CAEF</td>
+<td class="instruction">LD A,($CEC9)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51954"></span>CAF2</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51955"></span>CAF3</td>
+<td class="instruction">JR NZ,<a href="50944.html#51972">$CB04</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51957"></span>CAF5</td>
+<td class="instruction">CALL <a href="52094.html">$CB7E</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52094.html">CB7E</a> to calculate remaining Grapple board rows (12 - row)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51960"></span>CAF8</td>
+<td class="instruction">LD A,($CEC7)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51963"></span>CAFB</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51965"></span>CAFD</td>
+<td class="instruction">JR Z,<a href="50944.html#51995">$CB1B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51967"></span>CAFF</td>
+<td class="instruction">CALL <a href="52061.html">$CB5D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52061.html">CB5D</a> to pick random Grapple circuit row (0-11)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51970"></span>CB02</td>
+<td class="instruction">JR <a href="50944.html#51995">$CB1B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51972"></span>CB04</td>
+<td class="instruction">LD A,($CEEB)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple AI pulse counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51975"></span>CB07</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51976"></span>CB08</td>
+<td class="instruction">CP $0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51978"></span>CB0A</td>
+<td class="instruction">JR C,<a href="50944.html#51989">$CB15</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51980"></span>CB0C</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51982"></span>CB0E</td>
+<td class="instruction">JR C,<a href="50944.html#51988">$CB14</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51984"></span>CB10</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51986"></span>CB12</td>
+<td class="instruction">JR <a href="50944.html#51989">$CB15</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51988"></span>CB14</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="51989"></span>CB15</td>
+<td class="instruction">LD ($CEC7),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="51992"></span>CB18</td>
+<td class="instruction">CALL <a href="52414.html">$CCBE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52414.html">CCBE</a> to update Grapple pulse cursor position and side pointers</td>
+</tr>
+<tr>
+<td class="address-2"><span id="51995"></span>CB1B</td>
+<td class="instruction">CALL <a href="52485.html">$CD05</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52485.html">CD05</a> to animate active Grapple electrical pulse along circuit rail</td>
+</tr>
+<tr>
+<td class="address-1"><span id="51998"></span>CB1E</td>
+<td class="instruction">JP <a href="50944.html#51737">$CA19</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52001"></span>CB21</td>
+<td class="instruction">LD A,(<a href="44800.html#44973">$AFAD</a>)</td>
+<td class="comment-1" rowspan="1">Load A from grapple / part-selection state flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52004"></span>CB24</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52005"></span>CB25</td>
+<td class="instruction">JR NZ,<a href="50944.html#52023">$CB37</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52007"></span>CB27</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52009"></span>CB29</td>
+<td class="instruction">LD DE,$4048</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52012"></span>CB2C</td>
+<td class="instruction">CALL <a href="45669.html">$B265</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45669.html">B265</a> to print word-indexed sentence from $73B9 at DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52015"></span>CB2F</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52017"></span>CB31</td>
+<td class="instruction">CALL <a href="52893.html">$CE9D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52893.html">CE9D</a> to display Grapple phase/result banner (DEADLOCK/FAILED/COMPLETE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52020"></span>CB34</td>
+<td class="instruction">JP <a href="50944.html#50965">$C715</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52023"></span>CB37</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52025"></span>CB39</td>
+<td class="instruction">JR NC,<a href="50944.html#52048">$CB50</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52027"></span>CB3B</td>
+<td class="instruction">LD A,$9A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52029"></span>CB3D</td>
+<td class="instruction">LD DE,$4044</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52032"></span>CB40</td>
+<td class="instruction">CALL <a href="45669.html">$B265</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45669.html">B265</a> to print word-indexed sentence from $73B9 at DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52035"></span>CB43</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52037"></span>CB45</td>
+<td class="instruction">CALL <a href="52893.html">$CE9D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52893.html">CE9D</a> to display Grapple phase/result banner (DEADLOCK/FAILED/COMPLETE)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52040"></span>
+<div class="comments">
+<div class="paragraph">
+Handle Grapple outcome: victory opens component specs ($BAFB) and part scavenging ($BBAB); defeat zeros KLP 2's energy ($AF93 = 0).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52040"></span>CB48</td>
+<td class="instruction">CALL <a href="47867.html">$BAFB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47867.html">BAFB</a> to display droid component specification screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52043"></span>CB4B</td>
+<td class="instruction">CALL <a href="48043.html">$BBAB</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48043.html">BBAB</a> to run post-grapple interactive part selection ('SELECT REQUIRED PARTS')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52046"></span>CB4E</td>
+<td class="instruction">JR <a href="50944.html#52057">$CB59</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52048"></span>CB50</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52050"></span>CB52</td>
+<td class="instruction">CALL <a href="52893.html">$CE9D</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52893.html">CE9D</a> to display Grapple phase/result banner (DEADLOCK/FAILED/COMPLETE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52053"></span>CB55</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Grapple defeated: zero KLP 2 energy ($AF93 = 0) to trigger burnout</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52054"></span>CB56</td>
+<td class="instruction">LD (<a href="44800.html#44947">$AF93</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 current energy level (0-$3F)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52057"></span>CB59</td>
+<td class="instruction">CALL <a href="46731.html">$B68B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46731.html">B68B</a> to wait for all directional and fire controls to be released</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52060"></span>CB5C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50912.html">C6E0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50944">Map</a></td>
+<td class="next">
+Next: <a href="52061.html">CB5D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

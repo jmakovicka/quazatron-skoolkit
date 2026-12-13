@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at DB55</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56141.html">DB4D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56149">Map</a></td>
+<td class="next">
+Next: <a href="56179.html">DB73</a>
+</td>
+</tr>
+</table>
+<div class="description">DB55: Select random turret spark / thruster frame</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Picks a thruster/spark animation index from <a href="56179.html">DB73</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56149"></span>DB55</td>
+<td class="instruction">LD A,(<a href="44800.html#44953">$AF99</a>)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 turret sprite index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56152"></span>DB58</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56153"></span>DB59</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56154"></span>DB5A</td>
+<td class="instruction">JR NZ,<a href="56149.html#56163">$DB63</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56156"></span>DB5C</td>
+<td class="instruction">CALL <a href="46499.html">$B5A3</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46499.html">B5A3</a> to generate pseudo-random byte in A (ROM-seeded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56159"></span>DB5F</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56161"></span>DB61</td>
+<td class="instruction">JR NC,<a href="56204.html#56221">$DB9D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56163"></span>DB63</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56164"></span>DB64</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56165"></span>DB65</td>
+<td class="instruction">LD (<a href="44800.html#44953">$AF99</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 turret sprite index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56168"></span>DB68</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56170"></span>DB6A</td>
+<td class="instruction">JR Z,<a href="56185.html">$DB79</a></td>
+<td class="comment-1" rowspan="1">If zero, jump to <a href="56185.html">DB79</a> (select hover/pulse animation frame from frame counter ($AF08))</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56172"></span>DB6C</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56173"></span>DB6D</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56174"></span>DB6E</td>
+<td class="instruction">LD HL,<a href="56179.html">$DB73</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56177"></span>DB71</td>
+<td class="instruction">JR <a href="56204.html#56208">$DB90</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56141.html">DB4D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56149">Map</a></td>
+<td class="next">
+Next: <a href="56179.html">DB73</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

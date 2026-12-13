@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at D501</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54526.html">D4FE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54529">Map</a></td>
+<td class="next">
+Next: <a href="54555.html">D51B</a>
+</td>
+</tr>
+</table>
+<div class="description">D501: Plot schematic/terminal mini-tile column</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Plots A vertically stacked mini-tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54529"></span>D501</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54530"></span>D502</td>
+<td class="instruction">JR Z,<a href="54529.html#54554">$D51A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54532"></span>D504</td>
+<td class="instruction">LD (<a href="44800.html#44807">$AF07</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in vertical cliff wall stack counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54535"></span>D507</td>
+<td class="instruction">LD A,$19</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54537"></span>D509</td>
+<td class="instruction">CALL <a href="48648.html">$BE08</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48648.html">BE08</a> to plot isometric architectural half-tile sprite at current column Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54540"></span>D50C</td>
+<td class="instruction">LD HL,(<a href="44800.html#44841">$AF29</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54543"></span>D50F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54544"></span>D510</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54545"></span>D511</td>
+<td class="instruction">LD (<a href="44800.html#44841">$AF29</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54548"></span>D514</td>
+<td class="instruction">LD A,(<a href="44800.html#44807">$AF07</a>)</td>
+<td class="comment-1" rowspan="1">Load A from vertical cliff wall stack counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54551"></span>D517</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54552"></span>D518</td>
+<td class="instruction">JR NZ,<a href="54529.html#54532">$D504</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="54554"></span>D51A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54526.html">D4FE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54529">Map</a></td>
+<td class="next">
+Next: <a href="54555.html">D51B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B8FB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47275.html">B8AB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47355">Map</a></td>
+<td class="next">
+Next: <a href="47380.html">B914</a>
+</td>
+</tr>
+</table>
+<div class="description">B8FB: Draw blank framed screen with QUAZATRON logo</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Clears top 19 rows, draws the blue circuit border (<a href="47032.html">B7B8</a>), and plots the metallic QUAZATRON logo (<a href="27077.html#27552">6BA0</a>/<a href="27077.html#27567">6BAF</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47355"></span>B8FB</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47356"></span>B8FC</td>
+<td class="instruction">CALL <a href="45769.html">$B2C9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45769.html">B2C9</a> to fill top 19 viewport bitmap rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47359"></span>B8FF</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47361"></span>B901</td>
+<td class="instruction">CALL <a href="45799.html">$B2E7</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45799.html">B2E7</a> to fill top 19 viewport attribute rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47364"></span>B904</td>
+<td class="instruction">LD HL,<a href="47380.html">$B914</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47367"></span>B907</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47370"></span>B90A</td>
+<td class="instruction">LD HL,$B91B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47373"></span>B90D</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47376"></span>B910</td>
+<td class="instruction">CALL <a href="47032.html">$B7B8</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47032.html">B7B8</a> to draw outer blue circuit-board border</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47379"></span>B913</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47275.html">B8AB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47355">Map</a></td>
+<td class="next">
+Next: <a href="47380.html">B914</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

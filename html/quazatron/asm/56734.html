@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at DD9E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56204.html">DB8C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56734">Map</a></td>
+<td class="next">
+Next: <a href="56750.html">DDAE</a>
+</td>
+</tr>
+</table>
+<div class="description">DD9E: Multiply glyph code L by 8 and add font base ($6DF9)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Computes bitmap address in <a href="28153.html">6DF9</a> for a mini-font glyph stamped onto an enemy droid.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56734"></span>DD9E</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56736"></span>DDA0</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56737"></span>DDA1</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56738"></span>DDA2</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56739"></span>DDA3</td>
+<td class="instruction">LD BC,(<a href="25004.html#25020">$61BC</a>)</td>
+<td class="comment-1" rowspan="1">Load BC from master pointer to 184-glyph custom font ($6DF9)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56743"></span>DDA7</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56744"></span>DDA8</td>
+<td class="instruction">LD BC,$0008</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56747"></span>DDAB</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56749"></span>DDAD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56204.html">DB8C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56734">Map</a></td>
+<td class="next">
+Next: <a href="56750.html">DDAE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B616</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46601.html">B609</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46614">Map</a></td>
+<td class="next">
+Next: <a href="46623.html">B61F</a>
+</td>
+</tr>
+</table>
+<div class="description">B616: Refresh current HUD control mode label</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Displays 'MOBILE', 'WEAPON', or 'GRAPPLE' in the HUD bar based on <a href="44800.html#44813">AF0D</a> (0-2).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46614"></span>B616</td>
+<td class="instruction">LD A,(<a href="44800.html#44813">$AF0D</a>)</td>
+<td class="comment-1" rowspan="1">Load A from active HUD control mode (0=MOBILE, 1=WEAPON, 2=GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46617"></span>B619</td>
+<td class="instruction">ADD A,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46619"></span>B61B</td>
+<td class="instruction">CALL <a href="46574.html">$B5EE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46574.html">B5EE</a> to display status word A in bottom-left HUD bar</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46622"></span>B61E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46601.html">B609</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46614">Map</a></td>
+<td class="next">
+Next: <a href="46623.html">B61F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

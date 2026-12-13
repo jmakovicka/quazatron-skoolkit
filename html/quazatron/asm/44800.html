@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Game status buffer entry at AF00</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42180.html">A4C4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44800">Map</a></td>
+<td class="next">
+Next: <a href="45007.html">AFCF</a>
+</td>
+</tr>
+</table>
+<div class="description">AF00: Game state variables and viewport parameters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Individually addressed core game variables covering level/city state, sprite blitter coordinates, viewport scrolling, active entity physics, KLP 2 installed components (<a href="44800.html#44935">AF87</a>-<a href="44800.html#44938">AF8A</a>), KLP 2 energy (<a href="44800.html#44947">AF93</a>, <a href="44800.html#44969">AFA9</a>, <a href="44800.html#44970">AFAA</a>), and control input flags.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44800"></span>AF00</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">screen-flash / weapon-hit effect flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44801"></span>AF01</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">general scratch pointer (terminal/map tables)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44803"></span>AF03</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">sprite decode loop counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44804"></span>AF04</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">remaining vertical strip count in sprite blitter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44805"></span>AF05</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">clipped remaining strip rows in sprite blitter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44806"></span>AF06</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">general loop / height counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44807"></span>AF07</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">vertical cliff wall stack counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44808"></span>AF08</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">global frame / animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44809"></span>AF09</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active dirty-rectangle / entity counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44810"></span>AF0A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">vertical clip skip offset in dirty-rect blitter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44811"></span>AF0B</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">current city level (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44812"></span>AF0C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">current city index (0=Quazatron .. 7=IBMOS)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44813"></span>AF0D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active HUD control mode (0=MOBILE, 1=WEAPON, 2=GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44814"></span>AF0E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">sprite blitter base X pixel offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44815"></span>AF0F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">sprite blitter base X high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44816"></span>AF10</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">sprite blitter base Y pixel offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44818"></span>AF12</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">offscreen target buffer address (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44820"></span>AF14</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">blitter destination screen column (0-31)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44821"></span>AF15</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">blitter destination pixel Y (0-151)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44822"></span>AF16</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">sprite vertical clip limit (height - 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44823"></span>AF17</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">sprite/buffer height in pixel rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44824"></span>AF18</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current pointer into $A2D1 dirty-rect queue (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44826"></span>AF1A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">remaining dirty rectangles to blit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44827"></span>AF1B</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">blitter horizontal byte column (0-4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44828"></span>AF1C</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">viewport camera origin X (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44829"></span>AF1D</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">viewport camera origin Y (half-tiles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44830"></span>AF1E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 level spawn camera X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44831"></span>AF1F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 level spawn camera Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44832"></span>AF20</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 level spawn world X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44833"></span>AF21</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 level spawn world Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44834"></span>AF22</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active lift shaft index (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44835"></span>AF23</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">pointer to active lift entry in $6C88 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44837"></span>AF25</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">projected isometric screen X offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44839"></span>AF27</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">projected isometric screen Y offset (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44841"></span>AF29</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current isometric column vertical Y cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44843"></span>AF2B</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active viewport scroll / burnout state code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44844"></span>AF2C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">remaining isometric scroll steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44845"></span>AF2D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">single-column vs full-viewport render mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44846"></span>AF2E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">viewport bottom Y pixel clip boundary</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44847"></span>AF2F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">viewport render height parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44848"></span>AF30</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">viewport starting screen column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44849"></span>AF31</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">viewport starting pixel Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44850"></span>AF32</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">viewport column start X offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44851"></span>AF33</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">viewport column start Y offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44852"></span>AF34</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">scroll step camera delta X</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44853"></span>AF35</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">scroll step camera delta Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44854"></span>AF36</td>
+<td class="instruction">DEFB $00,$20,$B0,$98,$00,$00,$03,$FF,$00,$00,$07,$01,$B0,$98,$1E,$00</td>
+<td class="comment-1" rowspan="4">full/scroll viewport parameter template table ($AF36-$AF67)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44870"></span>AF46</td>
+<td class="instruction">DEFB $21,$1D,$02,$02,$07,$01,$B0,$98,$00,$00,$03,$FF,$FE,$FE,$08,$20</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44886"></span>AF56</td>
+<td class="instruction">DEFB $20,$08,$00,$90,$DF,$23,$FE,$02,$08,$20,$20,$08,$00,$00,$03,$FF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44902"></span>AF66</td>
+<td class="instruction">DEFB $02,$FE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44904"></span>AF68</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">grapple / mode-switch latch flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44905"></span>AF69</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">column clipped below viewport flag ($FF = stop column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44906"></span>AF6A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">column base isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44907"></span>AF6B</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">column base isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44908"></span>AF6C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">current diagonal scan isometric X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44909"></span>AF6D</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current diagonal scan isometric Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44911"></span>AF6F</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current entity record pointer in $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44913"></span>AF71</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">saved entity record pointer in $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44917"></span>AF75</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">entity render flag / droid class scratch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44918"></span>AF76</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity type ID ($7F=KLP 2, 1-32=enemy droid, &gt;=$30=projectile)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44919"></span>AF77</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44920"></span>AF78</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44921"></span>AF79</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44922"></span>AF7A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity ramp/knockback state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44923"></span>AF7B</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44924"></span>AF7C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44925"></span>AF7D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity animation timer (hi) / frame index (lo)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44926"></span>AF7E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity facing / animation speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44927"></span>AF7F</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">active entity sprite table pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44929"></span>AF81</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active entity animation frame count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44930"></span>AF82</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">inspected/defeated droid Drive component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44931"></span>AF83</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">inspected/defeated droid Chassis/Weapon byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44932"></span>AF84</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">inspected/defeated droid Power component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44933"></span>AF85</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">inspected/defeated droid Device component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44934"></span>AF86</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 weapon firing cooldown counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44935"></span>AF87</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 installed Drive byte (hi nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44936"></span>AF88</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44937"></span>AF89</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 installed Power byte (hi nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44938"></span>AF8A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 installed Device byte (lo nibble = tier 0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44939"></span>AF8B</td>
+<td class="instruction">DEFB $7F</td>
+<td class="comment-1" rowspan="1">KLP 2 entity type marker ($7F)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44940"></span>AF8C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 world X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44941"></span>AF8D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 world Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44942"></span>AF8E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 world elevation Z</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44943"></span>AF8F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 X velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44944"></span>AF90</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 Y velocity</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44945"></span>AF91</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">KLP 2 facing / movement state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44947"></span>AF93</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 current energy level (0-$3F)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44948"></span>AF94</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 screen X coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44949"></span>AF95</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 screen Y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44950"></span>AF96</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">map tile byte currently beneath KLP 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44951"></span>AF97</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 turret animation flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44952"></span>AF98</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 weapon recoil / turret state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44953"></span>AF99</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 turret sprite index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44954"></span>AF9A</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">KLP 2 chassis sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44956"></span>AF9C</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">KLP 2 turret overlay sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44958"></span>AF9E</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">KLP 2 thruster/antenna sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44960"></span>AFA0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">KLP 2 auxiliary sprite pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44962"></span>AFA2</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 current facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44963"></span>AFA3</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 target facing direction (0-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44964"></span>AFA4</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">KLP 2 visual turn/angle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44965"></span>AFA5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 movement/collision status flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44966"></span>AFA6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 movement speed (3-6, calculated by $BA84)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44967"></span>AFA7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">fire-held / grapple-engaged flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44968"></span>AFA8</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active weapon/disruptor timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44969"></span>AFA9</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 maximum energy capacity (decays if overloaded)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44970"></span>AFAA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 passive energy drain rate (1-6, calculated by $BA84)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44971"></span>AFAB</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">terminal selected menu option</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44972"></span>AFAC</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">terminal/map loop index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44973"></span>AFAD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">grapple / part-selection state flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44974"></span>AFAE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">current isometric tile effective height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44975"></span>AFAF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">previous tile height along isometric column ($FF=void)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44976"></span>AFB0</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">current tile elevation * 8 (pixels)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44977"></span>AFB1</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">current tile feature type (0-6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44978"></span>AFB2</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">pointer to sampled map tile byte (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44980"></span>AFB4</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">pointer to active 256-byte level map ($61C5 + lvl*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44982"></span>AFB6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">8-byte Z-sorted sprite staging record (depth key at $AFB6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44983"></span>AFB7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">physics collision result flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44984"></span>AFB8</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">projected sprite screen X (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44986"></span>AFBA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">projected sprite screen Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44987"></span>AFBB</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">staged entity sprite bitmap pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44989"></span>AFBD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">staged entity droid class ID</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44990"></span>AFBE</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Z-sort insertion scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44992"></span>AFC0</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current tail pointer of $A320 Z-sorted render list (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44994"></span>AFC2</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">active sprite pointer table ($9603 tiles or $A403 sprites)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44996"></span>AFC4</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">selected input device (1=Keys, 2=Cursor, 3=Sinclair, 4=Kempston)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44997"></span>AFC5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">previous-frame fire button state (for edge detection)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44998"></span>AFC6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">raw input state: Up/Left/Right/Down/Fire ($AFC6-$AFCA)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="44999"></span>AFC7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">raw input state: Down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45000"></span>AFC8</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">raw input state: Left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45001"></span>AFC9</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">raw input state: Right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45002"></span>AFCA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45003"></span>AFCB</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">pointer to active input device scan table (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45005"></span>AFCD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">signed horizontal input delta (-1, 0, +1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45006"></span>AFCE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">signed vertical input delta (-1, 0, +1)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42180.html">A4C4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44800">Map</a></td>
+<td class="next">
+Next: <a href="45007.html">AFCF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

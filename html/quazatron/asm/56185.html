@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at DB79</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56179.html">DB73</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56185">Map</a></td>
+<td class="next">
+Next: <a href="56200.html">DB88</a>
+</td>
+</tr>
+</table>
+<div class="description">DB79: Select pulse / hover animation frame</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Picks a hover/pulse frame index from <a href="56200.html">DB88</a> using <a href="44800.html#44808">AF08</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56185"></span>DB79</td>
+<td class="instruction">LD A,(<a href="44800.html#44808">$AF08</a>)</td>
+<td class="comment-1" rowspan="1">Load A from global frame / animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56188"></span>DB7C</td>
+<td class="instruction">AND $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56190"></span>DB7E</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56191"></span>DB7F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56192"></span>DB80</td>
+<td class="instruction">LD (<a href="44800.html#44953">$AF99</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 turret sprite index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56195"></span>DB83</td>
+<td class="instruction">LD HL,<a href="56200.html">$DB88</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56198"></span>DB86</td>
+<td class="instruction">JR <a href="56204.html#56208">$DB90</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56179.html">DB73</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56185">Map</a></td>
+<td class="next">
+Next: <a href="56200.html">DB88</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

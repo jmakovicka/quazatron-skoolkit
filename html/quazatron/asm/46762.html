@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B6AA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46731.html">B68B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46762">Map</a></td>
+<td class="next">
+Next: <a href="46824.html">B6E8</a>
+</td>
+</tr>
+</table>
+<div class="description">B6AA: Poll controls and handle Pause ('H') key</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Calls <a href="46623.html">B61F</a> and checks key 'H' to toggle in-game pause ('PAUSED').
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46762"></span>B6AA</td>
+<td class="instruction">CALL <a href="46623.html">$B61F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46623.html">B61F</a> to read active keyboard or joystick controls</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46765"></span>B6AD</td>
+<td class="instruction">LD A,(<a href="46824.html">$B6E8</a>)</td>
+<td class="comment-1" rowspan="1">Load A from Pause ('H') key debounce flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46768"></span>B6B0</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46769"></span>B6B1</td>
+<td class="instruction">LD BC,$DFFE</td>
+<td class="comment-1" rowspan="1">Select I/O port $DFFE (keys P, O, I, U, Y)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46772"></span>B6B4</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read keys P, O, I, U, Y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46774"></span>B6B6</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46775"></span>B6B7</td>
+<td class="instruction">OR $FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46777"></span>B6B9</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46778"></span>B6BA</td>
+<td class="instruction">OR D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46779"></span>B6BB</td>
+<td class="instruction">JR Z,<a href="46762.html#46823">$B6E7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46781"></span>B6BD</td>
+<td class="instruction">LD A,(<a href="44800.html#45002">$AFCA</a>)</td>
+<td class="comment-1" rowspan="1">Load A from edge-triggered Fire button flag (1 = pressed this frame)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46784"></span>B6C0</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46785"></span>B6C1</td>
+<td class="instruction">JR NZ,<a href="46762.html#46813">$B6DD</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46787"></span>B6C3</td>
+<td class="instruction">LD HL,<a href="46824.html">$B6E8</a></td>
+<td class="comment-1" rowspan="1">Point HL at Pause ('H') key debounce flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46790"></span>B6C6</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46792"></span>B6C8</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46793"></span>B6C9</td>
+<td class="instruction">JR Z,<a href="46762.html#46801">$B6D1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46795"></span>B6CB</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46796"></span>B6CC</td>
+<td class="instruction">LD A,$2B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46798"></span>B6CE</td>
+<td class="instruction">CALL <a href="46574.html">$B5EE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46574.html">B5EE</a> to display status word A in bottom-left HUD bar ("PAUSED")</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46801"></span>B6D1</td>
+<td class="instruction">LD HL,$4000</td>
+<td class="comment-1" rowspan="1">Point HL at top of Spectrum display file ($4000)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46804"></span>B6D4</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46805"></span>B6D5</td>
+<td class="instruction">JR NZ,<a href="46762.html#46804">$B6D4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46807"></span>B6D7</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46808"></span>B6D8</td>
+<td class="instruction">JR NZ,<a href="46762.html#46804">$B6D4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46810"></span>B6DA</td>
+<td class="instruction">JP <a href="46762.html#46762">$B6AA</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46813"></span>B6DD</td>
+<td class="instruction">CALL <a href="46731.html">$B68B</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46731.html">B68B</a> to wait for all directional and fire controls to be released</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46816"></span>B6E0</td>
+<td class="instruction">CALL <a href="46614.html">$B616</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46614.html">B616</a> to refresh active HUD control mode label (MOBILE/WEAPON/GRAPPLE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46819"></span>B6E3</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46820"></span>B6E4</td>
+<td class="instruction">LD (<a href="46824.html">$B6E8</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in Pause ('H') key debounce flag</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46823"></span>B6E7</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46731.html">B68B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46762">Map</a></td>
+<td class="next">
+Next: <a href="46824.html">B6E8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

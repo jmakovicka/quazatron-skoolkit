@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at B5EE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46571.html">B5EB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46574">Map</a></td>
+<td class="next">
+Next: <a href="46601.html">B609</a>
+</td>
+</tr>
+</table>
+<div class="description">B5EE: Display status text in bottom-left HUD bar</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Displays dictionary word A inside the left yellow status box of the bottom HUD panel (50A2), switching to flashing red/white (9F) for 'DAMAGED' (22).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Dictionary word index (1-based)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="46574"></span>B5EE</td>
+<td class="instruction">LD ($B60C),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46577"></span>B5F1</td>
+<td class="instruction">CP $22</td>
+<td class="comment-1" rowspan="1">Use flashing red/white ($9F) for DAMAGED ($22), else bright yellow ($70)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46579"></span>B5F3</td>
+<td class="instruction">LD A,$70</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46581"></span>B5F5</td>
+<td class="instruction">JR NZ,<a href="46574.html#46585">$B5F9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46583"></span>B5F7</td>
+<td class="instruction">LD A,$9F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="46585"></span>B5F9</td>
+<td class="instruction">LD HL,$B610</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46588"></span>B5FC</td>
+<td class="instruction">LD ($B614),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46591"></span>B5FF</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46594"></span>B602</td>
+<td class="instruction">LD HL,<a href="46601.html">$B609</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46597"></span>B605</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46600"></span>B608</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46571.html">B5EB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46574">Map</a></td>
+<td class="next">
+Next: <a href="46601.html">B609</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

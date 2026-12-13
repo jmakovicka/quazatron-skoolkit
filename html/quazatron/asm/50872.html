@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at C6B8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50487.html">C537</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50872">Map</a></td>
+<td class="next">
+Next: <a href="50912.html">C6E0</a>
+</td>
+</tr>
+</table>
+<div class="description">C6B8: Read level map tile byte at world coordinates (D, E)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Samples <a href="44800.html#44980">AFB4</a> at (D, E), splitting elevation into <a href="44800.html#44976">AFB0</a> and feature into <a href="44800.html#44977">AFB1</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">World Y coordinate</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">World X coordinate</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="50872"></span>C6B8</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50873"></span>C6B9</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50874"></span>C6BA</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50875"></span>C6BB</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50876"></span>C6BC</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50877"></span>C6BD</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50879"></span>C6BF</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50880"></span>C6C0</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50881"></span>C6C1</td>
+<td class="instruction">AND $F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50883"></span>C6C3</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50884"></span>C6C4</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50885"></span>C6C5</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50887"></span>C6C7</td>
+<td class="instruction">LD HL,(<a href="44800.html#44980">$AFB4</a>)</td>
+<td class="comment-1" rowspan="1">Load HL from pointer to active 256-byte level map ($61C5 + lvl*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50890"></span>C6CA</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50891"></span>C6CB</td>
+<td class="instruction">LD (<a href="44800.html#44978">$AFB2</a>),HL</td>
+<td class="comment-1" rowspan="1">Store HL in pointer to sampled map tile byte (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50894"></span>C6CE</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50895"></span>C6CF</td>
+<td class="instruction">LD (<a href="50912.html">$C6E0</a>),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50898"></span>C6D2</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50899"></span>C6D3</td>
+<td class="instruction">AND $78</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50901"></span>C6D5</td>
+<td class="instruction">LD (<a href="44800.html#44976">$AFB0</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current tile elevation * 8 (pixels)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50904"></span>C6D8</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50905"></span>C6D9</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50906"></span>C6DA</td>
+<td class="instruction">AND $0F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="50908"></span>C6DC</td>
+<td class="instruction">LD (<a href="44800.html#44977">$AFB1</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in current tile feature type (0-6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="50911"></span>C6DF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50487.html">C537</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50872">Map</a></td>
+<td class="next">
+Next: <a href="50912.html">C6E0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

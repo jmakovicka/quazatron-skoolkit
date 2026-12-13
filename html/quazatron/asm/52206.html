@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CBEE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52190.html">CBDE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52206">Map</a></td>
+<td class="next">
+Next: <a href="52256.html">CC20</a>
+</td>
+</tr>
+</table>
+<div class="description">CBEE: Evaluate Grapple circuit signal propagation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Traces active electrical pulses across Grapple circuit rails and gates.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52206"></span>CBEE</td>
+<td class="instruction">LD ($CED9),HL</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple signal propagation pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52209"></span>CBF1</td>
+<td class="instruction">LD HL,($CEBC)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple screen pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52212"></span>CBF4</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52213"></span>CBF5</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52214"></span>CBF6</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52215"></span>CBF7</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52216"></span>CBF8</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52217"></span>CBF9</td>
+<td class="instruction">LD HL,(<a href="52914.html#52938">$CECA</a>)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52220"></span>CBFC</td>
+<td class="instruction">LD A,($CEB9)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple pulse animation counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52223"></span>CBFF</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52224"></span>CC00</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52226"></span>CC02</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52227"></span>CC03</td>
+<td class="instruction">JR Z,<a href="52206.html#52233">$CC09</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52229"></span>CC05</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52230"></span>CC06</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52231"></span>CC07</td>
+<td class="instruction">DJNZ <a href="52206.html#52230">$CC06</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52233"></span>CC09</td>
+<td class="instruction">LD A,($CEB8)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52236"></span>CC0C</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52237"></span>CC0D</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52239"></span>CC0F</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52240"></span>CC10</td>
+<td class="instruction">JR Z,<a href="52206.html#52248">$CC18</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52242"></span>CC12</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52243"></span>CC13</td>
+<td class="instruction">CALL <a href="45168.html">$B070</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45168.html">B070</a> to advance screen address HL down one character row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52246"></span>CC16</td>
+<td class="instruction">DJNZ <a href="52206.html#52243">$CC13</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="52248"></span>CC18</td>
+<td class="instruction">LD ($CEBE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52251"></span>CC1B</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52252"></span>CC1C</td>
+<td class="instruction">LD HL,($CED9)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple signal propagation pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52255"></span>CC1F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52190.html">CBDE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52206">Map</a></td>
+<td class="next">
+Next: <a href="52256.html">CC20</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

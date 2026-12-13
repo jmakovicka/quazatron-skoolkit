@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Game status buffer entry at B005</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45007.html">AFCF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45061">Map</a></td>
+<td class="next">
+Next: <a href="45168.html">B070</a>
+</td>
+</tr>
+</table>
+<div class="description">B005: General runtime variables, level palettes, score and sound flags</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Individually addressed runtime variables: wall texture style (<a href="45061.html#45064">B008</a>), 8 level colour palettes (<a href="45061.html#45076">B014</a>), column attribute table (<a href="45061.html#45092">B024</a>), BCD score (<a href="45061.html#45136">B050</a>), pending bonus points (<a href="45061.html#45146">B05A</a>), and SFX request/active channel (<a href="45061.html#45152">B060</a>, <a href="45061.html#45157">B065</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45061"></span>B005</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-1" rowspan="1">active weapon/device HUD indicator selector</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45064"></span>B008</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active level isometric wall texture base (2, 10, 18 or 26)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45065"></span>B009</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">sprite save-buffer allocation pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45067"></span>B00B</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-1" rowspan="1">sprite table entry lookup scratch pointer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45070"></span>B00E</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current display file address in text printer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45072"></span>B010</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current string byte pointer in text printer (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45074"></span>B012</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current tail pointer of active entity table $A000 (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45076"></span>B014</td>
+<td class="instruction">DEFB $71,$70</td>
+<td class="comment-1" rowspan="8">8 level colour attribute pairs (void attr, playfield attr)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45078"></span>B016</td>
+<td class="instruction">DEFB $69,$68</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45080"></span>B018</td>
+<td class="instruction">DEFB $61,$60</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45082"></span>B01A</td>
+<td class="instruction">DEFB $79,$78</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45084"></span>B01C</td>
+<td class="instruction">DEFB $29,$28</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45086"></span>B01E</td>
+<td class="instruction">DEFB $21,$20</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45088"></span>B020</td>
+<td class="instruction">DEFB $31,$30</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45090"></span>B022</td>
+<td class="instruction">DEFB $39,$38</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45092"></span>B024</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="2">32-column terrain/void vertical attribute boundary buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45108"></span>B034</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45124"></span>B044</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active level void/border attribute byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45125"></span>B045</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">active level playfield attribute byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45126"></span>B046</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">screen attribute blit pointer scratch (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45128"></span>B048</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">column attribute boundary temp value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45129"></span>B049</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">saved attribute byte under lift schematic cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45130"></span>B04A</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">attribute address of flashing lift schematic cursor (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45132"></span>B04C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">level number saved before entering lift schematic</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45133"></span>B04D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">remaining word count in sentence printer ($B265)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45134"></span>B04E</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current token pointer in sentence printer ($B265)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45136"></span>B050</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">current score (3-byte packed BCD, 6 digits)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45138"></span>B052</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">current score least-significant BCD byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45139"></span>B053</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">length byte (6) of unpacked HUD score string</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45140"></span>B054</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">6-digit unpacked HUD score characters ($B054-$B059)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45146"></span>B05A</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">pending bonus points waiting to tick into score (16-bit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45148"></span>B05C</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">enemy AI / combat tick counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45150"></span>B05E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">KLP 2 mode-switch / fire debounce counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45151"></span>B05F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">HUD mode-toggle key debounce flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45152"></span>B060</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">requested sound effect ID (1-17, played by IM2 $BD2D)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45153"></span>B061</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">energy recharger / passive power drain tick accumulator</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45154"></span>B062</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">length byte (2) of HUD target enemy droid code string</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45155"></span>B063</td>
+<td class="instruction">DEFB $25</td>
+<td class="comment-1" rowspan="1">HUD target enemy droid code character 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45156"></span>B064</td>
+<td class="instruction">DEFB $25</td>
+<td class="comment-1" rowspan="1">HUD target enemy droid code character 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45157"></span>B065</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">currently playing sound effect ID (0 = silent)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45007.html">AFCF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45061">Map</a></td>
+<td class="next">
+Next: <a href="45168.html">B070</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

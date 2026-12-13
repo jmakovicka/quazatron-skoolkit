@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at BAFB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47852.html">BAEC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47867">Map</a></td>
+<td class="next">
+Next: <a href="47967.html">BB5F</a>
+</td>
+</tr>
+</table>
+<div class="description">BAFB: Display droid component specification screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Lists all five installed component names (DRIVE, POWER, WEAPON, CHASSIS, DEVICES) for <a href="44800.html#44930">AF82</a>-<a href="44800.html#44933">AF85</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47867"></span>BAFB</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47868"></span>BAFC</td>
+<td class="instruction">CALL <a href="45769.html">$B2C9</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45769.html">B2C9</a> to fill top 19 viewport bitmap rows with A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47871"></span>BAFF</td>
+<td class="instruction">CALL <a href="47032.html">$B7B8</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47032.html">B7B8</a> to draw outer blue circuit-board border</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47874"></span>BB02</td>
+<td class="instruction">LD HL,<a href="47989.html">$BB75</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47877"></span>BB05</td>
+<td class="instruction">CALL <a href="46524.html">$B5BC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46524.html">B5BC</a> to paint attribute rectangles from list at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47880"></span>BB08</td>
+<td class="instruction">LD DE,$4363</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47883"></span>BB0B</td>
+<td class="instruction">CALL <a href="47568.html">$B9D0</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47568.html">B9D0</a> to print full droid designation and class name at DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47886"></span>BB0E</td>
+<td class="instruction">LD A,(<a href="44800.html#44932">$AF84</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Power component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47889"></span>BB11</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47890"></span>BB12</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47892"></span>BB14</td>
+<td class="instruction">ADD A,$3B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47894"></span>BB16</td>
+<td class="instruction">LD ($BB89),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47897"></span>BB19</td>
+<td class="instruction">LD A,(<a href="44800.html#44930">$AF82</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Drive component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47900"></span>BB1C</td>
+<td class="instruction">CALL <a href="47982.html">$BB6E</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47982.html">BB6E</a> to shift high nibble of A into low nibble</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47903"></span>BB1F</td>
+<td class="instruction">CALL <a href="47967.html">$BB5F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47967.html">BB5F</a> to look up component encyclopedia sentence ID in $6D59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47906"></span>BB22</td>
+<td class="instruction">LD ($BB8F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47909"></span>BB25</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47910"></span>BB26</td>
+<td class="instruction">CALL <a href="47982.html">$BB6E</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47982.html">BB6E</a> to shift high nibble of A into low nibble</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47913"></span>BB29</td>
+<td class="instruction">ADD A,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47915"></span>BB2B</td>
+<td class="instruction">CALL <a href="47967.html">$BB5F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47967.html">BB5F</a> to look up component encyclopedia sentence ID in $6D59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47918"></span>BB2E</td>
+<td class="instruction">LD (<a href="47989.html#48021">$BB95</a>),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47921"></span>BB31</td>
+<td class="instruction">LD A,(<a href="44800.html#44931">$AF83</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Chassis/Weapon byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47924"></span>BB34</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47925"></span>BB35</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47927"></span>BB37</td>
+<td class="instruction">ADD A,$18</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47929"></span>BB39</td>
+<td class="instruction">CALL <a href="47967.html">$BB5F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47967.html">BB5F</a> to look up component encyclopedia sentence ID in $6D59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47932"></span>BB3C</td>
+<td class="instruction">LD ($BB9B),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47935"></span>BB3F</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47936"></span>BB40</td>
+<td class="instruction">CALL <a href="47982.html">$BB6E</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47982.html">BB6E</a> to shift high nibble of A into low nibble</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47939"></span>BB43</td>
+<td class="instruction">ADD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47941"></span>BB45</td>
+<td class="instruction">CALL <a href="47967.html">$BB5F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47967.html">BB5F</a> to look up component encyclopedia sentence ID in $6D59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47944"></span>BB48</td>
+<td class="instruction">LD ($BBA1),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47947"></span>BB4B</td>
+<td class="instruction">LD A,(<a href="44800.html#44933">$AF85</a>)</td>
+<td class="comment-1" rowspan="1">Load A from inspected/defeated droid Device component byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47950"></span>BB4E</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47952"></span>BB50</td>
+<td class="instruction">ADD A,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47954"></span>BB52</td>
+<td class="instruction">CALL <a href="47967.html">$BB5F</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47967.html">BB5F</a> to look up component encyclopedia sentence ID in $6D59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47957"></span>BB55</td>
+<td class="instruction">LD ($BBA7),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47960"></span>BB58</td>
+<td class="instruction">LD HL,$BB80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47963"></span>BB5B</td>
+<td class="instruction">CALL <a href="45719.html">$B297</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45719.html">B297</a> to batch-print list of positioned strings/sentences at HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47966"></span>BB5E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47852.html">BAEC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47867">Map</a></td>
+<td class="next">
+Next: <a href="47967.html">BB5F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

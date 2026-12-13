@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at CBD2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52094.html">CB7E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52178">Map</a></td>
+<td class="next">
+Next: <a href="52190.html">CBDE</a>
+</td>
+</tr>
+</table>
+<div class="description">CBD2: Look up and print Grapple node graphic glyph</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Maps a Grapple element index via CF07 and plots it with <a href="52190.html">CBDE</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="52178"></span>CBD2</td>
+<td class="instruction">LD HL,$CF07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52181"></span>CBD5</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52182"></span>CBD6</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52184"></span>CBD8</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52185"></span>CBD9</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="52186"></span>CBDA</td>
+<td class="instruction">CALL <a href="52190.html">$CBDE</a></td>
+<td class="comment-1" rowspan="1">Call <a href="52190.html">CBDE</a> to plot single Grapple tile glyph A at screen address DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="52189"></span>CBDD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52094.html">CB7E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52178">Map</a></td>
+<td class="next">
+Next: <a href="52190.html">CBDE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

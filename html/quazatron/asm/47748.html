@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Routine at BA84</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47712.html">BA60</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47748">Map</a></td>
+<td class="next">
+Next: <a href="47852.html">BAEC</a>
+</td>
+</tr>
+</table>
+<div class="description">BA84: Recalculate KLP 2 speed and power drain from installed components</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sums thrust/weight and power deltas across KLP 2's 5 component slots (<a href="44800.html#44935">AF87</a>-<a href="44800.html#44938">AF8A</a>) from <a href="27993.html">6D59</a> and clamps speed (<a href="44800.html#44966">AFA6</a>) and power drain (<a href="44800.html#44970">AFAA</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47748"></span>
+<div class="comments">
+<div class="paragraph">
+Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis, and Device slots using $6D59.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="47748"></span>BA84</td>
+<td class="instruction">LD DE,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47751"></span>BA87</td>
+<td class="instruction">LD A,(<a href="44800.html#44935">$AF87</a>)</td>
+<td class="comment-1" rowspan="1">Extract Drive tier (bits 4-6 of $AF87) and add stats from $6D59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47754"></span>BA8A</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47755"></span>BA8B</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47756"></span>BA8C</td>
+<td class="instruction">AND $1C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47758"></span>BA8E</td>
+<td class="instruction">CALL <a href="47852.html">$BAEC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47852.html">BAEC</a> to accumulate component thrust/power deltas from $6D59 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47761"></span>BA91</td>
+<td class="instruction">LD A,(<a href="44800.html#44937">$AF89</a>)</td>
+<td class="comment-1" rowspan="1">Extract Power tier (bits 4-6 of $AF89) and add stats from $6D79</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47764"></span>BA94</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47765"></span>BA95</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47766"></span>BA96</td>
+<td class="instruction">AND $1C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47768"></span>BA98</td>
+<td class="instruction">ADD A,$20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47770"></span>BA9A</td>
+<td class="instruction">CALL <a href="47852.html">$BAEC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47852.html">BAEC</a> to accumulate component thrust/power deltas from $6D59 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47773"></span>BA9D</td>
+<td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
+<td class="comment-1" rowspan="1">Extract Weapon tier (bits 0-2 of $AF88) and add stats from $6DB9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47776"></span>BAA0</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47778"></span>BAA2</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47779"></span>BAA3</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47780"></span>BAA4</td>
+<td class="instruction">ADD A,$60</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47782"></span>BAA6</td>
+<td class="instruction">CALL <a href="47852.html">$BAEC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47852.html">BAEC</a> to accumulate component thrust/power deltas from $6D59 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47785"></span>BAA9</td>
+<td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
+<td class="comment-1" rowspan="1">Extract Chassis tier (bits 4-6 of $AF88) and add stats from $6D99</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47788"></span>BAAC</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47789"></span>BAAD</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47790"></span>BAAE</td>
+<td class="instruction">AND $1C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47792"></span>BAB0</td>
+<td class="instruction">ADD A,$40</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47794"></span>BAB2</td>
+<td class="instruction">CALL <a href="47852.html">$BAEC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47852.html">BAEC</a> to accumulate component thrust/power deltas from $6D59 table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47797"></span>BAB5</td>
+<td class="instruction">LD A,(<a href="44800.html#44938">$AF8A</a>)</td>
+<td class="comment-1" rowspan="1">Extract Device tier (bits 0-2 of $AF8A) and add stats from $6DD9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47800"></span>BAB8</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47802"></span>BABA</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47803"></span>BABB</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47804"></span>BABC</td>
+<td class="instruction">ADD A,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47806"></span>BABE</td>
+<td class="instruction">CALL <a href="47852.html">$BAEC</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47852.html">BAEC</a> to accumulate component thrust/power deltas from $6D59 table</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47809"></span>
+<div class="comments">
+<div class="paragraph">
+Clamp net power drain into 1-6 ($AFAA) and net movement speed into 3-6 ($AFA6).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47809"></span>BAC1</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47810"></span>BAC2</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47812"></span>BAC4</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47814"></span>BAC6</td>
+<td class="instruction">JR NC,<a href="47748.html#47824">$BAD0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47816"></span>BAC8</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47818"></span>BACA</td>
+<td class="instruction">JR C,<a href="47748.html#47826">$BAD2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47820"></span>BACC</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47822"></span>BACE</td>
+<td class="instruction">JR <a href="47748.html#47826">$BAD2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47824"></span>BAD0</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47826"></span>BAD2</td>
+<td class="instruction">LD (<a href="44800.html#44970">$AFAA</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 passive energy drain rate (1-6, calculated by $BA84)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47829"></span>BAD5</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47830"></span>BAD6</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47832"></span>BAD8</td>
+<td class="instruction">JR NC,<a href="47748.html#47846">$BAE6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47834"></span>BADA</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47836"></span>BADC</td>
+<td class="instruction">JR C,<a href="47748.html#47846">$BAE6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47838"></span>BADE</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47840"></span>BAE0</td>
+<td class="instruction">JR C,<a href="47748.html#47848">$BAE8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47842"></span>BAE2</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="47844"></span>BAE4</td>
+<td class="instruction">JR <a href="47748.html#47848">$BAE8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47846"></span>BAE6</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-2"><span id="47848"></span>BAE8</td>
+<td class="instruction">LD (<a href="44800.html#44966">$AFA6</a>),A</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 movement speed (3-6, calculated by $BA84)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47851"></span>BAEB</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47712.html">BA60</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47748">Map</a></td>
+<td class="next">
+Next: <a href="47852.html">BAEC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>
