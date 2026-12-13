@@ -30,7 +30,13 @@ Next: <a href="45542.html">B1E6</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Core high-speed sprite and isometric tile blitter. Reads a strip-encoded sprite pointed to by HL and renders it into the offscreen buffer at (<a href="44800.html#44818">AF12</a>) with horizontal pixel shifting and vertical clipping, using self-modifying code for bit-shift jump offsets and AND/OR/COPY opcodes.
+Core high-speed sprite and isometric tile blitter used for both the 46 architectural tiles (<a href="38403.html">9603</a>) and all 85 entity/droid/weapon/explosion sprites (<a href="41987.html">A403</a>). Plots a strip-encoded sprite into a 4-byte-wide (32-pixel) linear offscreen work buffer at (<a href="44800.html#44818">AF12</a>) with height (<a href="44800.html#44823">AF17</a>), performing full 2D clipping and arbitrary horizontal pixel shifting via self-modifying code.
+</div>
+<div class="paragraph">
+SPRITE BINARY FORMAT: Byte 0 = strip_count (1..20 vertical strips). Followed by strip_count variable-length strips, each formatted as: [0] signed 8-bit X_offset (pixels from <a href="44800.html#44814">AF0E</a>); [1] signed 8-bit Y_offset (pixels from <a href="44800.html#44816">AF10</a>); [2] mode_and_height byte — bit 7 (80) = AND-mask mode (CPL + AND (HL), clears 1-bits to bright paper), bit 6 (40) = COPY overwrite (NOP + NOP), bits 7&amp;6 clear = OR draw mode (NOP + OR (HL), sets 1-bits to black ink), bits 0-5 (&amp; 3F) = strip height H (1..63 rows, 0 returns immediately); [3..3+H-1] H raw 1-byte bitmap rows (MSB = leftmost pixel).
+</div>
+<div class="paragraph">
+HORIZONTAL +7 BIAS &amp; 4-WAY SELF-MODIFYING DISPATCH: Adding +7 to (base_X + X_offset) maps every strip that touches the 32-pixel buffer (X = -7..+31) into the unsigned range 0..38 (00-26); anything outside is clipped in one check (B178). The low 3 bits (X_biased &amp; 7) are written directly into three JR displacements (B154 B192 B1B6) ahead of 7x ADD HL,HL chains so each bitmap byte is shifted left (7 - shift) bits in one unrolled jump, while the upper bits (X_biased &gt;&gt; 3, <a href="44800.html#44827">AF1B</a> = 0..4) dispatch to one of four unrolled 4-byte-stride loops: exact byte-aligned fast path when shift == 7 (B1D2), left-edge clipped when col == 0 (B1AE), right-edge clipped when col == 4 (B18A), or general 2-byte shifted loop when col == 1..3 (B14C).
 </div>
 </div>
 <table class="input">
@@ -41,6 +47,26 @@ Core high-speed sprite and isometric tile blitter. Reads a strip-encoded sprite 
 <td class="register">HL</td>
 <td class="register-desc">Pointer to strip-encoded sprite data (from <a href="38403.html">9603</a> or <a href="41987.html">A403</a>)</td>
 </tr>
+<tr>
+<td class="register">$AF0E</td>
+<td class="register-desc">Signed 16-bit base X pixel coordinate inside 32-pixel buffer</td>
+</tr>
+<tr>
+<td class="register">$AF10</td>
+<td class="register-desc">Base Y pixel coordinate</td>
+</tr>
+<tr>
+<td class="register">$AF12</td>
+<td class="register-desc">Target 4-byte-wide linear offscreen buffer address (e.g. $8080)</td>
+</tr>
+<tr>
+<td class="register">$AF16</td>
+<td class="register-desc">Vertical clip limit (buffer height - 1)</td>
+</tr>
+<tr>
+<td class="register">$AF17</td>
+<td class="register-desc">Buffer height in pixel rows</td>
+</tr>
 </table>
 </td>
 </tr>
@@ -49,7 +75,7 @@ Core high-speed sprite and isometric tile blitter. Reads a strip-encoded sprite 
 <span id="45181"></span>
 <div class="comments">
 <div class="paragraph">
-Read the strip count and begin iterating through each 8-pixel-wide vertical strip.
+Read strip_count (byte 0 of sprite) into $AF04, then begin the per-strip decoding loop: sign-extend X_offset, add base X ($AF0E) + 7 bias, reject horizontally off-screen strips (&lt; 0 or &gt; $26), and self-modify the bit-shift JR offsets.
 </div>
 </div>
 </td>
@@ -57,7 +83,7 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <tr>
 <td class="address-2"><span id="45181"></span>B07D</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Byte 0 of sprite: read total number of vertical strips</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45182"></span>B07E</td>
@@ -67,12 +93,12 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <tr>
 <td class="address-2"><span id="45183"></span>B07F</td>
 <td class="instruction">LD (<a href="44800.html#44804">$AF04</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in remaining vertical strip count in sprite blitter</td>
+<td class="comment-1" rowspan="1">Store remaining strip counter in $AF04 (strip loop re-enters here)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45186"></span>B082</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-1" rowspan="1">Read signed horizontal X offset of strip into C</td>
+<td class="comment-1" rowspan="1">Strip byte 0: read signed 8-bit X offset into C</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45187"></span>B083</td>
@@ -92,7 +118,7 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <tr>
 <td class="address-1"><span id="45192"></span>B088</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Sign-extend C into 16-bit BC (B = $00 if positive, $FF if negative)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45193"></span>B089</td>
@@ -112,12 +138,12 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <tr>
 <td class="address-1"><span id="45196"></span>B08C</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1">Add signed X offset + 7 to base sprite X ($AF0E)</td>
+<td class="comment-1" rowspan="1">HL = base_X ($AF0E) + signed X_offset</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45197"></span>B08D</td>
 <td class="instruction">LD BC,$0007</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Add +7 bias so visible X range (-7..+31) maps to unsigned 0..38 ($00..$26)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45200"></span>B090</td>
@@ -132,7 +158,7 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <tr>
 <td class="address-1"><span id="45202"></span>B092</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">If high byte D != 0, strip is off the left or far right -&gt; skip strip ($B178)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45203"></span>B093</td>
@@ -147,7 +173,7 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <tr>
 <td class="address-1"><span id="45207"></span>B097</td>
 <td class="instruction">LD A,$26</td>
-<td class="comment-1" rowspan="1">Skip strip if X falls outside the 38-pixel work buffer ($26)</td>
+<td class="comment-1" rowspan="1">Compare biased X (E) against $26 (38): if E &gt; 38, strip is off-right -&gt; skip ($B178)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45209"></span>B099</td>
@@ -162,17 +188,17 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <tr>
 <td class="address-1"><span id="45213"></span>B09D</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Extract shift = X_biased &amp; 7 (0..6 = shift count; 7 = exact byte alignment)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45214"></span>B09E</td>
 <td class="instruction">AND $07</td>
-<td class="comment-1" rowspan="1">Extract bit-shift amount (X mod 8) for self-modifying JR chain</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="address-1"><span id="45216"></span>B0A0</td>
 <td class="instruction">LD ($B154),A</td>
-<td class="comment-1" rowspan="1">Self-modify sprite blitter instruction at B154</td>
+<td class="comment-1" rowspan="1">Patch JR displacement in General loop ($B154), Right-clip ($B192) &amp; Left-clip ($B1B6)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45219"></span>B0A3</td>
@@ -189,7 +215,7 @@ Read the strip count and begin iterating through each 8-pixel-wide vertical stri
 <span id="45225"></span>
 <div class="comments">
 <div class="paragraph">
-Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR draw) and patch the combining opcodes inside all three unrolled shift loops.
+Decode strip Y_offset (byte 1) and mode_and_height (byte 2): select the 2-byte opcode pair (B, A) for AND-mask ($2F/$A6 = CPL; AND (HL)), COPY ($00/$00), or OR ($00/$B6 = NOP; OR (HL)), and patch all five write sites across the four inner loops.
 </div>
 </div>
 </td>
@@ -197,7 +223,7 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-1"><span id="45225"></span>B0A9</td>
 <td class="instruction">LD A,(<a href="44800.html#44816">$AF10</a>)</td>
-<td class="comment-1" rowspan="1">Load A from sprite blitter base Y pixel offset</td>
+<td class="comment-1" rowspan="1">Strip byte 1: add signed Y_offset to base Y ($AF10) -&gt; D</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45228"></span>B0AC</td>
@@ -217,7 +243,7 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-1"><span id="45231"></span>B0AF</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Strip byte 2: read mode_and_height byte into A and C (HL now points to bitmap data)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45232"></span>B0B0</td>
@@ -232,7 +258,7 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-1"><span id="45234"></span>B0B2</td>
 <td class="instruction">AND $80</td>
-<td class="comment-1" rowspan="1">Test bit 7 of mode/height byte: if set, use AND-mask mode (CPL + AND (HL))</td>
+<td class="comment-1" rowspan="1">Bit 7 set -&gt; AND-mask mode: A = $A6 (AND (HL)), B = $2F (CPL)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45236"></span>B0B4</td>
@@ -262,7 +288,7 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-1"><span id="45246"></span>B0BE</td>
 <td class="instruction">AND $40</td>
-<td class="comment-1" rowspan="1">Test bit 6 of mode/height byte: if set, use COPY mode (NOP + NOP), else OR mode</td>
+<td class="comment-1" rowspan="1">Bit 6 set -&gt; COPY mode: A = $00 (NOP); else OR mode: B = $00 (NOP), A = $B6 (OR (HL))</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45248"></span>B0C0</td>
@@ -292,7 +318,7 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-2"><span id="45257"></span>B0C9</td>
 <td class="instruction">LD (<a href="45181.html#45407">$B15F</a>),A</td>
-<td class="comment-1" rowspan="1">Self-modify sprite blitter instruction at B15F</td>
+<td class="comment-1" rowspan="1">Patch opcode 2 (AND/OR/NOP) at all 5 write sites: $B15F, $B164, $B1DA, $B1C2, $B19D</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45260"></span>B0CC</td>
@@ -317,7 +343,7 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-1"><span id="45272"></span>B0D8</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Patch opcode 1 (CPL/NOP) at all 5 write sites: $B15E, $B163, $B19C, $B1C1, $B1D9</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45273"></span>B0D9</td>
@@ -347,12 +373,12 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-1"><span id="45288"></span>B0E8</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Mask bits 0-5 of mode_and_height to get strip height H (0..63) in C</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45289"></span>B0E9</td>
 <td class="instruction">AND $3F</td>
-<td class="comment-1" rowspan="1">Mask lower 6 bits to obtain strip height in pixel rows (0-63)</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="address-1"><span id="45291"></span>B0EB</td>
@@ -362,14 +388,14 @@ Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else OR
 <tr>
 <td class="address-1"><span id="45292"></span>B0EC</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Safety guard: return immediately if strip height == 0</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="45293"></span>
 <div class="comments">
 <div class="paragraph">
-Vertically clip the strip against the top and bottom edges of the offscreen buffer.
+Vertical clipping: if Y wrapped negative (D &gt; $AF16), skip clipped top rows and clamp D = 0 (or skip strip completely at $B17E if entirely above top). Then clip against buffer bottom ($AF17), saving unplotted tail row count in $AF05.
 </div>
 </div>
 </td>
@@ -377,7 +403,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45293"></span>B0ED</td>
 <td class="instruction">LD A,(<a href="44800.html#44822">$AF16</a>)</td>
-<td class="comment-1" rowspan="1">Load A from sprite vertical clip limit (height - 1)</td>
+<td class="comment-1" rowspan="1">Compare D against vertical clip limit ($AF16): if D &lt;= $AF16, top is in-bounds ($B108)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45296"></span>B0F0</td>
@@ -392,7 +418,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45300"></span>B0F4</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Top-clipped (D wrapped negative): compute visible height = D + C</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45301"></span>B0F5</td>
@@ -402,7 +428,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45302"></span>B0F6</td>
 <td class="instruction">JP NC,<a href="45181.html#45438">$B17E</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">If no carry or sum == 0, entire strip lies above row 0 -&gt; skip C bytes at $B17E</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45305"></span>B0F9</td>
@@ -412,7 +438,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45308"></span>B0FC</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Store remaining visible strip height in C and advance bitmap pointer HL by (-D) rows</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45309"></span>B0FD</td>
@@ -452,12 +478,12 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45318"></span>B106</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Clamp starting Y row D = 0</td>
 </tr>
 <tr>
 <td class="address-2"><span id="45320"></span>B108</td>
 <td class="instruction">LD A,(<a href="44800.html#44823">$AF17</a>)</td>
-<td class="comment-1" rowspan="1">Load A from sprite/buffer height in pixel rows</td>
+<td class="comment-1" rowspan="1">Bottom clip: B = available buffer rows from D to bottom (($AF17) - D)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45323"></span>B10B</td>
@@ -472,7 +498,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45325"></span>B10D</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Compare strip height C against available rows B</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45326"></span>B10E</td>
@@ -487,7 +513,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45329"></span>B111</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Strip fits vertically: draw all C rows, unplotted tail ($AF05) = 0</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45330"></span>B112</td>
@@ -497,12 +523,22 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-2"><span id="45331"></span>B113</td>
 <td class="instruction">LD (<a href="44800.html#44805">$AF05</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in clipped remaining strip rows in sprite blitter</td>
+<td class="comment-1" rowspan="1">Save count of clipped bottom rows in $AF05 (skipped later at $B171)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45334"></span>
+<div class="comments">
+<div class="paragraph">
+Compute destination buffer address DE = ($AF12) + (Y * 4) + (X_biased &gt;&gt; 3), save byte column (0..4) in $AF1B, and dispatch to the matching unrolled loop.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45334"></span>B116</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Compute byte column = X_biased &gt;&gt; 3 (0..4) and save in $AF1B</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45335"></span>B117</td>
@@ -537,7 +573,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45344"></span>B120</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Compute buffer row offset DE = (Y * 4) + byte_column (4 bytes per row)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45345"></span>B121</td>
@@ -612,7 +648,7 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <tr>
 <td class="address-1"><span id="45363"></span>B133</td>
 <td class="instruction">LD HL,(<a href="44800.html#44818">$AF12</a>)</td>
-<td class="comment-1" rowspan="1">Load HL from offscreen target buffer address (16-bit)</td>
+<td class="comment-1" rowspan="1">Add offscreen buffer base ($AF12) -&gt; DE = destination byte address, BC = bitmap ptr, L = row count</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45366"></span>B136</td>
@@ -630,19 +666,9 @@ Vertically clip the strip against the top and bottom edges of the offscreen buff
 <td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="45369"></span>
-<div class="comments">
-<div class="paragraph">
-Dispatch to the appropriate unrolled horizontal bit-shift loop (0-shift fast path at $B1D2, left edge at $B1AE, right edge at $B18A, or general 2-byte shifted loop at $B14C).
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="address-1"><span id="45369"></span>B139</td>
 <td class="instruction">LD A,($B154)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Check patched shift ($B154): if shift == 7 (exact byte boundary), jump to fast path ($B1D2)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45372"></span>B13C</td>
@@ -657,12 +683,12 @@ Dispatch to the appropriate unrolled horizontal bit-shift loop (0-shift fast pat
 <tr>
 <td class="address-1"><span id="45377"></span>B141</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Back up DE by 1 byte because shifted strip spans (col - 1) and (col)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45378"></span>B142</td>
 <td class="instruction">LD A,(<a href="44800.html#44827">$AF1B</a>)</td>
-<td class="comment-1" rowspan="1">Load A from blitter horizontal byte column (0-4)</td>
+<td class="comment-1" rowspan="1">Check byte column ($AF1B): 0 -&gt; left-edge clip ($B1AE), 4 -&gt; right-edge clip ($B18A)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45381"></span>B145</td>
@@ -685,6 +711,16 @@ Dispatch to the appropriate unrolled horizontal bit-shift loop (0-shift fast pat
 <td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="45388"></span>
+<div class="comments">
+<div class="paragraph">
+Loop 1 — General 2-byte shifted strip (col 1..3, shift 0..6): shifts each bitmap byte left by (7 - shift) via the self-modified JR at $B153 into the 7x ADD HL,HL chain, then blends both high byte (D -&gt; col-1) and low byte (E -&gt; col) with 4-byte row stride.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="address-1"><span id="45388"></span>B14C</td>
 <td class="instruction">LD A,L</td>
 <td class="comment-1" rowspan="1"></td>
@@ -697,7 +733,7 @@ Dispatch to the appropriate unrolled horizontal bit-shift loop (0-shift fast pat
 <tr>
 <td class="address-1"><span id="45390"></span>B14E</td>
 <td class="instruction">LD A,(BC)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Load next 8-pixel bitmap byte from (BC) into HL = (0, byte)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45391"></span>B14F</td>
@@ -715,19 +751,9 @@ Dispatch to the appropriate unrolled horizontal bit-shift loop (0-shift fast pat
 <td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="45395"></span>
-<div class="comments">
-<div class="paragraph">
-Self-modified JR skips into this chain of seven ADD HL,HL instructions to shift each bitmap byte by (7 - X_mod_8) bits in one jump.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="address-1"><span id="45395"></span>B153</td>
 <td class="instruction">JR <a href="45181.html#45397">$B155</a></td>
-<td class="comment-1" rowspan="1">Self-modified JR jumps into the 7x ADD HL,HL bit-shift chain below</td>
+<td class="comment-1" rowspan="1">Self-modified JR skips into the 7x ADD HL,HL shift chain (executes 7 - shift shifts)</td>
 </tr>
 <tr>
 <td class="address-2"><span id="45397"></span>B155</td>
@@ -772,7 +798,7 @@ Self-modified JR skips into this chain of seven ADD HL,HL instructions to shift 
 <tr>
 <td class="address-1"><span id="45405"></span>B15D</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Blend left byte (D) into buffer (HL) via self-modified opcodes ($B15E-$B15F)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45406"></span>B15E</td>
@@ -792,7 +818,7 @@ Self-modified JR skips into this chain of seven ADD HL,HL instructions to shift 
 <tr>
 <td class="address-1"><span id="45409"></span>B161</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Advance to right byte (HL+1) and blend right spillover byte (E) via $B163-$B164</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45410"></span>B162</td>
@@ -817,7 +843,7 @@ Self-modified JR skips into this chain of seven ADD HL,HL instructions to shift 
 <tr>
 <td class="address-1"><span id="45414"></span>B166</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Advance +3 more bytes (total +4 bytes/row stride in 32-pixel buffer)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45415"></span>B167</td>
@@ -842,7 +868,7 @@ Self-modified JR skips into this chain of seven ADD HL,HL instructions to shift 
 <tr>
 <td class="address-1"><span id="45419"></span>B16B</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Decrement remaining row counter in A' and loop to $B14D</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45420"></span>B16C</td>
@@ -862,7 +888,7 @@ Self-modified JR skips into this chain of seven ADD HL,HL instructions to shift 
 <tr>
 <td class="address-2"><span id="45425"></span>B171</td>
 <td class="instruction">LD A,(<a href="44800.html#44805">$AF05</a>)</td>
-<td class="comment-1" rowspan="1">Load A from clipped remaining strip rows in sprite blitter</td>
+<td class="comment-1" rowspan="1">Restore bitmap pointer HL and skip any bottom-clipped tail rows ($AF05)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45428"></span>B174</td>
@@ -879,7 +905,7 @@ Self-modified JR skips into this chain of seven ADD HL,HL instructions to shift 
 <span id="45432"></span>
 <div class="comments">
 <div class="paragraph">
-Skip off-screen strip data and advance to the next strip in the sprite.
+Strip skip &amp; loop tail: advance sprite pointer HL past skipped or bottom-clipped bitmap bytes ($AF05), decrement remaining strip count ($AF04), and loop back to $B07F until all strips are plotted.
 </div>
 </div>
 </td>
@@ -887,7 +913,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-2"><span id="45432"></span>B178</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Horizontally clipped strip: skip Y_offset byte, read height (&amp; $3F), skip bitmap bytes</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45433"></span>B179</td>
@@ -927,7 +953,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45442"></span>B182</td>
 <td class="instruction">LD A,(<a href="44800.html#44804">$AF04</a>)</td>
-<td class="comment-1" rowspan="1">Load A from remaining vertical strip count in sprite blitter</td>
+<td class="comment-1" rowspan="1">Decrement strip counter ($AF04); loop back to $B07F for next strip or RET when done</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45445"></span>B185</td>
@@ -943,6 +969,16 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <td class="address-1"><span id="45449"></span>B189</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45450"></span>
+<div class="comments">
+<div class="paragraph">
+Loop 2 — Right-edge clipped shifted strip (col == 4, X = 25..31): shifts each bitmap byte via $B191 and writes ONLY the left/high byte (D) into column 3, discarding pixels past X = 31.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="address-2"><span id="45450"></span>B18A</td>
@@ -977,7 +1013,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45457"></span>B191</td>
 <td class="instruction">JR <a href="45181.html#45459">$B193</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Self-modified JR into 7x ADD HL,HL shift chain (right-edge clipped loop)</td>
 </tr>
 <tr>
 <td class="address-2"><span id="45459"></span>B193</td>
@@ -1022,7 +1058,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45467"></span>B19B</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Blend only left/high byte (D) into column 3; discard right spillover past X=31</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45468"></span>B19C</td>
@@ -1042,7 +1078,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45471"></span>B19F</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Advance HL by +4 bytes to next row in 32-pixel buffer</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45472"></span>B1A0</td>
@@ -1095,6 +1131,16 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="45486"></span>
+<div class="comments">
+<div class="paragraph">
+Loop 3 — Left-edge clipped shifted strip (col == 0, X = -7..-1): shifts each bitmap byte via $B1B5 and writes ONLY the right/low spillover byte (E) into column 0, discarding pixels left of X = 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="address-2"><span id="45486"></span>B1AE</td>
 <td class="instruction">LD A,L</td>
 <td class="comment-1" rowspan="1"></td>
@@ -1127,7 +1173,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45493"></span>B1B5</td>
 <td class="instruction">JR <a href="45181.html#45495">$B1B7</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Self-modified JR into 7x ADD HL,HL shift chain (left-edge clipped loop)</td>
 </tr>
 <tr>
 <td class="address-2"><span id="45495"></span>B1B7</td>
@@ -1172,7 +1218,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45503"></span>B1BF</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Skip off-left column (-1) and blend only right/low spillover byte (E) into column 0</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45504"></span>B1C0</td>
@@ -1197,7 +1243,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45508"></span>B1C4</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Advance HL by +3 bytes (total +4 bytes/row stride)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45509"></span>B1C5</td>
@@ -1245,6 +1291,16 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="45522"></span>
+<div class="comments">
+<div class="paragraph">
+Loop 4 — Byte-aligned unshifted fast path (shift == 7, X = 0, 8, 16, 24): copies/blends 1 byte per row directly without any bit shifting, advancing HL by 4 bytes per row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="address-2"><span id="45522"></span>B1D2</td>
 <td class="instruction">LD A,L</td>
 <td class="comment-1" rowspan="1"></td>
@@ -1272,7 +1328,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-2"><span id="45527"></span>B1D7</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Fast unshifted loop: load bitmap byte (DE), blend via $B1D9-$B1DA, write to (HL)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45528"></span>B1D8</td>
@@ -1297,7 +1353,7 @@ Skip off-screen strip data and advance to the next strip in the sprite.
 <tr>
 <td class="address-1"><span id="45532"></span>B1DC</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Advance HL by +4 bytes to next row and loop with DJNZ</td>
 </tr>
 <tr>
 <td class="address-1"><span id="45533"></span>B1DD</td>

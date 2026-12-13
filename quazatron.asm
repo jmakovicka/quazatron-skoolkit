@@ -2165,95 +2165,140 @@
 
 ; Plot strip-encoded sprite into offscreen buffer
 ;
-; Core high-speed sprite and isometric tile blitter. Reads a strip-encoded
-; sprite pointed to by HL and renders it into the offscreen buffer at (AF12)
-; with horizontal pixel shifting and vertical clipping, using self-modifying
-; code for bit-shift jump offsets and AND/OR/COPY opcodes.
+; Core high-speed sprite and isometric tile blitter used for both the 46
+; architectural tiles (9603) and all 85 entity/droid/weapon/explosion sprites
+; (A403). Plots a strip-encoded sprite into a 4-byte-wide (32-pixel) linear
+; offscreen work buffer at (AF12) with height (AF17), performing full 2D
+; clipping and arbitrary horizontal pixel shifting via self-modifying code.
+;
+; SPRITE BINARY FORMAT: Byte 0 = strip_count (1..20 vertical strips). Followed
+; by strip_count variable-length strips, each formatted as: [0] signed 8-bit
+; X_offset (pixels from AF0E); [1] signed 8-bit Y_offset (pixels from AF10);
+; [2] mode_and_height byte — bit 7 (128) = AND-mask mode (CPL + AND (HL),
+; clears 1-bits to bright paper), bit 6 (64) = COPY overwrite (NOP + NOP), bits
+; 7&6 clear = OR draw mode (NOP + OR (HL), sets 1-bits to black ink), bits 0-5
+; (& 63) = strip height H (1..63 rows, 0 returns immediately); [3..3+H-1] H raw
+; 1-byte bitmap rows (MSB = leftmost pixel).
+;
+; HORIZONTAL +7 BIAS & 4-WAY SELF-MODIFYING DISPATCH: Adding +7 to (base_X +
+; X_offset) maps every strip that touches the 32-pixel buffer (X = -7..+31)
+; into the unsigned range 0..38 (0-38); anything outside is clipped in one
+; check (45432). The low 3 bits (X_biased & 7) are written directly into three
+; JR displacements (45396 45458 45494) ahead of 7x ADD HL,HL chains so each
+; bitmap byte is shifted left (7 - shift) bits in one unrolled jump, while the
+; upper bits (X_biased >> 3, AF1B = 0..4) dispatch to one of four unrolled
+; 4-byte-stride loops: exact byte-aligned fast path when shift == 7 (45522),
+; left-edge clipped when col == 0 (45486), right-edge clipped when col == 4
+; (45450), or general 2-byte shifted loop when col == 1..3 (45388).
 ;
 ; HL Pointer to strip-encoded sprite data (from 9603 or A403)
+; $AF0E Signed 16-bit base X pixel coordinate inside 32-pixel buffer
+; $AF10 Base Y pixel coordinate
+; $AF12 Target 4-byte-wide linear offscreen buffer address (e.g. $8080)
+; $AF16 Vertical clip limit (buffer height - 1)
+; $AF17 Buffer height in pixel rows
 ;
-; Read the strip count and begin iterating through each 8-pixel-wide vertical
-; strip.
-  LD A,(HL)
+; Read strip_count (byte 0 of sprite) into $AF04, then begin the per-strip
+; decoding loop: sign-extend X_offset, add base X ($AF0E) + 7 bias, reject
+; horizontally off-screen strips (< 0 or > $26), and self-modify the bit-shift
+; JR offsets.
+  LD A,(HL)               ; Byte 0 of sprite: read total number of vertical
+                          ; strips
   INC HL
-  LD ($AF04),A            ; Store A in remaining vertical strip count in sprite
-                          ; blitter
-  LD C,(HL)               ; Read signed horizontal X offset of strip into C
+  LD ($AF04),A            ; Store remaining strip counter in $AF04 (strip loop
+                          ; re-enters here)
+  LD C,(HL)               ; Strip byte 0: read signed 8-bit X offset into C
   INC HL
   EX DE,HL
   LD HL,($AF0E)           ; Load HL from sprite blitter base X pixel offset
                           ; (16-bit)
-  LD A,C
+  LD A,C                  ; Sign-extend C into 16-bit BC (B = $00 if positive,
+                          ; $FF if negative)
   RLA
   SBC A,A
   LD B,A
-  ADD HL,BC               ; Add signed X offset + 7 to base sprite X ($AF0E)
-  LD BC,$0007
+  ADD HL,BC               ; HL = base_X ($AF0E) + signed X_offset
+  LD BC,$0007             ; Add +7 bias so visible X range (-7..+31) maps to
+                          ; unsigned 0..38 ($00..$26)
   ADD HL,BC
   EX DE,HL
-  LD A,D
+  LD A,D                  ; If high byte D != 0, strip is off the left or far
+                          ; right -> skip strip ($B178)
   AND A
   JP NZ,$B178
-  LD A,$26                ; Skip strip if X falls outside the 38-pixel work
-                          ; buffer ($26)
+  LD A,$26                ; Compare biased X (E) against $26 (38): if E > 38,
+                          ; strip is off-right -> skip ($B178)
   CP E
   JP C,$B178
-  LD A,E
-  AND $07                 ; Extract bit-shift amount (X mod 8) for
-                          ; self-modifying JR chain
-  LD ($B154),A            ; Self-modify sprite blitter instruction at 45396
+  LD A,E                  ; Extract shift = X_biased & 7 (0..6 = shift count; 7
+                          ; = exact byte alignment)
+  AND $07
+  LD ($B154),A            ; Patch JR displacement in General loop ($B154),
+                          ; Right-clip ($B192) & Left-clip ($B1B6)
   LD ($B192),A            ; Self-modify sprite blitter instruction at 45458
   LD ($B1B6),A            ; Self-modify sprite blitter instruction at 45494
-; Decode the strip's blend mode (bit 7 = AND mask, bit 6 = COPY overwrite, else
-; OR draw) and patch the combining opcodes inside all three unrolled shift
-; loops.
-  LD A,($AF10)            ; Load A from sprite blitter base Y pixel offset
+; Decode strip Y_offset (byte 1) and mode_and_height (byte 2): select the
+; 2-byte opcode pair (B, A) for AND-mask ($2F/$A6 = CPL; AND (HL)), COPY
+; ($00/$00), or OR ($00/$B6 = NOP; OR (HL)), and patch all five write sites
+; across the four inner loops.
+  LD A,($AF10)            ; Strip byte 1: add signed Y_offset to base Y ($AF10)
+                          ; -> D
   ADD A,(HL)
   LD D,A
   INC HL
-  LD A,(HL)
+  LD A,(HL)               ; Strip byte 2: read mode_and_height byte into A and
+                          ; C (HL now points to bitmap data)
   INC HL
   LD C,A
-  AND $80                 ; Test bit 7 of mode/height byte: if set, use
-                          ; AND-mask mode (CPL + AND (HL))
+  AND $80                 ; Bit 7 set -> AND-mask mode: A = $A6 (AND (HL)), B =
+                          ; $2F (CPL)
   JR Z,$B0BD
   LD A,$A6
   LD B,$2F
   JP $B0C9
   LD A,C
-  AND $40                 ; Test bit 6 of mode/height byte: if set, use COPY
-                          ; mode (NOP + NOP), else OR mode
+  AND $40                 ; Bit 6 set -> COPY mode: A = $00 (NOP); else OR
+                          ; mode: B = $00 (NOP), A = $B6 (OR (HL))
   JR Z,$B0C6
   XOR A
   JP $B0C9
   LD B,A
   LD A,$B6
-  LD ($B15F),A            ; Self-modify sprite blitter instruction at 45407
+  LD ($B15F),A            ; Patch opcode 2 (AND/OR/NOP) at all 5 write sites:
+                          ; $B15F, $B164, $B1DA, $B1C2, $B19D
   LD ($B164),A            ; Self-modify sprite blitter instruction at 45412
   LD ($B1DA),A            ; Self-modify sprite blitter instruction at 45530
   LD ($B1C2),A            ; Self-modify sprite blitter instruction at 45506
   LD ($B19D),A            ; Self-modify sprite blitter instruction at 45469
-  LD A,B
+  LD A,B                  ; Patch opcode 1 (CPL/NOP) at all 5 write sites:
+                          ; $B15E, $B163, $B19C, $B1C1, $B1D9
   LD ($B15E),A            ; Self-modify sprite blitter instruction at 45406
   LD ($B163),A            ; Self-modify sprite blitter instruction at 45411
   LD ($B19C),A            ; Self-modify sprite blitter instruction at 45468
   LD ($B1C1),A            ; Self-modify sprite blitter instruction at 45505
   LD ($B1D9),A            ; Self-modify sprite blitter instruction at 45529
-  LD A,C
-  AND $3F                 ; Mask lower 6 bits to obtain strip height in pixel
-                          ; rows (0-63)
+  LD A,C                  ; Mask bits 0-5 of mode_and_height to get strip
+                          ; height H (0..63) in C
+  AND $3F
   LD C,A
-  RET Z
-; Vertically clip the strip against the top and bottom edges of the offscreen
-; buffer.
-  LD A,($AF16)            ; Load A from sprite vertical clip limit (height - 1)
+  RET Z                   ; Safety guard: return immediately if strip height ==
+                          ; 0
+; Vertical clipping: if Y wrapped negative (D > $AF16), skip clipped top rows
+; and clamp D = 0 (or skip strip completely at $B17E if entirely above top).
+; Then clip against buffer bottom ($AF17), saving unplotted tail row count in
+; $AF05.
+  LD A,($AF16)            ; Compare D against vertical clip limit ($AF16): if D
+                          ; <= $AF16, top is in-bounds ($B108)
   CP D
   JP NC,$B108
-  LD A,D
+  LD A,D                  ; Top-clipped (D wrapped negative): compute visible
+                          ; height = D + C
   ADD A,C
-  JP NC,$B17E
+  JP NC,$B17E             ; If no carry or sum == 0, entire strip lies above
+                          ; row 0 -> skip C bytes at $B17E
   JP Z,$B17E
-  LD C,A
+  LD C,A                  ; Store remaining visible strip height in C and
+                          ; advance bitmap pointer HL by (-D) rows
   LD A,D
   NEG
   ADD A,L
@@ -2261,25 +2306,31 @@
   LD A,$00
   ADC A,H
   LD H,A
-  LD D,$00
-  LD A,($AF17)            ; Load A from sprite/buffer height in pixel rows
+  LD D,$00                ; Clamp starting Y row D = 0
+  LD A,($AF17)            ; Bottom clip: B = available buffer rows from D to
+                          ; bottom (($AF17) - D)
   SUB D
   LD B,A
-  LD A,C
+  LD A,C                  ; Compare strip height C against available rows B
   SUB B
   JR NC,$B113
-  LD B,C
+  LD B,C                  ; Strip fits vertically: draw all C rows, unplotted
+                          ; tail ($AF05) = 0
   XOR A
-  LD ($AF05),A            ; Store A in clipped remaining strip rows in sprite
-                          ; blitter
-  LD A,E
+  LD ($AF05),A            ; Save count of clipped bottom rows in $AF05 (skipped
+                          ; later at $B171)
+; Compute destination buffer address DE = ($AF12) + (Y * 4) + (X_biased >> 3),
+; save byte column (0..4) in $AF1B, and dispatch to the matching unrolled loop.
+  LD A,E                  ; Compute byte column = X_biased >> 3 (0..4) and save
+                          ; in $AF1B
   RRA
   RRA
   RRA
   AND $07
   LD ($AF1B),A            ; Store A in blitter horizontal byte column (0-4)
   LD E,A
-  LD A,D
+  LD A,D                  ; Compute buffer row offset DE = (Y * 4) +
+                          ; byte_column (4 bytes per row)
   LD C,D
   LD D,$00
   ADD A,A
@@ -2294,33 +2345,37 @@
   LD A,B
   LD B,H
   LD C,L
-  LD HL,($AF12)           ; Load HL from offscreen target buffer address
-                          ; (16-bit)
+  LD HL,($AF12)           ; Add offscreen buffer base ($AF12) -> DE =
+                          ; destination byte address, BC = bitmap ptr, L = row
+                          ; count
   ADD HL,DE
   EX DE,HL
   LD L,A
-; Dispatch to the appropriate unrolled horizontal bit-shift loop (0-shift fast
-; path at $B1D2, left edge at $B1AE, right edge at $B18A, or general 2-byte
-; shifted loop at $B14C).
-  LD A,($B154)
+  LD A,($B154)            ; Check patched shift ($B154): if shift == 7 (exact
+                          ; byte boundary), jump to fast path ($B1D2)
   CP $07
   JP Z,$B1D2
-  DEC DE
-  LD A,($AF1B)            ; Load A from blitter horizontal byte column (0-4)
+  DEC DE                  ; Back up DE by 1 byte because shifted strip spans
+                          ; (col - 1) and (col)
+  LD A,($AF1B)            ; Check byte column ($AF1B): 0 -> left-edge clip
+                          ; ($B1AE), 4 -> right-edge clip ($B18A)
   AND A
   JR Z,$B1AE
   CP $04
   JR Z,$B18A
+; Loop 1 — General 2-byte shifted strip (col 1..3, shift 0..6): shifts each
+; bitmap byte left by (7 - shift) via the self-modified JR at $B153 into the 7x
+; ADD HL,HL chain, then blends both high byte (D -> col-1) and low byte (E ->
+; col) with 4-byte row stride.
   LD A,L
   EX AF,AF'
-  LD A,(BC)
+  LD A,(BC)               ; Load next 8-pixel bitmap byte from (BC) into HL =
+                          ; (0, byte)
   INC BC
   LD L,A
   LD H,$00
-; Self-modified JR skips into this chain of seven ADD HL,HL instructions to
-; shift each bitmap byte by (7 - X_mod_8) bits in one jump.
-  JR $B155                ; Self-modified JR jumps into the 7x ADD HL,HL
-                          ; bit-shift chain below
+  JR $B155                ; Self-modified JR skips into the 7x ADD HL,HL shift
+                          ; chain (executes 7 - shift shifts)
   ADD HL,HL
   ADD HL,HL
   ADD HL,HL
@@ -2329,30 +2384,37 @@
   ADD HL,HL
   ADD HL,HL
   EX DE,HL
-  LD A,D
+  LD A,D                  ; Blend left byte (D) into buffer (HL) via
+                          ; self-modified opcodes ($B15E-$B15F)
   NOP
   NOP
   LD (HL),A
-  INC HL
+  INC HL                  ; Advance to right byte (HL+1) and blend right
+                          ; spillover byte (E) via $B163-$B164
   LD A,E
   NOP
   NOP
   LD (HL),A
-  INC HL
+  INC HL                  ; Advance +3 more bytes (total +4 bytes/row stride in
+                          ; 32-pixel buffer)
   INC HL
   INC HL
   EX DE,HL
   EX AF,AF'
-  DEC A
+  DEC A                   ; Decrement remaining row counter in A' and loop to
+                          ; $B14D
   JP NZ,$B14D
   LD H,B
   LD L,C
-  LD A,($AF05)            ; Load A from clipped remaining strip rows in sprite
-                          ; blitter
+  LD A,($AF05)            ; Restore bitmap pointer HL and skip any
+                          ; bottom-clipped tail rows ($AF05)
   LD C,A
   JP $B17E
-; Skip off-screen strip data and advance to the next strip in the sprite.
-  INC HL
+; Strip skip & loop tail: advance sprite pointer HL past skipped or
+; bottom-clipped bitmap bytes ($AF05), decrement remaining strip count ($AF04),
+; and loop back to $B07F until all strips are plotted.
+  INC HL                  ; Horizontally clipped strip: skip Y_offset byte,
+                          ; read height (& $3F), skip bitmap bytes
   LD A,(HL)
   AND $3F
   LD C,A
@@ -2360,18 +2422,22 @@
   LD D,$00
   LD E,C
   ADD HL,DE
-  LD A,($AF04)            ; Load A from remaining vertical strip count in
-                          ; sprite blitter
+  LD A,($AF04)            ; Decrement strip counter ($AF04); loop back to $B07F
+                          ; for next strip or RET when done
   DEC A
   JP NZ,$B07F
   RET
+; Loop 2 — Right-edge clipped shifted strip (col == 4, X = 25..31): shifts each
+; bitmap byte via $B191 and writes ONLY the left/high byte (D) into column 3,
+; discarding pixels past X = 31.
   LD A,L
   EX AF,AF'
   LD A,(BC)
   INC BC
   LD L,A
   LD H,$00
-  JR $B193
+  JR $B193                ; Self-modified JR into 7x ADD HL,HL shift chain
+                          ; (right-edge clipped loop)
   ADD HL,HL
   ADD HL,HL
   ADD HL,HL
@@ -2380,11 +2446,13 @@
   ADD HL,HL
   ADD HL,HL
   EX DE,HL
-  LD A,D
+  LD A,D                  ; Blend only left/high byte (D) into column 3;
+                          ; discard right spillover past X=31
   NOP
   NOP
   LD (HL),A
-  INC HL
+  INC HL                  ; Advance HL by +4 bytes to next row in 32-pixel
+                          ; buffer
   INC HL
   INC HL
   INC HL
@@ -2395,13 +2463,17 @@
   LD H,B
   LD L,C
   JP $B171
+; Loop 3 — Left-edge clipped shifted strip (col == 0, X = -7..-1): shifts each
+; bitmap byte via $B1B5 and writes ONLY the right/low spillover byte (E) into
+; column 0, discarding pixels left of X = 0.
   LD A,L
   EX AF,AF'
   LD A,(BC)
   INC BC
   LD L,A
   LD H,$00
-  JR $B1B7
+  JR $B1B7                ; Self-modified JR into 7x ADD HL,HL shift chain
+                          ; (left-edge clipped loop)
   ADD HL,HL
   ADD HL,HL
   ADD HL,HL
@@ -2410,12 +2482,13 @@
   ADD HL,HL
   ADD HL,HL
   EX DE,HL
-  INC HL
+  INC HL                  ; Skip off-left column (-1) and blend only right/low
+                          ; spillover byte (E) into column 0
   LD A,E
   NOP
   NOP
   LD (HL),A
-  INC HL
+  INC HL                  ; Advance HL by +3 bytes (total +4 bytes/row stride)
   INC HL
   INC HL
   EX DE,HL
@@ -2425,17 +2498,22 @@
   LD H,B
   LD L,C
   JP $B171
+; Loop 4 — Byte-aligned unshifted fast path (shift == 7, X = 0, 8, 16, 24):
+; copies/blends 1 byte per row directly without any bit shifting, advancing HL
+; by 4 bytes per row.
   LD A,L
   LD H,B
   LD B,A
   LD L,C
   EX DE,HL
-  LD A,(DE)
+  LD A,(DE)               ; Fast unshifted loop: load bitmap byte (DE), blend
+                          ; via $B1D9-$B1DA, write to (HL)
   INC DE
   NOP
   NOP
   LD (HL),A
-  INC HL
+  INC HL                  ; Advance HL by +4 bytes to next row and loop with
+                          ; DJNZ
   INC HL
   INC HL
   INC HL
