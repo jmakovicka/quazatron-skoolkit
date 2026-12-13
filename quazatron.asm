@@ -225,8 +225,8 @@
 ;
 ; Length-prefixed sequences of tile indices into the custom 8x8 tile set at
 ; 6DF9, looked up via B1E6 (pointer at 61AE). Includes the 5-row bottom red HUD
-; status panel (27091 160 bytes), the Grapple circuit-board frame, and the
-; 2x14-tile metallic Quazatron title logo (27552 and 27567).
+; status panel (69D3 160 bytes), the Grapple circuit-board frame, and the
+; 2x14-tile metallic Quazatron title logo (6BA0 and 6BAF).
   DEFB $02,$6F,$6F        ; Tile string entry $01 (length 2)
   DEFB $01,$68            ; Tile string entry $02 (length 1)
   DEFB $04,$6E,$25,$25,$70 ; Tile string entry $03 (length 4)
@@ -297,8 +297,8 @@
 ;
 ; 33 two-byte entries (referenced via 61B0) giving the mini-font glyph indices
 ; stamped onto each enemy droid's chassis by DB8C and decoded to full class
-; names by B9D0. Includes two Graftgold Easter-egg classes: entry 27 (27636
-; 'ST' = PROGRAMMER, Steve Turner) and entry 31 (27644 'AB' = ANDREWOID, Andrew
+; names by B9D0. Includes two Graftgold Easter-egg classes: entry 27 (6BF4 'ST'
+; = PROGRAMMER, Steve Turner) and entry 31 (6BFC 'AB' = ANDREWOID, Andrew
 ; Braybrook). See the Droids page.
   DEFB $01,$01
   DEFB $8E,$85
@@ -337,7 +337,7 @@
 ; Droid component loadout specifications
 ;
 ; 34 four-byte records (referenced via 61B2) specifying the installed
-; components for KLP 2 (entry 0 at 27648 copied to AF87 by E67C) and all 33
+; components for KLP 2 (entry 0 at 6C00 copied to AF87 by E67C) and all 33
 ; enemy droid classes. Byte 0 high nibble = Drive tier; Byte 1 high nibble =
 ; Chassis tier, low nibble = Weapon tier; Byte 2 high nibble = Power tier; Byte
 ; 3 low nibble = Device tier.
@@ -378,7 +378,7 @@
 
 ; Inter-level lift connection table
 ;
-; 21 six-byte records terminated by 255 (referenced via 61B4 and searched by
+; 21 six-byte records terminated by FF (referenced via 61B4 and searched by
 ; D356). Each record contains: level (0-7), tile X (high nibble), tile Y (high
 ; nibble), lift shaft index (0-7), levels above, and levels below.
   DEFB $01,$30,$70,$00,$00,$06
@@ -406,7 +406,7 @@
 
 ; Level map schematic display table
 ;
-; 8 five-byte entries terminated by 255 (referenced via 61B6 and drawn by D45F)
+; 8 five-byte entries terminated by FF (referenced via 61B6 and drawn by D45F)
 ; defining the glyph code, display bitmap address, and attribute address for
 ; each of the 8 city levels on the lift/map schematic screen.
   DEFB $86,$6C,$40,$6C,$58
@@ -421,7 +421,7 @@
 
 ; Lift shaft schematic display table
 ;
-; 8 five-byte entries terminated by 255 (referenced via 61B8 and drawn by D45F)
+; 8 five-byte entries terminated by FF (referenced via 61B8 and drawn by D45F)
 ; defining the vertical shaft bitmap address, height in character rows, and
 ; attribute address on the lift/map schematic screen.
   DEFB $C6,$40,$07,$C6,$58
@@ -437,10 +437,10 @@
 ; Droid component stats and encyclopedia table
 ;
 ; 40 four-byte records (5 categories x 8 tiers, referenced via 61BA): Drives
-; (27993-28024), Power units (28025-28056), Chassis (28057-28088), Weapons
-; (28089-28120), and Devices (28121-28152). Byte 0 = signed thrust/weight
-; delta; Byte 1 = signed power delta; Byte 2 = class/graphic flags; Byte 3 =
-; starting sentence index in 73B9.
+; (6D59-6D78), Power units (6D79-6D98), Chassis (6D99-6DB8), Weapons
+; (6DB9-6DD8), and Devices (6DD9-6DF8). Byte 0 = signed thrust/weight delta;
+; Byte 1 = signed power delta; Byte 2 = class/graphic flags; Byte 3 = starting
+; sentence index in 73B9.
   DEFB $06,$FF,$00,$05    ; Drive units (tiers 0-7: Linear Mk 1 through
   DEFB $07,$FF,$01,$09    ; Ultragrav)
   DEFB $08,$FE,$02,$0D    ;
@@ -485,11 +485,11 @@
 ; Custom 8x8 font and UI tile bitmaps (184 glyphs)
 ;
 ; 1,472 bytes defining 184 8x8-pixel glyphs (referenced via 61BC and plotted by
-; B1FB). Quazatron does not use ASCII: digits '0'-'9' are 0-9 letters 'A'-'Z'
-; are 10-35 wide letters 'M' and 'W' span two 8x8 cells (22+38 and 32+40), '.'
-; is 36 space is 37 UI/HUD/Grapple tiles occupy 41-121 the compact droid
-; designation font occupies 122-143 and the 28-tile metallic Quazatron logo
-; occupies 156-183. See the Fonts & Text Encoding page.
+; B1FB). Quazatron does not use ASCII: digits '0'-'9' are 00-09 letters 'A'-'Z'
+; are 0A-23 wide letters 'M' and 'W' span two 8x8 cells (16+26 and 20+28), '.'
+; is 24 space is 25 UI/HUD/Grapple tiles occupy 29-79 the compact droid
+; designation font occupies 7A-8F and the 28-tile metallic Quazatron logo
+; occupies 9C-B7. See the Fonts & Text Encoding page.
   DEFB $00,$1C,$3E,$36,$3E,$1C,$00,$00 ; Glyphs $00-$09: Digits 0-9
   DEFB $00,$3C,$3C,$0C,$0C,$0C,$00,$00 ;
   DEFB $00,$7C,$7E,$0E,$1C,$38,$7E,$7E ;
@@ -679,7 +679,7 @@
 ;
 ; 159 length-prefixed token strings (referenced via 61BE and printed by B265).
 ; Each token byte indexes (1-based) into the 226-entry custom-encoded word
-; dictionary at 77C0, while token 69 inserts a line break. See the Fonts & Text
+; dictionary at 77C0, while token 45 inserts a line break. See the Fonts & Text
 ; Encoding page.
   DEFB $05,$28,$29,$3A,$13,$10 ; Msg $01: "PREPARE TO ENGAGE / SECURITY DEVICE"
   DEFB $03,$36,$37,$35    ; Msg $02: "LOCKED IN COMBAT"
@@ -1021,7 +1021,7 @@
 ; Beeper sound effects table (16 effects)
 ;
 ; 16 eight-byte sound effect parameter records (referenced via 61C0 and played
-; by the IM2 interrupt handler at BD2D). Sound effect 17 (17) is generated
+; by the IM2 interrupt handler at BD2D). Sound effect 11 (17) is generated
 ; procedurally as white noise. See the Sound Effects page.
   DEFB $01,$FF,$02,$3B,$03,$04,$03,$00 ; SFX #01 ($01): ambient hum tick
   DEFB $10,$05,$08,$02,$00,$20,$04,$00 ; SFX #02 ($02): pulse laser fire
@@ -1328,8 +1328,8 @@
 ; Tape-loading briefing dossier (3 pages, reused as isometric backbuffer)
 ;
 ; Three pages of custom-encoded backstory displayed on screen by the tape
-; loader at 34048 while the remaining three game blocks load from tape.
-; Reclaimed at runtime from 32896 upwards as the offscreen isometric viewport
+; loader at 8500 while the remaining three game blocks load from tape.
+; Reclaimed at runtime from 8080 upwards as the offscreen isometric viewport
 ; pixel buffer.
   DEFB $1C,$1E,$0B,$13,$0E,$0C,$1D,$24,$25,$1D,$11,$0E,$25,$19,$15,$0A ; Page 1
   DEFB $17,$0E,$1D,$25,$1A,$1E,$0A,$1B,$1D,$0E,$0C,$11,$FF,$1D,$22,$19 ; ($7F00-$813C):
@@ -1424,7 +1424,7 @@
 ; Isometric architectural tile pointer table
 ;
 ; Pointer table of 46 valid entries (plus 4 zeroed slots and 1 alignment byte)
-; addressing strip-encoded AND-mask tile bitmaps in 9670-39935.
+; addressing strip-encoded AND-mask tile bitmaps in 9670-9BFF.
   DEFW $9670
   DEFW $9692
   DEFW $96B4
@@ -1596,7 +1596,7 @@
 
 ; Entity, droid, weapon, explosion and icon sprite pointer table
 ;
-; 85 pointer slots addressing strip-encoded OR/AND sprites in A4C4-44799. See
+; 85 pointer slots addressing strip-encoded OR/AND sprites in A4C4-AEFF. See
 ; the Graphics page.
   DEFW $A4C4
   DEFW $A51E
@@ -2188,7 +2188,9 @@
   DEFB $00                ; KLP 2 installed Drive byte (hi nibble = tier 0-7)
   DEFB $00                ; KLP 2 installed Chassis (hi) & Weapon (lo) byte
   DEFB $00                ; KLP 2 installed Power byte (hi nibble = tier 0-7)
-  DEFB $00                ; KLP 2 installed Device byte (lo nibble = tier 0-7)
+  DEFB $00                ; KLP 2 installed Device byte (bits 0-2 = tier; bit
+                          ; 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield,
+                          ; bit 7=Detector)
   DEFB $7F                ; KLP 2 entity type marker ($7F)
   DEFB $00                ; KLP 2 world X coordinate
   DEFB $00                ; KLP 2 world Y coordinate
@@ -2345,7 +2347,7 @@
 ;
 ; Advances a ZX Spectrum display file address in HL down by one 8-pixel
 ; character row (32 bytes), crossing screen thirds cleanly. Returns with carry
-; clear if the new address reaches or exceeds attribute RAM (22528).
+; clear if the new address reaches or exceeds attribute RAM (5800).
 ;
 ;   HL Display file address
 ; O:HL Next character row address
@@ -2371,22 +2373,22 @@
 ; SPRITE BINARY FORMAT: Byte 0 = strip_count (1..20 vertical strips). Followed
 ; by strip_count variable-length strips, each formatted as: [0] signed 8-bit
 ; X_offset (pixels from AF0E); [1] signed 8-bit Y_offset (pixels from AF10);
-; [2] mode_and_height byte — bit 7 (128) = AND-mask mode (CPL + AND (HL),
-; clears 1-bits to bright paper), bit 6 (64) = COPY overwrite (NOP + NOP), bits
-; 7&6 clear = OR draw mode (NOP + OR (HL), sets 1-bits to black ink), bits 0-5
-; (& 63) = strip height H (1..63 rows, 0 returns immediately); [3..3+H-1] H raw
+; [2] mode_and_height byte — bit 7 (80) = AND-mask mode (CPL + AND (HL), clears
+; 1-bits to bright paper), bit 6 (40) = COPY overwrite (NOP + NOP), bits 7&6
+; clear = OR draw mode (NOP + OR (HL), sets 1-bits to black ink), bits 0-5 (&
+; 3F) = strip height H (1..63 rows, 0 returns immediately); [3..3+H-1] H raw
 ; 1-byte bitmap rows (MSB = leftmost pixel).
 ;
 ; HORIZONTAL +7 BIAS & 4-WAY SELF-MODIFYING DISPATCH: Adding +7 to (base_X +
 ; X_offset) maps every strip that touches the 32-pixel buffer (X = -7..+31)
-; into the unsigned range 0..38 (0-38); anything outside is clipped in one
-; check (45432). The low 3 bits (X_biased & 7) are written directly into three
-; JR displacements (45396 45458 45494) ahead of 7x ADD HL,HL chains so each
-; bitmap byte is shifted left (7 - shift) bits in one unrolled jump, while the
-; upper bits (X_biased >> 3, AF1B = 0..4) dispatch to one of four unrolled
-; 4-byte-stride loops: exact byte-aligned fast path when shift == 7 (45522),
-; left-edge clipped when col == 0 (45486), right-edge clipped when col == 4
-; (45450), or general 2-byte shifted loop when col == 1..3 (45388).
+; into the unsigned range 0..38 (00-26); anything outside is clipped in one
+; check (B178). The low 3 bits (X_biased & 7) are written directly into three
+; JR displacements (B154 B192 B1B6) ahead of 7x ADD HL,HL chains so each bitmap
+; byte is shifted left (7 - shift) bits in one unrolled jump, while the upper
+; bits (X_biased >> 3, AF1B = 0..4) dispatch to one of four unrolled
+; 4-byte-stride loops: exact byte-aligned fast path when shift == 7 (B1D2),
+; left-edge clipped when col == 0 (B1AE), right-edge clipped when col == 4
+; (B18A), or general 2-byte shifted loop when col == 1..3 (B14C).
 ;
 ; HL Pointer to strip-encoded sprite data (from 9603 or A403)
 ; $AF0E Signed 16-bit base X pixel coordinate inside 32-pixel buffer
@@ -2432,8 +2434,8 @@
   AND $07
   LD ($B154),A            ; Patch JR displacement in General loop ($B154),
                           ; Right-clip ($B192) & Left-clip ($B1B6)
-  LD ($B192),A            ; Self-modify sprite blitter instruction at 45458
-  LD ($B1B6),A            ; Self-modify sprite blitter instruction at 45494
+  LD ($B192),A            ; Self-modify sprite blitter instruction at B192
+  LD ($B1B6),A            ; Self-modify sprite blitter instruction at B1B6
 ; Decode strip Y_offset (byte 1) and mode_and_height (byte 2): select the
 ; 2-byte opcode pair (B, A) for AND-mask ($2F/$A6 = CPL; AND (HL)), COPY
 ; ($00/$00), or OR ($00/$B6 = NOP; OR (HL)), and patch all five write sites
@@ -2463,17 +2465,17 @@
   LD A,$B6
   LD ($B15F),A            ; Patch opcode 2 (AND/OR/NOP) at all 5 write sites:
                           ; $B15F, $B164, $B1DA, $B1C2, $B19D
-  LD ($B164),A            ; Self-modify sprite blitter instruction at 45412
-  LD ($B1DA),A            ; Self-modify sprite blitter instruction at 45530
-  LD ($B1C2),A            ; Self-modify sprite blitter instruction at 45506
-  LD ($B19D),A            ; Self-modify sprite blitter instruction at 45469
+  LD ($B164),A            ; Self-modify sprite blitter instruction at B164
+  LD ($B1DA),A            ; Self-modify sprite blitter instruction at B1DA
+  LD ($B1C2),A            ; Self-modify sprite blitter instruction at B1C2
+  LD ($B19D),A            ; Self-modify sprite blitter instruction at B19D
   LD A,B                  ; Patch opcode 1 (CPL/NOP) at all 5 write sites:
                           ; $B15E, $B163, $B19C, $B1C1, $B1D9
-  LD ($B15E),A            ; Self-modify sprite blitter instruction at 45406
-  LD ($B163),A            ; Self-modify sprite blitter instruction at 45411
-  LD ($B19C),A            ; Self-modify sprite blitter instruction at 45468
-  LD ($B1C1),A            ; Self-modify sprite blitter instruction at 45505
-  LD ($B1D9),A            ; Self-modify sprite blitter instruction at 45529
+  LD ($B15E),A            ; Self-modify sprite blitter instruction at B15E
+  LD ($B163),A            ; Self-modify sprite blitter instruction at B163
+  LD ($B19C),A            ; Self-modify sprite blitter instruction at B19C
+  LD ($B1C1),A            ; Self-modify sprite blitter instruction at B1C1
+  LD ($B1D9),A            ; Self-modify sprite blitter instruction at B1D9
   LD A,C                  ; Mask bits 0-5 of mode_and_height to get strip
                           ; height H (0..63) in C
   AND $3F
@@ -2748,7 +2750,7 @@
 ; Print custom-encoded string at screen address
 ;
 ; Plots a length-prefixed string of custom glyph indices at HL onto the
-; Spectrum display file at DE using the 184-glyph custom font at 6DF9. Byte 255
+; Spectrum display file at DE using the 184-glyph custom font at 6DF9. Byte FF
 ; triggers a double-row newline from B263.
 ;
 ; HL Address of length-prefixed custom-encoded string
@@ -2836,7 +2838,7 @@
 ;
 ; Prints the A-th compressed sentence from 73B9 (via 61BE) at screen address
 ; DE, looking up each word in 77C0 via B1ED and inserting spaces automatically
-; (except after newline token 69).
+; (except after newline token 45).
 ;
 ; A 1-based sentence index into 73B9
 ; DE Screen display file address
@@ -2879,7 +2881,7 @@
 
 ; Batch-print list of positioned strings and sentences
 ;
-; Processes a 255-terminated list of 3-byte records at HL: (ID, screen_LO,
+; Processes a FF-terminated list of 3-byte records at HL: (ID, screen_LO,
 ; screen_HI), dispatching to B265 (sentences), B1E6 (UI tile strings), or B1ED
 ; (dictionary words).
 ;
@@ -2922,8 +2924,8 @@
 
 ; Fill viewport pixel bitmap (top 19 rows)
 ;
-; Fills the upper 19 character rows of the Spectrum display file (16384-20479
-; and 20480-22367 leaving the bottom 5-row HUD panel untouched) with byte A.
+; Fills the upper 19 character rows of the Spectrum display file (4000-4FFF and
+; 5000-575F leaving the bottom 5-row HUD panel untouched) with byte A.
 ;
 ; A Fill byte ($00 to clear, $FF to fill solid)
   LD HL,$4000             ; Point HL at top of Spectrum display file ($4000)
@@ -2947,8 +2949,8 @@
 
 ; Fill viewport attribute area (top 19 rows)
 ;
-; Fills the upper 19 character rows of the attribute file (22528-23135 608
-; bytes) with attribute byte A.
+; Fills the upper 19 character rows of the attribute file (5800-5A5F 608 bytes)
+; with attribute byte A.
 ;
 ; A Attribute byte
   LD HL,$5800             ; Fill top 19 attribute rows ($5800-$5A5F, 608
@@ -2963,9 +2965,9 @@
 ;
 ; Steve Turner's built-in live hex memory monitor/editor, still called on every
 ; input poll by B61F but disabled immediately before release by an
-; unconditional RET at 45827. When re-enabled (POKE 45827,200 + press '1', or
+; unconditional RET at B303. When re-enabled (POKE 45827,200 + press '1', or
 ; POKE 46115,1), it displays and edits RAM live across the top row of the
-; screen and jumps to 63247 on key '0'. See Trivia and Pokes.
+; screen and jumps to F70F on key '0'. See Trivia and Pokes.
 ;
 ; Entry check: if the hidden monitor is inactive, poll key '1' and hit the
 ; unconditional RET at $B303 that Steve Turner placed before retail release.
@@ -3161,9 +3163,9 @@
 
 ; Hidden hex monitor state and display string buffer
 ;
-; 35 bytes of local state for B2F4: cursor nibble index (46081), watched
-; address (46082), edit byte (46084), mode (46085), display string (46086), and
-; active flag (46115).
+; 35 bytes of local state for B2F4: cursor nibble index (B401), watched address
+; (B402), edit byte (B404), mode (B405), display string (B406), and active flag
+; (B423).
   DEFB $00,$00,$00,$00,$00,$1C,$00,$00
   DEFB $00,$00,$24,$00,$00,$24,$00,$24
   DEFB $24,$00,$00,$00,$00,$00,$00,$00
@@ -3173,7 +3175,7 @@
 ; Blit clipped 4-column dirty rectangle to screen
 ;
 ; Copies a 4-character-wide offscreen buffer rectangle directly onto the
-; Spectrum display file (16384-21247), clipping cleanly against the 32x152
+; Spectrum display file (4000-52FF), clipping cleanly against the 32x152
 ; viewport boundaries using self-modified unrolled loops.
 ;
 ; Clip the dirty rectangle vertically against the 152-pixel viewport height
@@ -3245,12 +3247,12 @@
   ADD HL,HL
   ADD HL,DE
   LD A,C
-  LD ($B4D3),A            ; Self-modify dirty-rect blitter loop at 46291
+  LD ($B4D3),A            ; Self-modify dirty-rect blitter loop at B4D3
   ADD A,A
   ADD A,A
   NEG
   ADD A,$10
-  LD ($B4C1),A            ; Self-modify dirty-rect blitter loop at 46273
+  LD ($B4C1),A            ; Self-modify dirty-rect blitter loop at B4C1
   LD A,($AF15)            ; Load A from blitter destination pixel Y (0-151)
   LD C,A
   ADD A,A
@@ -3451,8 +3453,8 @@
 
 ; Pseudo-random number generator (ROM-seeded)
 ;
-; Generates a pseudo-random byte in A by walking an incrementing pointer
-; (46522) across the ZX Spectrum ROM (0-16383).
+; Generates a pseudo-random byte in A by walking an incrementing pointer (B5BA)
+; across the ZX Spectrum ROM (00-3FFF).
 ;
 ; O:A Pseudo-random byte (0-255)
   LD ($B5B8),HL           ; Store HL in PRNG saved HL register
@@ -3471,12 +3473,12 @@
 
 ; PRNG saved HL and ROM pointer variables
 ;
-; 4 bytes of local storage for B5A3 (46520 saved HL, 46522 ROM index).
+; 4 bytes of local storage for B5A3 (B5B8 saved HL, B5BA ROM index).
   DEFB $00,$00,$00,$00
 
 ; Paint attribute rectangles from descriptor list
 ;
-; Reads a 255-terminated list of 5-byte records at HL: (width, height, attr_LO,
+; Reads a FF-terminated list of 5-byte records at HL: (width, height, attr_LO,
 ; attr_HI, attr_byte) and fills each attribute rectangle.
 ;
 ; HL Pointer to attribute rectangle descriptor list
@@ -3522,7 +3524,7 @@
 ; Display status text in bottom-left HUD bar
 ;
 ; Displays dictionary word A inside the left yellow status box of the bottom
-; HUD panel (20642), switching to flashing red/white (159) for 'DAMAGED' (34).
+; HUD panel (50A2), switching to flashing red/white (9F) for 'DAMAGED' (22).
 ;
 ; A Dictionary word index (1-based)
   LD ($B60C),A
@@ -3559,7 +3561,7 @@
 ; Read active keyboard or joystick controls
 ;
 ; Polls the selected control method (AFC4: 1=Keyboard, 2=Cursor/AGF,
-; 3=Sinclair, 4=Kempston port 31), computes signed directional deltas
+; 3=Sinclair, 4=Kempston port 1F), computes signed directional deltas
 ; (AFCD/AFCE) and edge-triggered fire (AFCA), and calls the disabled hex
 ; monitor B2F4.
 ;
@@ -3778,7 +3780,7 @@
 
 ; Delay counter and title-screen layout data
 ;
-; 61 bytes of local data including saved counter (46912) and pointer/coordinate
+; 61 bytes of local data including saved counter (B740) and pointer/coordinate
 ; tables.
   DEFB $00,$00,$50,$B7,$6D,$B7,$64,$B7
   DEFB $5B,$B7,$7A,$B7,$7C,$B7,$00,$EC
@@ -3815,7 +3817,7 @@
 ; Unpack BCD score and draw on HUD panel
 ;
 ; Unpacks the 3-byte BCD score (B050) into 6 font digits at B054 and prints
-; them at 20664.
+; them at 50B8.
   LD B,$03                ; Unpack 3 BCD score bytes into 6 font digits at
                           ; $B054-$B059 via RLD
   LD HL,$B050             ; Point HL at current score (3-byte packed BCD, 6
@@ -3855,7 +3857,7 @@
 
 ; Outer circuit-board border attribute and tile lists
 ;
-; 90 bytes defining attribute rectangles (47045) and tile strings (47086) for
+; 90 bytes defining attribute rectangles (B7C5) and tile strings (B7EE) for
 ; B7B8.
   DEFB $20,$01,$00,$58,$08,$1E,$01,$21
   DEFB $58,$0F,$01,$11,$20,$58,$08,$01
@@ -3929,7 +3931,7 @@
 
 ; Print target enemy droid code in HUD box
 ;
-; Displays the 2-character enemy droid designation (B062) at 20661.
+; Displays the 2-character enemy droid designation (B062) at 50B5.
   LD DE,$50B5             ; Point DE at HUD target droid code display ($50B5)
   LD HL,$B062             ; Point HL at length byte (2) of HUD target enemy
                           ; droid code string
@@ -4002,8 +4004,8 @@
 
 ; QUAZATRON title logo batch-print and attribute list
 ;
-; 18 bytes plotting UI tile strings 160 and 161 at 16521/16553 with
-; white/yellow attributes.
+; 18 bytes plotting UI tile strings A0 and A1 at 4089/40A9 with white/yellow
+; attributes.
   DEFB $A0,$89,$40,$A1,$A9,$40,$FF,$0E
   DEFB $01,$89,$58,$07,$0E,$01,$A9,$58
   DEFB $06,$FF
@@ -4109,7 +4111,7 @@
 
 ; Print full droid designation and class name
 ;
-; Prints 'UNIT..' followed by 'MEKNOTECH KLP 2' (127) or the 2-char droid code
+; Prints 'UNIT..' followed by 'MEKNOTECH KLP 2' (7F) or the 2-char droid code
 ; and class name decoded from 6BBE, including Easter-egg classes 'ST'
 ; (PROGRAMMER) and 'AB' (ANDREWOID).
 ;
@@ -4200,7 +4202,7 @@
 
 ; Convert mini-font droid code byte to standard font glyph
 ;
-; Translates a compact droid glyph code (122-143) via 47725.
+; Translates a compact droid glyph code (7A-8F) via BA6D.
 ;
 ;   DE Pointer to mini-font code byte
 ; O:A Standard font glyph code
@@ -4215,8 +4217,8 @@
 
 ; Droid class suffix word-index and mini-font translation tables
 ;
-; 36 bytes: suffix word indices (47712), 2-char buffer (47722), mini-font
-; translation table (47725), and saved pointer (47746).
+; 36 bytes: suffix word indices (BA60), 2-char buffer (BA6A), mini-font
+; translation table (BA6D), and saved pointer (BA82).
   DEFB $0D,$0C,$0C,$0D,$0D,$0E,$0E,$0F
   DEFB $0F,$10,$02,$00,$00,$1D,$0B,$00
   DEFB $01,$02,$03,$04,$05,$06,$07,$08
@@ -4514,8 +4516,9 @@
                           ; component byte
   AND A
   JP Z,$BBE0
-  LD ($AF8A),A            ; Store A in KLP 2 installed Device byte (lo nibble =
-                          ; tier 0-7)
+  LD ($AF8A),A            ; Store A in KLP 2 installed Device byte (bits 0-2 =
+                          ; tier; bit 4=Ram, bit 5=Laser Shield, bit
+                          ; 6=Disruptor Shield, bit 7=Detector)
   JR $BCB8
   LD A,($BCFB)
   CP $03
@@ -4617,7 +4620,7 @@
 ; IM2 interrupt handler and beeper sound effects engine
 ;
 ; 50 Hz IM 2 handler driving 16 tonal/sweep SFX from 772C plus procedural
-; white-noise explosion SFX 17 (48483) on port 254.
+; white-noise explosion SFX 17 (BD63) on port FE.
 ;
 ; Save alternate registers and check $B060 for a newly requested sound effect
 ; (1-16 tonal, 17 procedural white-noise explosion).
@@ -4753,7 +4756,7 @@
 
 ; Active sound effect channel buffer
 ;
-; 11 bytes holding active 8-byte SFX parameters (48637-48644) plus 3 timing
+; 11 bytes holding active 8-byte SFX parameters (BDFD-BE04) plus 3 timing
 ; bytes.
   DEFB $00,$00,$00,$00,$00,$00,$00,$00
   DEFB $03,$41,$44
@@ -4799,7 +4802,7 @@
 
 ; Render full 3D isometric city viewport into offscreen buffer
 ;
-; Renders the visible 16x16 isometric level map (AFB4) into 32896-38399 using
+; Renders the visible 16x16 isometric level map (AFB4) into 8080-95FF using
 ; diagonal half-tile columns, ramp geometry, stacked cliff walls (BFFF), and
 ; AND-mask tiles (9603).
 ;
@@ -5129,8 +5132,7 @@
 
 ; Pre-fill offscreen isometric buffer with $FF
 ;
-; Fills the offscreen viewport work buffer at (AF12) with 255 (solid black
-; ink).
+; Fills the offscreen viewport work buffer at (AF12) with FF (solid black ink).
   LD A,($AF17)            ; Load A from sprite/buffer height in pixel rows
   LD L,A
   LD H,$00
@@ -5150,8 +5152,8 @@
 
 ; Blit offscreen isometric viewport ($8300) to screen ($4000)
 ;
-; Copies the linear 19-row viewport backbuffer (33536-38399) to Spectrum
-; display RAM (16384-21247) and paints playfield/void attributes from B024.
+; Copies the linear 19-row viewport backbuffer (8300-95FF) to Spectrum display
+; RAM (4000-52FF) and paints playfield/void attributes from B024.
 ;
 ; Copy the 19-row linear offscreen viewport ($8300-$95FF) into the interleaved
 ; ZX Spectrum display file ($4000-$52FF).
@@ -5349,7 +5351,7 @@
 
 ; Unused RET byte
 ;
-; Single unused RET (201) padding byte.
+; Single unused RET (C9) padding byte.
   DEFB $C9
 
 ; Advance isometric column Y coordinate by 8 pixels
@@ -5365,7 +5367,7 @@
 
 ; Copy rendered column strip into linear viewport buffer
 ;
-; Transfers a rendered 4-byte-wide column strip from 32896 into 33536-38399.
+; Transfers a rendered 4-byte-wide column strip from 8080 into 8300-95FF.
   LD A,($AF14)            ; Load A from blitter destination screen column
                           ; (0-31)
   LD C,A
@@ -5439,7 +5441,7 @@
 
 ; Save background pixels behind entity sprite
 ;
-; Saves background bytes from 33536 into an entity save buffer prior to sprite
+; Saves background bytes from 8300 into an entity save buffer prior to sprite
 ; plotting.
   LD DE,($AF12)           ; Load DE from offscreen target buffer address
                           ; (16-bit)
@@ -5509,7 +5511,7 @@
 ; Insert entity into Z-sorted isometric sprite render list
 ;
 ; Inserts an 8-byte sprite record (AFB6) into the painter's-algorithm Z-sorted
-; list at 41760.
+; list at A320.
   LD HL,$A320             ; Scan $A320 Z-sorted render list to insert 8-byte
                           ; sprite record in ascending depth order
   LD DE,$0008
@@ -6217,7 +6219,7 @@
 
 ; Collision scratch byte and unreferenced code fragment
 ;
-; 1-byte local variable (50912) followed by 31 bytes of unreferenced code.
+; 1-byte local variable (C6E0) followed by 31 bytes of unreferenced code.
   DEFB $00,$B5,$23,$4E,$23,$5E,$23,$56
   DEFB $23,$7E,$23,$22,$EC,$B5,$EB,$57
   DEFB $3E,$20,$90,$5F,$3A,$EB,$B5,$47
@@ -6227,27 +6229,26 @@
 ;
 ; Full Paradroid-style real-time circuit-board duel: announces the target
 ; droid, procedurally generates the 12-row dual-side circuit board in scratch
-; RAM (59136-59327), renders the circuit layout, computes each side's pulse
+; RAM (E700-E7BF), renders the circuit layout, computes each side's pulse
 ; budget from their Power units, lets the player pick a colour, runs the timed
 ; pulse-placement duel against the enemy AI, and resolves victory (BBAB),
-; deadlock (rematch), or defeat burnout (52054).
+; deadlock (rematch), or defeat burnout (CB56).
 ;
-; BOARD MEMORY LAYOUT (59136-59327 192 bytes): Two mirrored 12-row x 4-column
-; grids of 2-byte cells (8 bytes/row): Left side occupies 59136-59231 (48
-; cells) and Right side occupies 59232-59327 (48 cells). Each 2-byte cell holds
-; (type, attr_flags): type 0 = blank/wire break ($25), 1 = 3-row vertical
-; bridge top cap ($75), 2 = vertical bridge middle bar ($76), 3 = vertical
-; bridge bottom cap ($77), 4 = inverter/crossover node ($9B, flips pulse to
-; opponent's colour), 5 = directional diode/bridge entry ($74/$73 mirrored), 6
-; = plain horizontal wire ($78, initial default), 7 = directional
-; repeater/booster diode ($73/$74 mirrored). Byte 1 stores the screen attribute
-; colour in bits 0-6 and a wire-break flag in bit 7 (128): when set, the
-; renderer (51384) erases the 2 horizontal wire cells immediately following
-; that gate.
+; BOARD MEMORY LAYOUT (E700-E7BF 192 bytes): Two mirrored 12-row x 4-column
+; grids of 2-byte cells (8 bytes/row): Left side occupies E700-E75F (48 cells)
+; and Right side occupies E760-E7BF (48 cells). Each 2-byte cell holds (type,
+; attr_flags): type 0 = blank/wire break ($25), 1 = 3-row vertical bridge top
+; cap ($75), 2 = vertical bridge middle bar ($76), 3 = vertical bridge bottom
+; cap ($77), 4 = inverter/crossover node ($9B, flips pulse to opponent's
+; colour), 5 = directional diode/bridge entry ($74/$73 mirrored), 6 = plain
+; horizontal wire ($78, initial default), 7 = directional repeater/booster
+; diode ($73/$74 mirrored). Byte 1 stores the screen attribute colour in bits
+; 0-6 and a wire-break flag in bit 7 (80): when set, the renderer (C8B8) erases
+; the 2 horizontal wire cells immediately following that gate.
 ;
-; PROCEDURAL GENERATION (51002-51322): After pre-filling all 96 cells with
-; ($06, $10) plain wire, the generator scans both sides (52919 = 2 then 1), all
-; 12 rows (52920 = 12..1), and the 2 interior gate columns (52921 = 2..1, i.e.
+; PROCEDURAL GENERATION (C73A-C87A): After pre-filling all 96 cells with ($06,
+; $10) plain wire, the generator scans both sides (CEB7 = 2 then 1), all 12
+; rows (CEB8 = 12..1), and the 2 interior gate columns (CEB9 = 2..1, i.e.
 ; columns 1 and 2; columns 0 and 3 are updated as neighbours of
 ; bridges/breaks). For each plain wire cell (type 6), a 4-bit PRNG roll (B5A3 &
 ; $0F, 0-15) selects: 0 (1/16) = type 7 diode; 1 (1/16, if >=3 rows left and
@@ -7057,7 +7058,7 @@
 
 ; Look up and print Grapple node graphic glyph
 ;
-; Maps a Grapple element index via 52999 and plots it with CBDE.
+; Maps a Grapple element index via CF07 and plots it with CBDE.
   LD HL,$CF07
   LD C,A
   LD B,$00
@@ -7118,7 +7119,7 @@
 ; Select left or right Grapple side parameters
 ;
 ; Configures board addresses and colours for player 1 or player 2 based on
-; 52919.
+; CEB7.
   LD A,($CEB7)            ; Load A from Grapple active side selector (1=left,
                           ; 2=right)
   DEC A
@@ -7210,7 +7211,7 @@
 
 ; Advance Grapple pulse row cursor
 ;
-; Updates active pulse coordinates (52951/52952) and side pointers.
+; Updates active pulse coordinates (CED7/CED8) and side pointers.
   LD ($CED7),A            ; Store A in Grapple active pulse row (0-11)
   LD A,B
   LD ($CED8),A            ; Store A in Grapple active pulse column/side
@@ -7468,7 +7469,7 @@
 
 ; Decrement active Grapple pulse timers
 ;
-; Ticks down remaining pulse lifetimes in 52955.
+; Ticks down remaining pulse lifetimes in CEDB.
   LD HL,$CEDB             ; Point HL at Grapple active pulse timer array
   LD A,(HL)
   AND A
@@ -7493,7 +7494,7 @@
 
 ; Display Grapple status banner ('DEADLOCK', 'FAILED', 'COMPLETE')
 ;
-; Prints a Grapple result banner from 52915 and pauses briefly.
+; Prints a Grapple result banner from CEB3 and pauses briefly.
   LD E,A
   LD ($CEB2),A            ; Store A in Grapple status banner index
   LD D,$00
@@ -7598,7 +7599,7 @@
 
 ; Terminal menu icon coordinates and attribute template
 ;
-; 31 bytes defining terminal icon positions (53250) and attribute box (53275).
+; 31 bytes defining terminal icon positions (D002) and attribute box (D01B).
   DEFB $06,$48,$27,$26,$59,$06,$0C,$48
   DEFB $28,$2C,$59,$04,$12,$48,$29,$32
   DEFB $59,$03,$18,$48,$2A,$38,$59,$02
@@ -8072,7 +8073,7 @@
 ; Inter-level Lift controller and level transfer
 ;
 ; Displays the city schematic (D452), matches KLP 2's tile against the 21-entry
-; lift table (6C88), animates lift travel with SFX 14/15 and transfers KLP 2 to
+; lift table (6C88), animates lift travel with SFX 0E/0F and transfers KLP 2 to
 ; the chosen level.
 ;
 ; Draw the 8-level city schematic and locate KLP 2's current (level, tile X,
@@ -8238,7 +8239,8 @@
   SUB $1C
   LD ($AF1F),A            ; Store A in KLP 2 level spawn camera Y
   CALL $D45F              ; Call D45F to draw 8 level bars on schematic
-                          ; (highlighting active levels red with Detector)
+                          ; (intended to highlight active levels red with
+                          ; Detector; bugged at $D498)
   CALL $B68B              ; Call B68B to wait for all directional and fire
                           ; controls to be released
   JP $D3C4
@@ -8246,12 +8248,23 @@
 
 ; Draw 8-level city map and lift shaft schematic
 ;
-; Draws the 8 horizontal level bars (6D07) and 8 vertical lift shafts (6D30),
-; highlighting active levels in red when a Detector is fitted.
-  LD A,$03
+; Draws the 8 horizontal level bars (6D07) and 8 vertical cyan lift shafts
+; (6D30). Each 8-cell level bar is coloured white (07) for KLP 2's current
+; level (AF0B), yellow (06) when cleared or without a Detector, and is intended
+; to be coloured bright red (42) for active levels when a Detector (AF8A bit 7)
+; is fitted. However, a bug at D498 loads <code>HL = $60EE</code> (unused
+; zeroed RAM between the BASIC loader and the Z80 stack) instead of 8078 (the
+; actual 8-byte remaining-droids-per-level array updated by DF6C, D971, and
+; E3DA), so active levels are never highlighted in red in the retail release.
+;
+; Clear top 19 viewport rows to magenta-on-black ink ($03) and solid bitmap
+; ($FF), then draw the blue circuit-board border ($B7B8).
+  LD A,$03                ; Attribute $03 = magenta ink on black paper (initial
+                          ; viewport fill)
   CALL $B2E7              ; Call B2E7 to fill top 19 viewport attribute rows
                           ; with A
-  LD A,$FF
+  LD A,$FF                ; Bitmap $FF = solid filled pixels before drawing
+                          ; schematic cutouts
   CALL $B2C9              ; Call B2C9 to fill top 19 viewport bitmap rows with
                           ; A
   CALL $B7B8              ; Call B7B8 to draw outer blue circuit-board border
@@ -8260,11 +8273,14 @@
                           ; schematic entries ($6D07)
   XOR A
   LD ($AFAC),A            ; Store A in terminal/map loop index
+; Loop over the 8 horizontal level bars in $6D07 (each 5-byte entry = UI string
+; ID, screen bitmap addr, attribute addr; terminated by $FF).
   LD A,(HL)
-  CP $FF
+  CP $FF                  ; End of $6D07 level-bar table ($FF terminator) ->
+                          ; draw lift shafts ($D4B7)
   JR Z,$D4B7
   INC HL
-  LD E,(HL)
+  LD E,(HL)               ; DE = screen bitmap destination for this level bar
   INC HL
   LD D,(HL)
   INC HL
@@ -8275,54 +8291,86 @@
                           ; (saving line start)
   LD HL,($AF01)           ; Load HL from general scratch pointer (terminal/map
                           ; tables)
-  LD E,(HL)
+  LD E,(HL)               ; DE = screen attribute address for this level bar's
+                          ; 8 character cells
   INC HL
   LD D,(HL)
   INC HL
   LD ($AF01),HL           ; Store HL in general scratch pointer (terminal/map
                           ; tables)
+; Choose the 8-cell attribute colour for level C (0-7): white ($07) for KLP 2's
+; current level ($AF0B), bright red ($42) for active levels when a Detector is
+; fitted ($AF8A bit 7), or yellow ($06) otherwise.
   LD A,($AFAC)            ; Load A from terminal/map loop index
-  LD C,A
+  LD C,A                  ; C = current level index (0..7); increment $AFAC for
+                          ; next iteration
   INC A
   LD ($AFAC),A            ; Store A in terminal/map loop index
   LD A,($AF0B)            ; Load A from current city level (0-7)
-  CP C
-  JR Z,$D4AA
-  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (lo nibble
-                          ; = tier 0-7)
-  AND $80
-  JR Z,$D4A6
-  LD HL,$60EE
+  CP C                    ; Is this level C equal to KLP 2's current level
+                          ; ($AF0B)?
+  JR Z,$D4AA              ; Yes -> highlight current level bar in white ($07 at
+                          ; $D4AA)
+; BUG (Detector map highlight broken): When bit 7 of $AF8A (Detector, Device
+; byte $81) is set, $D498 loads HL = $60EE instead of $8078 (the real 8-byte
+; remaining-droids-per-level array initialised at $DF6C, decremented at $D971,
+; and summed at $E3DA). Addresses $60EE-$60F5 lie in the unused zero-filled RAM
+; gap ($5D33-$6170) between the BASIC loader/variables and the Z80 stack below
+; RAMTOP ($61A8, CLEAR 25000). Nothing in Quazatron ever writes to $60EE-$60F5,
+; so (HL) is always 0 and active levels are never highlighted in red unless
+; patched with POKE 54425,120 : POKE 54426,128.
+  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                          ; tier; bit 4=Ram, bit 5=Laser Shield, bit
+                          ; 6=Disruptor Shield, bit 7=Detector)
+  AND $80                 ; Test bit 7 ($80) of KLP 2's Device byte = Detector
+                          ; installed (Device $81)
+  JR Z,$D4A6              ; No Detector installed -> paint level bar yellow
+                          ; ($06 at $D4A6)
+  LD HL,$60EE             ; BUG: loads $60EE (unused zeroed RAM!) instead of
+                          ; $8078 (remaining droids per level)
   LD B,$00
-  ADD HL,BC
-  LD A,(HL)
-  AND A
-  JR Z,$D4A6
-  LD A,$42
+  ADD HL,BC               ; HL = $60EE + level C ($60EE-$60F5; always $00 on a
+                          ; 48K Spectrum!)
+  LD A,(HL)               ; Read supposed remaining-droid count for level C
+                          ; (always 0 due to $60EE bug)
+  AND A                   ; Test whether any active droids remain on level C
+  JR Z,$D4A6              ; Zero (always taken unless $60EE+C is non-zero) ->
+                          ; paint bar yellow ($06)
+  LD A,$42                ; Non-zero -> attribute $42 = BRIGHT red ink on black
+                          ; paper (active level)
   JR $D4AC
-  LD A,$06
+  LD A,$06                ; Attribute $06 = yellow ink on black paper (cleared
+                          ; level or no Detector)
   JR $D4AC
-  LD A,$07
-  LD B,$08
+  LD A,$07                ; Attribute $07 = white ink on black paper (KLP 2's
+                          ; current level)
+  LD B,$08                ; Paint all 8 horizontal attribute cells of the level
+                          ; bar with A
   LD (DE),A
   INC DE
   DJNZ $D4AE
   LD HL,($AF01)           ; Load HL from general scratch pointer (terminal/map
                           ; tables)
   JR $D466
+; Draw the 8 vertical lift shafts from $6D30 (each 5-byte entry = screen bitmap
+; addr, height in char rows, attribute addr): paint cyan ($05) down the shaft
+; attributes and stamp the 1-cell shaft glyph ($D4FE) down each row.
   LD HL,($61B8)           ; Load HL from master pointer to 8 lift shaft
                           ; schematic entries ($6D30)
   LD A,(HL)
-  CP $FF
+  CP $FF                  ; End of $6D30 lift-shaft table ($FF terminator) ->
+                          ; return ($D500)
   JR Z,$D500
-  LD E,(HL)
+  LD E,(HL)               ; DE = top screen bitmap address of this vertical
+                          ; lift shaft
   INC HL
   LD D,(HL)
   INC HL
-  LD A,(HL)
+  LD A,(HL)               ; Save shaft height (in character rows) into $AF06
   LD ($AF06),A            ; Store A in general loop / height counter
   INC HL
-  LD C,(HL)
+  LD C,(HL)               ; BC = top screen attribute address of this vertical
+                          ; lift shaft
   INC HL
   LD B,(HL)
   INC HL
@@ -8332,17 +8380,21 @@
   LD H,B
   LD L,C
   LD B,A
-  LD A,$05
+  LD A,$05                ; Attribute $05 = cyan ink on black paper for each
+                          ; vertical shaft cell
   LD (HL),A
   LD A,B
-  LD BC,$0020
+  LD BC,$0020             ; Step attribute pointer HL down 1 character row (+32
+                          ; bytes)
   ADD HL,BC
   LD B,A
   DJNZ $D4D5
-  LD HL,$D4FE
+  LD HL,$D4FE             ; HL = 1-glyph lift shaft template ($D4FE: len 1,
+                          ; tile $27)
   CALL $B1FB              ; Call B1FB to print custom-encoded string at DE
                           ; (saving line start)
-  LD A,E
+  LD A,E                  ; Advance bitmap pointer DE down 1 character row (+31
+                          ; after $B1FB's +1)
   ADD A,$1F
   LD E,A
   JR NC,$D4F0
@@ -8395,7 +8447,7 @@
 
 ; Spawn projectile or explosion effect entity
 ;
-; Appends a new projectile or explosion into 40960 at (B012) and triggers
+; Appends a new projectile or explosion into A000 at (B012) and triggers
 ; weapon/explosion SFX.
   LD HL,($B012)           ; Load HL from current tail pointer of active entity
                           ; table $A000 (16-bit)
@@ -8487,8 +8539,8 @@
 
 ; Main active entity update loop (KLP 2, enemy droids, AI & combat)
 ;
-; Walks 40960 handling player input, weapon firing, enemy AI, combat damage
-; (DE42), droid explosions (10-50 pts + SFX 17), and Grapple initiation (C700).
+; Walks A000 handling player input, weapon firing, enemy AI, combat damage
+; (DE42), droid explosions (10-50 pts + SFX 11), and Grapple initiation (C700).
 ;
 ; Poll controls & Pause ('H'), reset the Z-sorted render list ($A320), and
 ; iterate through all active entities in $A000 (KLP 2, enemy droids,
@@ -8745,8 +8797,9 @@
   RRA
   AND $1E
   LD C,A
-  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (lo nibble
-                          ; = tier 0-7)
+  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                          ; tier; bit 4=Ram, bit 5=Laser Shield, bit
+                          ; 6=Disruptor Shield, bit 7=Detector)
   AND $10
   ADD A,C
   LD C,A
@@ -8906,8 +8959,9 @@
   RRA
   AND $1E
   LD C,A
-  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (lo nibble
-                          ; = tier 0-7)
+  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                          ; tier; bit 4=Ram, bit 5=Laser Shield, bit
+                          ; 6=Disruptor Shield, bit 7=Detector)
   AND $20
   JR Z,$D8AF
   SRA B
@@ -9185,7 +9239,7 @@
 
 ; Update KLP 2 turret orientation and weapon animation
 ;
-; Selects KLP 2's chassis/turret sprite from 42003/42027 based on installed
+; Selects KLP 2's chassis/turret sprite from A413/A42B based on installed
 ; weapon and facing.
   LD A,($AFA2)            ; Load A from KLP 2 current facing direction (0-7)
   AND A
@@ -9333,9 +9387,8 @@
 
 ; Render all Z-sorted sprites, droid designations and hover shadows
 ;
-; Walks 41760 saves backgrounds (C20D), queues dirty rects (41681), plots
-; shadows and sprites (B07D), and stamps 2-char enemy droid designations (6BBE
-; + 6DF9).
+; Walks A320 saves backgrounds (C20D), queues dirty rects (A2D1), plots shadows
+; and sprites (B07D), and stamps 2-char enemy droid designations (6BBE + 6DF9).
   LD E,A
   LD HL,$DB4D
 ; This entry point is used by the routines at DA9A, DB55 and DB79.
@@ -9689,7 +9742,7 @@
 
 ; Check entity-to-entity bounding-box collision
 ;
-; Tests active entity (AF77-AF79) against every other entity in 40960 for 3D
+; Tests active entity (AF77-AF79) against every other entity in A000 for 3D
 ; proximity collision.
   LD HL,$A000             ; Point HL at active droid and projectile entity
                           ; table ($A000)
@@ -9804,10 +9857,10 @@
 
 ; Main game entry point, IM2 setup, city/level init & main game loop
 ;
-; Primary entry point (PC = 56944). Installs IM 2 (BD2D), runs Control
-; Selection (B926) and Title screen, spawns 8x12 procedural droids in 41392
-; renders the isometric level (BE38), and executes the main gameplay and
-; smooth-scrolling loop.
+; Primary entry point (PC = DE70). Installs IM 2 (BD2D), runs Control Selection
+; (B926) and Title screen, spawns 8x12 procedural droids in A1B0 renders the
+; isometric level (BE38), and executes the main gameplay and smooth-scrolling
+; loop.
 ;
 ; Install the IM 2 interrupt handler (writing 'JP $BD2D' at $E6E6 and filling
 ; $9C00-$9D00 with $E6), then display the Control Selection menu and
@@ -10557,8 +10610,9 @@
   JR $E387
   CALL $C05A              ; Call C05A to blit offscreen isometric viewport
                           ; ($8300) to screen ($4000) and update attributes
-  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (lo nibble
-                          ; = tier 0-7)
+  LD A,($AF8A)            ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                          ; tier; bit 4=Ram, bit 5=Laser Shield, bit
+                          ; 6=Disruptor Shield, bit 7=Detector)
   AND $40
   JR NZ,$E386
   LD A,($AF88)            ; Load A from KLP 2 installed Chassis (hi) & Weapon
@@ -10990,7 +11044,7 @@
 
 ; Flush dirty-rectangle blit queue ($A2D1) to screen
 ;
-; Blits all AF09 queued dirty rectangles from 41681 to screen RAM via B424.
+; Blits all AF09 queued dirty rectangles from A2D1 to screen RAM via B424.
   LD HL,$A2D1             ; Point HL at dirty-rectangle screen blit queue
                           ; ($A2D1)
   LD ($AF18),HL           ; Store HL in current pointer into $A2D1 dirty-rect
@@ -11017,7 +11071,7 @@
 ; Reset KLP 2 to default starting components and full energy
 ;
 ; Copies KLP 2's starting 4-byte loadout from 6C00 to AF87, recalculates stats
-; via BA84, and sets max energy AFA9 = 63.
+; via BA84, and sets max energy AFA9 = 3F.
   LD HL,($61B2)           ; Load HL from master pointer to 34 droid component
                           ; loadouts ($6C00)
   LD DE,$AF87             ; Point DE at KLP 2 installed Drive byte (hi nibble =
@@ -11033,7 +11087,7 @@
 
 ; Compute level droid roster address ($A1B0 + A * 36)
 ;
-; Returns HL = 41392 + A * 36 (12 droids x 3 bytes for level A).
+; Returns HL = A1B0 + A * 36 (12 droids x 3 bytes for level A).
 ;
 ;   A Level number (0-7)
 ; O:HL Pointer into $A1B0 level droid roster
@@ -11085,7 +11139,7 @@
 
 ; Saved entity count and pointer during burnout animation
 ;
-; 3 bytes (59067 saved AF09, 59068 saved B012) used by E2E6.
+; 3 bytes (E6BB saved AF09, E6BC saved B012) used by E2E6.
   DEFB $00,$00,$00
 
 ; Saturating subtract C from (HL) [copy 2]

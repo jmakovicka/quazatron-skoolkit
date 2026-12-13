@@ -400,6 +400,25 @@ the ROM-seeded PRNG (#R$B5A3).</p>
 ; BUGS
 ; ============================================================================
 
+[Bug:detectorBug:The Detector never highlights active levels in red on the city map]
+Routine #R$D452 draws the 8-level city and lift-shaft schematic, colouring KLP 2's
+current level white (<code>$07</code>) and all other levels yellow
+(<code>$06</code>). When KLP 2 has a <strong>Detector</strong> installed (bit 7
+set in #R$AF8A, Device byte <code>$81</code>), #N$D491–#N$D4A4 is meant to check
+each level's remaining droid count and highlight active levels in
+<strong>bright red</strong> (<code>$42</code>). However, #N$D498 executes
+<code>LD HL,$60EE</code> instead of <code>LD HL,$8078</code>! Addresses
+#N$60EE–#N$60F5 sit in the empty, zero-filled RAM gap (#N$5D33–#N$6170) between
+the BASIC loader/variables (#N$5C00–#N$5D32) and the Z80 stack growing down from
+RAMTOP #N$61A8 (<code>CLEAR 25000</code>), while the game's first code/data block
+loads at #N$61A9. Nothing in Quazatron ever writes to #N$60EE–#N$60F5; the real
+8-byte remaining-droids-per-level table lives at #N$8078–#N$807F (initialised to
+12 per level at #N$DF6C, decremented on droid destruction at #N$D971, and summed
+for city completion at #N$E3DA). Because <code>($60EE + level)</code> is always
+<code>0</code>, the Detector's red active-level highlight never activates in the
+released game (likely a leftover address from an earlier development build before
+the table moved to #N$8078). See #LINK(Pokes)(Pokes) for the 2-byte fix.
+
 [Bug:hexMonitorCrash:Hidden hex monitor still polled and jumps to $F70F on '0']
 On every call to #R$B61F (read controls), the game still calls Steve Turner's
 disabled hex memory monitor at #R$B2F4, which checks #N$B423 and polls key '1'
@@ -472,6 +491,16 @@ the initials of author <strong>Steve R. Turner</strong>.
 ; ============================================================================
 ; POKES
 ; ============================================================================
+
+[Poke:fixDetector:Fix the broken Detector active-level map highlight]
+Patch the bugged <code>LD HL,$60EE</code> at #N$D498–#N$D49A inside #R$D452 so it
+reads the real remaining-droids-per-level array at #N$8078–#N$807F instead of
+unused zeroed RAM at #N$60EE–#N$60F5. With a Detector equipped (<code>$AF8A</code>
+bit 7 set), any non-current level that still contains active droids will now be
+highlighted in <strong>bright red</strong> (<code>$42</code>) on the lift and
+terminal city schematics:
+
+<code>POKE 54425, 120 : POKE 54426, 128</code>
 
 [Poke:enableHexMonitor:Re-enable Steve Turner's hidden Hex Memory Monitor]
 Changing the <code>RET</code> at #N$B303 back to <code>RET Z</code> allows

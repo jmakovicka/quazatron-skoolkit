@@ -3225,9 +3225,17 @@ g$AF00 DEFB $00                                                             ; sc
  $AF8A DEFB $00                                                             ; KLP 2
                                                                             ; installed
                                                                             ; Device
-                                                                            ; byte (lo
-                                                                            ; nibble =
-                                                                            ; tier 0-7)
+                                                                            ; byte (bits
+                                                                            ; 0-2 =
+                                                                            ; tier; bit
+                                                                            ; 4=Ram, bit
+                                                                            ; 5=Laser
+                                                                            ; Shield,
+                                                                            ; bit
+                                                                            ; 6=Disruptor
+                                                                            ; Shield,
+                                                                            ; bit
+                                                                            ; 7=Detector)
  $AF8B DEFB $7F                                                             ; KLP 2
                                                                             ; entity
                                                                             ; type
@@ -5865,8 +5873,9 @@ c$BBAB LD HL,$58C2   ;
                      ; byte
  $BC5A AND A         ;
  $BC5B JP Z,$BBE0    ;
- $BC5E LD ($AF8A),A  ; Store A in KLP 2 installed Device byte (lo nibble = tier
-                     ; 0-7)
+ $BC5E LD ($AF8A),A  ; Store A in KLP 2 installed Device byte (bits 0-2 = tier;
+                     ; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield,
+                     ; bit 7=Detector)
  $BC61 JR $BCB8      ;
 *$BC63 LD A,($BCFB)  ;
  $BC66 CP $03        ;
@@ -9517,8 +9526,9 @@ c$D356 CALL $B68B    ; Call #R$B68B to wait for all directional and fire
  $D441 AND $3C       ;
  $D443 SUB $1C       ;
  $D445 LD ($AF1F),A  ; Store A in KLP 2 level spawn camera Y
- $D448 CALL $D45F    ; Call #R$D45F to draw 8 level bars on schematic
-                     ; (highlighting active levels red with Detector)
+ $D448 CALL $D45F    ; Call #R$D45F to draw 8 level bars on schematic (intended
+                     ; to highlight active levels red with Detector; bugged at
+                     ; $D498)
 *$D44B CALL $B68B    ; Call #R$B68B to wait for all directional and fire
                      ; controls to be released
  $D44E JP $D3C4      ;
@@ -9526,12 +9536,26 @@ c$D356 CALL $B68B    ; Call #R$B68B to wait for all directional and fire
 
 ; Draw 8-level city map and lift shaft schematic
 ;
-; Draws the 8 horizontal level bars (#R$6D07) and 8 vertical lift shafts
-; (#R$6D30), highlighting active levels in red when a Detector is fitted.
-c$D452 LD A,$03      ;
+; Draws the 8 horizontal level bars (#R$6D07) and 8 vertical cyan lift shafts
+; (#R$6D30). Each 8-cell level bar is coloured white (#N$07) for KLP 2's
+; current level (#R$AF0B), yellow (#N$06) when cleared or without a Detector,
+; and is intended to be coloured bright red (#N$42) for active levels when a
+; Detector (#R$AF8A bit 7) is fitted. However, a bug at #N$D498 loads <code>HL
+; = $60EE</code> (unused zeroed RAM between the BASIC loader and the Z80 stack)
+; instead of #N$8078 (the actual 8-byte remaining-droids-per-level array
+; updated by #R$DF6C, #R$D971, and #R$E3DA), so active levels are never
+; highlighted in red in the retail release.
+;
+; .
+;
+; Clear top 19 viewport rows to magenta-on-black ink ($03) and solid bitmap
+; ($FF), then draw the blue circuit-board border ($B7B8).
+c$D452 LD A,$03      ; Attribute $03 = magenta ink on black paper (initial
+                     ; viewport fill)
  $D454 CALL $B2E7    ; Call #R$B2E7 to fill top 19 viewport attribute rows with
                      ; A
- $D457 LD A,$FF      ;
+ $D457 LD A,$FF      ; Bitmap $FF = solid filled pixels before drawing
+                     ; schematic cutouts
  $D459 CALL $B2C9    ; Call #R$B2C9 to fill top 19 viewport bitmap rows with A
  $D45C CALL $B7B8    ; Call #R$B7B8 to draw outer blue circuit-board border
 ; This entry point is used by the routine at #R$D356.
@@ -9539,11 +9563,14 @@ c$D452 LD A,$03      ;
                      ; entries ($6D07)
  $D462 XOR A         ;
  $D463 LD ($AFAC),A  ; Store A in terminal/map loop index
+; Loop over the 8 horizontal level bars in $6D07 (each 5-byte entry = UI string
+; ID, screen bitmap addr, attribute addr; terminated by $FF).
 *$D466 LD A,(HL)     ;
- $D467 CP $FF        ;
+ $D467 CP $FF        ; End of $6D07 level-bar table ($FF terminator) -> draw
+                     ; lift shafts ($D4B7)
  $D469 JR Z,$D4B7    ;
  $D46B INC HL        ;
- $D46C LD E,(HL)     ;
+ $D46C LD E,(HL)     ; DE = screen bitmap destination for this level bar
  $D46D INC HL        ;
  $D46E LD D,(HL)     ;
  $D46F INC HL        ;
@@ -9554,54 +9581,85 @@ c$D452 LD A,$03      ;
                      ; (saving line start)
  $D479 LD HL,($AF01) ; Load HL from general scratch pointer (terminal/map
                      ; tables)
- $D47C LD E,(HL)     ;
+ $D47C LD E,(HL)     ; DE = screen attribute address for this level bar's 8
+                     ; character cells
  $D47D INC HL        ;
  $D47E LD D,(HL)     ;
  $D47F INC HL        ;
  $D480 LD ($AF01),HL ; Store HL in general scratch pointer (terminal/map
                      ; tables)
+; Choose the 8-cell attribute colour for level C (0-7): white ($07) for KLP 2's
+; current level ($AF0B), bright red ($42) for active levels when a Detector is
+; fitted ($AF8A bit 7), or yellow ($06) otherwise.
  $D483 LD A,($AFAC)  ; Load A from terminal/map loop index
- $D486 LD C,A        ;
+ $D486 LD C,A        ; C = current level index (0..7); increment $AFAC for next
+                     ; iteration
  $D487 INC A         ;
  $D488 LD ($AFAC),A  ; Store A in terminal/map loop index
  $D48B LD A,($AF0B)  ; Load A from current city level (0-7)
- $D48E CP C          ;
- $D48F JR Z,$D4AA    ;
- $D491 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (lo nibble =
-                     ; tier 0-7)
- $D494 AND $80       ;
- $D496 JR Z,$D4A6    ;
- $D498 LD HL,$60EE   ;
+ $D48E CP C          ; Is this level C equal to KLP 2's current level ($AF0B)?
+ $D48F JR Z,$D4AA    ; Yes -> highlight current level bar in white ($07 at
+                     ; $D4AA)
+; BUG (Detector map highlight broken): When bit 7 of $AF8A (Detector, Device
+; byte $81) is set, $D498 loads HL = $60EE instead of $8078 (the real 8-byte
+; remaining-droids-per-level array initialised at $DF6C, decremented at $D971,
+; and summed at $E3DA). Addresses $60EE-$60F5 lie in the unused zero-filled RAM
+; gap ($5D33-$6170) between the BASIC loader/variables and the Z80 stack below
+; RAMTOP ($61A8, CLEAR 25000). Nothing in Quazatron ever writes to $60EE-$60F5,
+; so (HL) is always 0 and active levels are never highlighted in red unless
+; patched with POKE 54425,120 : POKE 54426,128.
+ $D491 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                     ; tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor
+                     ; Shield, bit 7=Detector)
+ $D494 AND $80       ; Test bit 7 ($80) of KLP 2's Device byte = Detector
+                     ; installed (Device $81)
+ $D496 JR Z,$D4A6    ; No Detector installed -> paint level bar yellow ($06 at
+                     ; $D4A6)
+ $D498 LD HL,$60EE   ; BUG: loads $60EE (unused zeroed RAM!) instead of $8078
+                     ; (remaining droids per level)
  $D49B LD B,$00      ;
- $D49D ADD HL,BC     ;
- $D49E LD A,(HL)     ;
- $D49F AND A         ;
- $D4A0 JR Z,$D4A6    ;
- $D4A2 LD A,$42      ;
+ $D49D ADD HL,BC     ; HL = $60EE + level C ($60EE-$60F5; always $00 on a 48K
+                     ; Spectrum!)
+ $D49E LD A,(HL)     ; Read supposed remaining-droid count for level C (always
+                     ; 0 due to $60EE bug)
+ $D49F AND A         ; Test whether any active droids remain on level C
+ $D4A0 JR Z,$D4A6    ; Zero (always taken unless $60EE+C is non-zero) -> paint
+                     ; bar yellow ($06)
+ $D4A2 LD A,$42      ; Non-zero -> attribute $42 = BRIGHT red ink on black
+                     ; paper (active level)
  $D4A4 JR $D4AC      ;
-*$D4A6 LD A,$06      ;
+*$D4A6 LD A,$06      ; Attribute $06 = yellow ink on black paper (cleared level
+                     ; or no Detector)
  $D4A8 JR $D4AC      ;
-*$D4AA LD A,$07      ;
-*$D4AC LD B,$08      ;
+*$D4AA LD A,$07      ; Attribute $07 = white ink on black paper (KLP 2's
+                     ; current level)
+*$D4AC LD B,$08      ; Paint all 8 horizontal attribute cells of the level bar
+                     ; with A
 *$D4AE LD (DE),A     ;
  $D4AF INC DE        ;
  $D4B0 DJNZ $D4AE    ;
  $D4B2 LD HL,($AF01) ; Load HL from general scratch pointer (terminal/map
                      ; tables)
  $D4B5 JR $D466      ;
+; Draw the 8 vertical lift shafts from $6D30 (each 5-byte entry = screen bitmap
+; addr, height in char rows, attribute addr): paint cyan ($05) down the shaft
+; attributes and stamp the 1-cell shaft glyph ($D4FE) down each row.
 *$D4B7 LD HL,($61B8) ; Load HL from master pointer to 8 lift shaft schematic
                      ; entries ($6D30)
 *$D4BA LD A,(HL)     ;
- $D4BB CP $FF        ;
+ $D4BB CP $FF        ; End of $6D30 lift-shaft table ($FF terminator) -> return
+                     ; ($D500)
  $D4BD JR Z,$D500    ;
- $D4BF LD E,(HL)     ;
+ $D4BF LD E,(HL)     ; DE = top screen bitmap address of this vertical lift
+                     ; shaft
  $D4C0 INC HL        ;
  $D4C1 LD D,(HL)     ;
  $D4C2 INC HL        ;
- $D4C3 LD A,(HL)     ;
+ $D4C3 LD A,(HL)     ; Save shaft height (in character rows) into $AF06
  $D4C4 LD ($AF06),A  ; Store A in general loop / height counter
  $D4C7 INC HL        ;
- $D4C8 LD C,(HL)     ;
+ $D4C8 LD C,(HL)     ; BC = top screen attribute address of this vertical lift
+                     ; shaft
  $D4C9 INC HL        ;
  $D4CA LD B,(HL)     ;
  $D4CB INC HL        ;
@@ -9611,17 +9669,21 @@ c$D452 LD A,$03      ;
  $D4D2 LD H,B        ;
  $D4D3 LD L,C        ;
  $D4D4 LD B,A        ;
-*$D4D5 LD A,$05      ;
+*$D4D5 LD A,$05      ; Attribute $05 = cyan ink on black paper for each
+                     ; vertical shaft cell
  $D4D7 LD (HL),A     ;
  $D4D8 LD A,B        ;
- $D4D9 LD BC,$0020   ;
+ $D4D9 LD BC,$0020   ; Step attribute pointer HL down 1 character row (+32
+                     ; bytes)
  $D4DC ADD HL,BC     ;
  $D4DD LD B,A        ;
  $D4DE DJNZ $D4D5    ;
-*$D4E0 LD HL,$D4FE   ;
+*$D4E0 LD HL,$D4FE   ; HL = 1-glyph lift shaft template ($D4FE: len 1, tile
+                     ; $27)
  $D4E3 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
- $D4E6 LD A,E        ;
+ $D4E6 LD A,E        ; Advance bitmap pointer DE down 1 character row (+31
+                     ; after $B1FB's +1)
  $D4E7 ADD A,$1F     ;
  $D4E9 LD E,A        ;
  $D4EA JR NC,$D4F0   ;
@@ -10023,8 +10085,9 @@ c$D5BB CALL $B6AA    ; Call #R$B6AA to poll controls and check Pause ('H') key
  $D78D RRA           ;
  $D78E AND $1E       ;
  $D790 LD C,A        ;
- $D791 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (lo nibble =
-                     ; tier 0-7)
+ $D791 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                     ; tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor
+                     ; Shield, bit 7=Detector)
  $D794 AND $10       ;
  $D796 ADD A,C       ;
  $D797 LD C,A        ;
@@ -10183,8 +10246,9 @@ c$D5BB CALL $B6AA    ; Call #R$B6AA to poll controls and check Pause ('H') key
  $D8A2 RRA           ;
  $D8A3 AND $1E       ;
  $D8A5 LD C,A        ;
- $D8A6 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (lo nibble =
-                     ; tier 0-7)
+ $D8A6 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                     ; tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor
+                     ; Shield, bit 7=Detector)
  $D8A9 AND $20       ;
  $D8AB JR Z,$D8AF    ;
  $D8AD SRA B         ;
@@ -11794,8 +11858,9 @@ c$E2E6 CALL $D356    ; Call #R$D356 to run Inter-level Lift controller and
  $E364 JR $E387      ;
 *$E366 CALL $C05A    ; Call #R$C05A to blit offscreen isometric viewport
                      ; ($8300) to screen ($4000) and update attributes
- $E369 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (lo nibble =
-                     ; tier 0-7)
+ $E369 LD A,($AF8A)  ; Load A from KLP 2 installed Device byte (bits 0-2 =
+                     ; tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor
+                     ; Shield, bit 7=Detector)
  $E36C AND $40       ;
  $E36E JR NZ,$E386   ;
  $E370 LD A,($AF88)  ; Load A from KLP 2 installed Chassis (hi) & Weapon (lo)

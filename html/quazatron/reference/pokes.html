@@ -14,14 +14,30 @@
 </tr>
 </table>
 <ul class="contents">
+<li><a href="#fixDetector">Fix the broken Detector active-level map highlight</a></li>
 <li><a href="#enableHexMonitor">Re-enable Steve Turner's hidden Hex Memory Monitor</a></li>
 <li><a href="#noCombatDamage">Immunity to enemy lasers and collision damage</a></li>
 <li><a href="#noEnergyDrain">Infinite energy (no passive drain, weapon drain or burnout decay)</a></li>
 <li><a href="#noGrappleBurnout">Prevent energy burnout on losing a Grapple</a></li>
 <li><a href="#startCity">Start in any of the 8 cities</a></li>
 </ul>
-<div><span id="enableHexMonitor"></span></div>
+<div><span id="fixDetector"></span></div>
 <div class="box box-1">
+<div class="box-title">Fix the broken Detector active-level map highlight</div>
+<div class="paragraph">
+Patch the bugged <code>LD HL,$60EE</code> at D498–D49A inside <a href="../asm/54354.html">D452</a> so it
+reads the real remaining-droids-per-level array at 8078–807F instead of
+unused zeroed RAM at 60EE–60F5. With a Detector equipped (<code>$AF8A</code>
+bit 7 set), any non-current level that still contains active droids will now be
+highlighted in <strong>bright red</strong> (<code>$42</code>) on the lift and
+terminal city schematics:
+</div>
+<div class="paragraph">
+<code>POKE 54425, 120 : POKE 54426, 128</code>
+</div>
+</div>
+<div><span id="enableHexMonitor"></span></div>
+<div class="box box-2">
 <div class="box-title">Re-enable Steve Turner's hidden Hex Memory Monitor</div>
 <div class="paragraph">
 Changing the <code>RET</code> at B303 back to <code>RET Z</code> allows
@@ -40,7 +56,7 @@ Alternatively, set the monitor-active flag (B423) directly:
 </div>
 </div>
 <div><span id="noCombatDamage"></span></div>
-<div class="box box-2">
+<div class="box box-1">
 <div class="box-title">Immunity to enemy lasers and collision damage</div>
 <div class="paragraph">
 NOP out the call to <a href="../asm/56898.html">DE42</a> at D7B3 so enemy shots and collisions no longer
@@ -52,7 +68,7 @@ droids normally:
 </div>
 </div>
 <div><span id="noEnergyDrain"></span></div>
-<div class="box box-1">
+<div class="box box-2">
 <div class="box-title">Infinite energy (no passive drain, weapon drain or burnout decay)</div>
 <div class="paragraph">
 Place a <code>RET</code> at the start of the second saturating-subtraction helper
@@ -64,7 +80,7 @@ burnout decay:
 </div>
 </div>
 <div><span id="noGrappleBurnout"></span></div>
-<div class="box box-2">
+<div class="box box-1">
 <div class="box-title">Prevent energy burnout on losing a Grapple</div>
 <div class="paragraph">
 NOP out <code>LD ($AF93),A</code> at CB56 so losing a Grapple contest does not
@@ -75,7 +91,7 @@ zero KLP 2's energy:
 </div>
 </div>
 <div><span id="startCity"></span></div>
-<div class="box box-1">
+<div class="box box-2">
 <div class="box-title">Start in any of the 8 cities</div>
 <div class="paragraph">
 NOP out <code>LD ($AF0C),A</code> at DEBF and write the desired city number

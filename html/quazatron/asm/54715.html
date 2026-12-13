@@ -1143,7 +1143,7 @@ Check for Grapple contact with an enemy droid in GRAPPLE mode and launch the Gra
 <tr>
 <td class="address-1"><span id="55185"></span>D791</td>
 <td class="instruction">LD A,(<a href="44800.html#44938">$AF8A</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 installed Device byte (lo nibble = tier 0-7)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="55188"></span>D794</td>
@@ -1903,7 +1903,7 @@ Apply collision or enemy laser damage to KLP 2's energy ($AF93) via $DE42 and im
 <tr>
 <td class="address-1"><span id="55462"></span>D8A6</td>
 <td class="instruction">LD A,(<a href="44800.html#44938">$AF8A</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 installed Device byte (lo nibble = tier 0-7)</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="55465"></span>D8A9</td>

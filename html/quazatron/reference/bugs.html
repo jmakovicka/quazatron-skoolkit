@@ -14,12 +14,36 @@
 </tr>
 </table>
 <ul class="contents">
+<li><a href="#detectorBug">The Detector never highlights active levels in red on the city map</a></li>
 <li><a href="#hexMonitorCrash">Hidden hex monitor still polled and jumps to $F70F on '0'</a></li>
 <li><a href="#duplicateSubRoutine">Identical saturating-subtraction routine compiled twice</a></li>
 <li><a href="#orphanedIm2Code">Orphaned dead routine overwritten by IM 2 jump stub</a></li>
 </ul>
-<div><span id="hexMonitorCrash"></span></div>
+<div><span id="detectorBug"></span></div>
 <div class="box box-1">
+<div class="box-title">The Detector never highlights active levels in red on the city map</div>
+<div class="paragraph">
+Routine <a href="../asm/54354.html">D452</a> draws the 8-level city and lift-shaft schematic, colouring KLP 2's
+current level white (<code>$07</code>) and all other levels yellow
+(<code>$06</code>). When KLP 2 has a <strong>Detector</strong> installed (bit 7
+set in <a href="../asm/44800.html#44938">AF8A</a>, Device byte <code>$81</code>), D491–D4A4 is meant to check
+each level's remaining droid count and highlight active levels in
+<strong>bright red</strong> (<code>$42</code>). However, D498 executes
+<code>LD HL,$60EE</code> instead of <code>LD HL,$8078</code>! Addresses
+60EE–60F5 sit in the empty, zero-filled RAM gap (5D33–6170) between
+the BASIC loader/variables (5C00–5D32) and the Z80 stack growing down from
+RAMTOP 61A8 (<code>CLEAR 25000</code>), while the game's first code/data block
+loads at 61A9. Nothing in Quazatron ever writes to 60EE–60F5; the real
+8-byte remaining-droids-per-level table lives at 8078–807F (initialised to
+12 per level at DF6C decremented on droid destruction at D971 and summed
+for city completion at E3DA). Because <code>($60EE + level)</code> is always
+<code>0</code>, the Detector's red active-level highlight never activates in the
+released game (likely a leftover address from an earlier development build before
+the table moved to 8078). See <a href="pokes.html">Pokes</a> for the 2-byte fix.
+</div>
+</div>
+<div><span id="hexMonitorCrash"></span></div>
+<div class="box box-2">
 <div class="box-title">Hidden hex monitor still polled and jumps to $F70F on '0'</div>
 <div class="paragraph">
 On every call to <a href="../asm/46623.html">B61F</a> (read controls), the game still calls Steve Turner's
@@ -32,7 +56,7 @@ until wrapping to 00 and resetting the Spectrum.
 </div>
 </div>
 <div><span id="duplicateSubRoutine"></span></div>
-<div class="box box-2">
+<div class="box box-1">
 <div class="box-title">Identical saturating-subtraction routine compiled twice</div>
 <div class="paragraph">
 Two byte-for-byte identical 7-byte routines exist at <a href="../asm/56898.html">DE42</a> and <a href="../asm/59070.html">E6BE</a>:
@@ -43,7 +67,7 @@ max-capacity burnout decay.
 </div>
 </div>
 <div><span id="orphanedIm2Code"></span></div>
-<div class="box box-1">
+<div class="box box-2">
 <div class="box-title">Orphaned dead routine overwritten by IM 2 jump stub</div>
 <div class="paragraph">
 Immediately after <a href="../asm/59077.html">E6C5</a> sit 153 bytes of unreferenced Z80 code at E6D7–E76F.

@@ -823,7 +823,7 @@ B $AF86,1,1 KLP 2 weapon firing cooldown counter
 B $AF87,1,1 KLP 2 installed Drive byte (hi nibble = tier 0-7)
 B $AF88,1,1 KLP 2 installed Chassis (hi) & Weapon (lo) byte
 B $AF89,1,1 KLP 2 installed Power byte (hi nibble = tier 0-7)
-B $AF8A,1,1 KLP 2 installed Device byte (lo nibble = tier 0-7)
+B $AF8A,1,1 KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
 B $AF8B,1,1 KLP 2 entity type marker ($7F)
 B $AF8C,1,1 KLP 2 world X coordinate
 B $AF8D,1,1 KLP 2 world Y coordinate
@@ -1486,7 +1486,7 @@ D $BBAB Lets the player select which parts from a defeated droid to scavenge and
  $BC19,3 Call #R$B5BC to paint attribute rectangles from list at HL
  $BC1E,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
  $BC57,3 Load A from inspected/defeated droid Device component byte
- $BC5E,3 Store A in KLP 2 installed Device byte (lo nibble = tier 0-7)
+ $BC5E,3 Store A in KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $BC6E,3 Load A from inspected/defeated droid Device component byte
  $BC73,3 Load A from inspected/defeated droid Chassis/Weapon byte
  $BC7D,3 Load A from inspected/defeated droid Drive component byte
@@ -2407,31 +2407,63 @@ N $D3C4 Interactive lift shaft loop: wait for Up/Down to ride to an adjacent lev
  $D435,3 Store A in KLP 2 level spawn camera X
  $D43C,3 Store A in KLP 2 level spawn world Y
  $D445,3 Store A in KLP 2 level spawn camera Y
- $D448,3 Call #R$D45F to draw 8 level bars on schematic (highlighting active levels red with Detector)
+ $D448,3 Call #R$D45F to draw 8 level bars on schematic (intended to highlight active levels red with Detector; bugged at $D498)
  $D44B,3 Call #R$B68B to wait for all directional and fire controls to be released
 
 c $D452 Draw 8-level city map and lift shaft schematic
-D $D452 Draws the 8 horizontal level bars (#R$6D07) and 8 vertical lift shafts (#R$6D30), highlighting active levels in red when a Detector is fitted.
+D $D452 Draws the 8 horizontal level bars (#R$6D07) and 8 vertical cyan lift shafts (#R$6D30). Each 8-cell level bar is coloured white (#N$07) for KLP 2's current level (#R$AF0B), yellow (#N$06) when cleared or without a Detector, and is intended to be coloured bright red (#N$42) for active levels when a Detector (#R$AF8A bit 7) is fitted. However, a bug at #N$D498 loads <code>HL = $60EE</code> (unused zeroed RAM between the BASIC loader and the Z80 stack) instead of #N$8078 (the actual 8-byte remaining-droids-per-level array updated by #R$DF6C, #R$D971, and #R$E3DA), so active levels are never highlighted in red in the retail release.
+N $D452 Clear top 19 viewport rows to magenta-on-black ink ($03) and solid bitmap ($FF), then draw the blue circuit-board border ($B7B8).
+ $D452,2 Attribute $03 = magenta ink on black paper (initial viewport fill)
  $D454,3 Call #R$B2E7 to fill top 19 viewport attribute rows with A
+ $D457,2 Bitmap $FF = solid filled pixels before drawing schematic cutouts
  $D459,3 Call #R$B2C9 to fill top 19 viewport bitmap rows with A
  $D45C,3 Call #R$B7B8 to draw outer blue circuit-board border
  $D45F,3 Load HL from master pointer to 8 level map schematic entries ($6D07)
  $D463,3 Store A in terminal/map loop index
+N $D466 Loop over the 8 horizontal level bars in $6D07 (each 5-byte entry = UI string ID, screen bitmap addr, attribute addr; terminated by $FF).
+ $D467,2 End of $6D07 level-bar table ($FF terminator) -> draw lift shafts ($D4B7)
+ $D46C,1 DE = screen bitmap destination for this level bar
  $D470,3 Store HL in general scratch pointer (terminal/map tables)
  $D473,3 Call #R$B1E6 to look up UI tile string in $69C5 table
  $D476,3 Call #R$B1FB to print custom-encoded string at DE (saving line start)
  $D479,3 Load HL from general scratch pointer (terminal/map tables)
+ $D47C,1 DE = screen attribute address for this level bar's 8 character cells
  $D480,3 Store HL in general scratch pointer (terminal/map tables)
+N $D483 Choose the 8-cell attribute colour for level C (0-7): white ($07) for KLP 2's current level ($AF0B), bright red ($42) for active levels when a Detector is fitted ($AF8A bit 7), or yellow ($06) otherwise.
  $D483,3 Load A from terminal/map loop index
+ $D486,1 C = current level index (0..7); increment $AFAC for next iteration
  $D488,3 Store A in terminal/map loop index
  $D48B,3 Load A from current city level (0-7)
- $D491,3 Load A from KLP 2 installed Device byte (lo nibble = tier 0-7)
+ $D48E,1 Is this level C equal to KLP 2's current level ($AF0B)?
+ $D48F,2 Yes -> highlight current level bar in white ($07 at $D4AA)
+N $D491 BUG (Detector map highlight broken): When bit 7 of $AF8A (Detector, Device byte $81) is set, $D498 loads HL = $60EE instead of $8078 (the real 8-byte remaining-droids-per-level array initialised at $DF6C, decremented at $D971, and summed at $E3DA). Addresses $60EE-$60F5 lie in the unused zero-filled RAM gap ($5D33-$6170) between the BASIC loader/variables and the Z80 stack below RAMTOP ($61A8, CLEAR 25000). Nothing in Quazatron ever writes to $60EE-$60F5, so (HL) is always 0 and active levels are never highlighted in red unless patched with POKE 54425,120 : POKE 54426,128.
+ $D491,3 Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
+ $D494,2 Test bit 7 ($80) of KLP 2's Device byte = Detector installed (Device $81)
+ $D496,2 No Detector installed -> paint level bar yellow ($06 at $D4A6)
+ $D498,3 BUG: loads $60EE (unused zeroed RAM!) instead of $8078 (remaining droids per level)
+ $D49D,1 HL = $60EE + level C ($60EE-$60F5; always $00 on a 48K Spectrum!)
+ $D49E,1 Read supposed remaining-droid count for level C (always 0 due to $60EE bug)
+ $D49F,1 Test whether any active droids remain on level C
+ $D4A0,2 Zero (always taken unless $60EE+C is non-zero) -> paint bar yellow ($06)
+ $D4A2,2 Non-zero -> attribute $42 = BRIGHT red ink on black paper (active level)
+ $D4A6,2 Attribute $06 = yellow ink on black paper (cleared level or no Detector)
+ $D4AA,2 Attribute $07 = white ink on black paper (KLP 2's current level)
+ $D4AC,2 Paint all 8 horizontal attribute cells of the level bar with A
  $D4B2,3 Load HL from general scratch pointer (terminal/map tables)
+N $D4B7 Draw the 8 vertical lift shafts from $6D30 (each 5-byte entry = screen bitmap addr, height in char rows, attribute addr): paint cyan ($05) down the shaft attributes and stamp the 1-cell shaft glyph ($D4FE) down each row.
  $D4B7,3 Load HL from master pointer to 8 lift shaft schematic entries ($6D30)
+ $D4BB,2 End of $6D30 lift-shaft table ($FF terminator) -> return ($D500)
+ $D4BF,1 DE = top screen bitmap address of this vertical lift shaft
+ $D4C3,1 Save shaft height (in character rows) into $AF06
  $D4C4,3 Store A in general loop / height counter
+ $D4C8,1 BC = top screen attribute address of this vertical lift shaft
  $D4CC,3 Store HL in general scratch pointer (terminal/map tables)
  $D4CF,3 Load A from general loop / height counter
+ $D4D5,2 Attribute $05 = cyan ink on black paper for each vertical shaft cell
+ $D4D9,3 Step attribute pointer HL down 1 character row (+32 bytes)
+ $D4E0,3 HL = 1-glyph lift shaft template ($D4FE: len 1, tile $27)
  $D4E3,3 Call #R$B1FB to print custom-encoded string at DE (saving line start)
+ $D4E6,1 Advance bitmap pointer DE down 1 character row (+31 after $B1FB's +1)
  $D4F0,3 Load A from general loop / height counter
  $D4F4,3 Store A in general loop / height counter
  $D4F9,3 Load HL from general scratch pointer (terminal/map tables)
@@ -2532,7 +2564,7 @@ N $D765 Check for Grapple contact with an enemy droid in GRAPPLE mode and launch
  $D780,3 Request SFX #7 (menu click) via #R$B060
  $D785,3 Store A in energy recharger / passive power drain tick accumulator
  $D788,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
- $D791,3 Load A from KLP 2 installed Device byte (lo nibble = tier 0-7)
+ $D791,3 Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $D798,3 Load A from inspected/defeated droid Chassis/Weapon byte
  $D7A1,3 Load A from inspected/defeated droid Device component byte
 N $D7AC Apply collision or enemy laser damage to KLP 2's energy ($AF93) via $DE42 and impart knockback velocity.
@@ -2554,7 +2586,7 @@ N $D7AC Apply collision or enemy laser damage to KLP 2's energy ($AF93) via $DE4
  $D887,3 Load A from active entity facing / animation speed
  $D896,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
  $D89E,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
- $D8A6,3 Load A from KLP 2 installed Device byte (lo nibble = tier 0-7)
+ $D8A6,3 Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $D8C4,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
  $D8C9,3 Request SFX #10 (disruptor weapon fire) via #R$B060
  $D8E4,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
@@ -3024,7 +3056,7 @@ N $E33E Apply passive energy drain ($E6BE), max-capacity overload burnout decay 
  $E35A,3 Request SFX #6 (grapple node capture / flash) via #R$B060
  $E35F,3 Call #R$B2E7 to fill top 19 viewport attribute rows with A
  $E366,3 Call #R$C05A to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes
- $E369,3 Load A from KLP 2 installed Device byte (lo nibble = tier 0-7)
+ $E369,3 Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $E370,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
  $E379,3 Load A from current city index (0=Quazatron .. 7=IBMOS)
  $E380,3 Point HL at KLP 2 current energy level (0-$3F)
