@@ -24,21 +24,34 @@ Next: <a href="52206.html">CBEE</a>
 </td>
 </tr>
 </table>
-<div class="description">CBDE: Plot single Grapple tile glyph at screen address DE</div>
+<div class="description">CBDE: Plot single Grapple glyph at DE and convert DE to attribute address</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Plots glyph A at DE via <a href="45563.html">B1FB</a>.
+Writes glyph A into the 1-character string buffer at CEC0 prints it at DE via <a href="45563.html">B1FB</a>, and converts DE to the matching Spectrum attribute address (5800-5AFF) via <a href="52847.html">CE6F</a> while restoring HL from CEBA.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Custom font glyph code</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen bitmap address (returned as attribute address)</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
 <td class="address-2"><span id="52190"></span>CBDE</td>
 <td class="instruction">LD HL,$CEC1</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Store glyph A into 1-char scratch string at $CEC0 ($01, A) and print at DE via $B1FB</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52193"></span>CBE1</td>
@@ -63,12 +76,12 @@ Plots glyph A at DE via <a href="45563.html">B1FB</a>.
 <tr>
 <td class="address-1"><span id="52199"></span>CBE7</td>
 <td class="instruction">CALL <a href="52847.html">$CE6F</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52847.html">CE6F</a> to convert Grapple board Y coordinate D to character row (D &gt;&gt; 3)</td>
+<td class="comment-1" rowspan="1">Convert screen bitmap address DE to attribute address DE ($5800-$5AFF) via $CE6F</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52202"></span>CBEA</td>
 <td class="instruction">LD HL,(<a href="52914.html#52922">$CEBA</a>)</td>
-<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix pointer ($E700+)</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple circuit matrix cell pointer ($E700-$E7BF)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52205"></span>CBED</td>

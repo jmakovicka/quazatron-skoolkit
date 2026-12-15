@@ -24,13 +24,23 @@ Next: <a href="52178.html">CBD2</a>
 </td>
 </tr>
 </table>
-<div class="description">CB7E: Compute remaining Grapple board rows</div>
+<div class="description">CB7E: Launch a new Grapple pulse into outer input column (col 0)</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Computes 12 - ($CED7) into A.
+Locates (row CED7 col 0) via <a href="52206.html">CBEE</a>. If it is an unoccupied plain wire (06), plays SFX #16, writes a 12-tick live pulse (C8 side colour CECD) into E700/E760 plots the forward launcher arrow (CED4), restores plain wire behind it, and deducts 1 pulse via <a href="52374.html">CC96</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52094"></span>
+<div class="comments">
+<div class="paragraph">
+Locate (row $CED7, outer input col 0) via $CBEE; if it is an unoccupied plain wire ($06), inject a live 12-tick pulse ($C8, side colour $CECD), play SFX #16, plot the launcher arrow ($CED4), erase the edge cursor behind it, and deduct 1 pulse via $CC96.
 </div>
 </div>
 </td>
@@ -38,7 +48,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-2"><span id="52094"></span>CB7E</td>
 <td class="instruction">LD A,($CED7)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse / cursor new row (0-11)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52097"></span>CB81</td>
@@ -48,7 +58,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52098"></span>CB82</td>
 <td class="instruction">LD A,$0C</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Convert row ($CED7) to inverted row counter $CEB8 = 12 - row, and $CEB9 = 3 (outer input col 0)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52100"></span>CB84</td>
@@ -58,7 +68,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52101"></span>CB85</td>
 <td class="instruction">LD ($CEB8),A</td>
-<td class="comment-1" rowspan="1">Store A in Grapple board row counter</td>
+<td class="comment-1" rowspan="1">Store A in Grapple board row loop counter (12 down to 1, mapping to rows 0..11)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52104"></span>CB88</td>
@@ -68,17 +78,17 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52106"></span>CB8A</td>
 <td class="instruction">LD ($CEB9),A</td>
-<td class="comment-1" rowspan="1">Store A in Grapple pulse animation counter</td>
+<td class="comment-1" rowspan="1">Store A in Grapple column loop counter (inward from inputs toward centre)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52109"></span>CB8D</td>
 <td class="instruction">CALL <a href="52206.html">$CBEE</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52206.html">CBEE</a> to evaluate Grapple circuit signal propagation across logic gates</td>
+<td class="comment-1" rowspan="1">Call <a href="52206.html">CBEE</a> to compute screen bitmap address DE ($CEBE) for circuit cell ($CEB8, $CEB9)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52112"></span>CB90</td>
 <td class="instruction">LD A,($CED7)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+<td class="comment-1" rowspan="1">Compute matrix pointer HL = side_base ($CED5) + row * 8 (col 0 of active row)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52115"></span>CB93</td>
@@ -108,7 +118,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52121"></span>CB99</td>
 <td class="instruction">LD BC,($CED5)</td>
-<td class="comment-1" rowspan="1">Load BC from Grapple active rail screen address</td>
+<td class="comment-1" rowspan="1">Load BC from Grapple active side matrix base ($E700 Left, $E760 Right)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52125"></span>CB9D</td>
@@ -123,7 +133,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52127"></span>CB9F</td>
 <td class="instruction">CP $06</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Abort launch if col 0 is not an unoccupied plain wire ($06)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52129"></span>CBA1</td>
@@ -143,7 +153,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52135"></span>CBA7</td>
 <td class="instruction">LD A,$08</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write active pulse byte 0 = $C8 (high nibble $C0 = 12 lifetime ticks) &amp; byte 1 = side colour ($CECD)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52137"></span>CBA9</td>
@@ -173,12 +183,12 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52145"></span>CBB1</td>
 <td class="instruction">LD A,($CED4)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Plot forward launcher arrow ($CED4) in side colour ($CECD) at col 0 on screen</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52148"></span>CBB4</td>
 <td class="instruction">CALL <a href="52178.html">$CBD2</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52178.html">CBD2</a> to look up and plot Grapple circuit node glyph</td>
+<td class="comment-1" rowspan="1">Call <a href="52178.html">CBD2</a> to look up Grapple element glyph in $CF07 and plot at screen address DE</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52151"></span>CBB7</td>
@@ -193,12 +203,12 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52155"></span>CBBB</td>
 <td class="instruction">LD HL,($CEBE)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Step 1 cell outward (-$CEBC) behind col 0 and restore plain wire ($78, $10) where cursor sat</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52158"></span>CBBE</td>
 <td class="instruction">LD DE,($CEBC)</td>
-<td class="comment-1" rowspan="1">Load DE from Grapple screen pointer</td>
+<td class="comment-1" rowspan="1">Load DE from Grapple horizontal screen step (+1 Left-&gt;Right, -1 Right-&gt;Left)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52162"></span>CBC2</td>
@@ -223,7 +233,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52168"></span>CBC8</td>
 <td class="instruction">CALL <a href="52190.html">$CBDE</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52190.html">CBDE</a> to plot single Grapple tile glyph A at screen address DE</td>
+<td class="comment-1" rowspan="1">Call <a href="52190.html">CBDE</a> to plot single Grapple tile glyph A at screen address DE and convert DE to attr addr</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52171"></span>CBCB</td>
@@ -238,7 +248,7 @@ Computes 12 - ($CED7) into A.
 <tr>
 <td class="address-1"><span id="52174"></span>CBCE</td>
 <td class="instruction">CALL <a href="52374.html">$CC96</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52374.html">CC96</a> to update Grapple score bar and central node majority indicator</td>
+<td class="comment-1" rowspan="1">Call <a href="52374.html">CC96</a> to deduct 1 pulse from active side's budget and reset or retire its cursor</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52177"></span>CBD1</td>

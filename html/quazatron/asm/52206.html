@@ -24,26 +24,35 @@ Next: <a href="52256.html">CC20</a>
 </td>
 </tr>
 </table>
-<div class="description">CBEE: Evaluate Grapple circuit signal propagation</div>
+<div class="description">CBEE: Compute screen bitmap address for Grapple circuit cell</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Traces active electrical pulses across Grapple circuit rails and gates.
+Converts the inverted row/column loop counters (CEB8 = 12..1, CEB9 = 3..1) into the screen display file address for the active side (CECA = 40C5 Left or 40DA Right, stepping 3 cols per gate along CEBC). Saves result in CEBE and returns it in DE while preserving HL.
 </div>
 </div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen bitmap address of circuit cell (also stored in $CEBE)</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
 <td class="address-2"><span id="52206"></span>CBEE</td>
 <td class="instruction">LD ($CED9),HL</td>
-<td class="comment-1" rowspan="1">Store HL in Grapple signal propagation pointer</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple saved HL pointer across $CBEE address lookup</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52209"></span>CBF1</td>
 <td class="instruction">LD HL,($CEBC)</td>
-<td class="comment-1" rowspan="1">Load HL from Grapple screen pointer</td>
+<td class="comment-1" rowspan="1">Compute DE = 3 * $CEBC (+3 left / -3 right) = screen column pitch between gate columns</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52212"></span>CBF4</td>
@@ -78,7 +87,7 @@ Traces active electrical pulses across Grapple circuit rails and gates.
 <tr>
 <td class="address-1"><span id="52220"></span>CBFC</td>
 <td class="instruction">LD A,($CEB9)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple pulse animation counter</td>
+<td class="comment-1" rowspan="1">Add (3 - $CEB9) * DE to side origin $CECA ($40C5 left / $40DA right) for column 0, 1, or 2</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52223"></span>CBFF</td>
@@ -118,7 +127,7 @@ Traces active electrical pulses across Grapple circuit rails and gates.
 <tr>
 <td class="address-2"><span id="52233"></span>CC09</td>
 <td class="instruction">LD A,($CEB8)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple board row counter</td>
+<td class="comment-1" rowspan="1">Step HL down (12 - $CEB8) character rows via $B070 for row 0..11</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52236"></span>CC0C</td>
@@ -158,7 +167,7 @@ Traces active electrical pulses across Grapple circuit rails and gates.
 <tr>
 <td class="address-2"><span id="52248"></span>CC18</td>
 <td class="instruction">LD ($CEBE),HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Save computed screen bitmap address in $CEBE and return it in DE (restoring HL from $CED9)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52251"></span>CC1B</td>
@@ -168,7 +177,7 @@ Traces active electrical pulses across Grapple circuit rails and gates.
 <tr>
 <td class="address-1"><span id="52252"></span>CC1C</td>
 <td class="instruction">LD HL,($CED9)</td>
-<td class="comment-1" rowspan="1">Load HL from Grapple signal propagation pointer</td>
+<td class="comment-1" rowspan="1">Load HL from Grapple saved HL pointer across $CBEE address lookup</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52255"></span>CC1F</td>

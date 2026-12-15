@@ -24,21 +24,30 @@ Next: <a href="52893.html">CE9D</a>
 </td>
 </tr>
 </table>
-<div class="description">CE79: Decrement active Grapple pulse timers</div>
+<div class="description">CE79: Decrement 2-digit BCD Grapple countdown timer and print at $50A9</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Ticks down remaining pulse lifetimes in CEDB.
+Subtracts 1 from CEDB using DAA, unpacks both BCD digits via RLD into CEDD-CEDE prints the 2-digit timer on the bottom HUD at 50A9 and returns the remaining BCD count in A.
 </div>
 </div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Remaining BCD countdown value ($00-$99)</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
 <td class="address-2"><span id="52857"></span>CE79</td>
 <td class="instruction">LD HL,$CEDB</td>
-<td class="comment-1" rowspan="1">Point HL at Grapple active pulse timer array</td>
+<td class="comment-1" rowspan="1">Point HL at Grapple 2-digit BCD countdown timer ($99 down to $00)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52860"></span>CE7C</td>
@@ -58,7 +67,7 @@ Ticks down remaining pulse lifetimes in CEDB.
 <tr>
 <td class="address-1"><span id="52863"></span>CE7F</td>
 <td class="instruction">SUB $01</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Decrement BCD countdown timer ($CEDB) by 1 using DAA and unpack both digits via RLD to $50A9</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52865"></span>CE81</td>
@@ -128,7 +137,7 @@ Ticks down remaining pulse lifetimes in CEDB.
 <tr>
 <td class="address-1"><span id="52889"></span>CE99</td>
 <td class="instruction">LD A,($CEDB)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active pulse timer array</td>
+<td class="comment-1" rowspan="1">Load A from Grapple 2-digit BCD countdown timer ($99 down to $00)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52892"></span>CE9C</td>

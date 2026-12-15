@@ -24,15 +24,24 @@ Next: <a href="52914.html">CEB2</a>
 </td>
 </tr>
 </table>
-<div class="description">CE9D: Display Grapple status banner ('DEADLOCK', 'FAILED', 'COMPLETE')</div>
+<div class="description">CE9D: Display Grapple status word in HUD and play matching jingle</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Prints a Grapple result banner from CEB3 and pauses briefly.
+Looks up status word index A in CEB3 (0=GRAPPLE, 1=DEADLOCK, 2=FAILED, 3=COMPLETE), displays it in the bottom-left HUD via <a href="46574.html">B5EE</a>, and plays tune A via <a href="46825.html">B6E9</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Status/jingle index (0=GRAPPLE, 1=DEADLOCK, 2=FAILED, 3=COMPLETE)</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
@@ -43,7 +52,7 @@ Prints a Grapple result banner from CEB3 and pauses briefly.
 <tr>
 <td class="address-1"><span id="52894"></span>CE9E</td>
 <td class="instruction">LD (<a href="52914.html">$CEB2</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in Grapple status banner index</td>
+<td class="comment-1" rowspan="1">Store A in Grapple status banner / jingle index (0=GRAPPLE, 1=DEADLOCK, 2=FAILED, 3=COMPLETE)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52897"></span>CEA1</td>
@@ -53,7 +62,7 @@ Prints a Grapple result banner from CEB3 and pauses briefly.
 <tr>
 <td class="address-1"><span id="52899"></span>CEA3</td>
 <td class="instruction">LD HL,$CEB3</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Look up HUD status word in $CEB3[A] ($09 GRAPPLE, $1E DEADLOCK, $1F FAILED, $20 COMPLETE) &amp; play jingle A</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52902"></span>CEA6</td>
@@ -73,7 +82,7 @@ Prints a Grapple result banner from CEB3 and pauses briefly.
 <tr>
 <td class="address-1"><span id="52907"></span>CEAB</td>
 <td class="instruction">LD A,(<a href="52914.html">$CEB2</a>)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple status banner index</td>
+<td class="comment-1" rowspan="1">Load A from Grapple status banner / jingle index (0=GRAPPLE, 1=DEADLOCK, 2=FAILED, 3=COMPLETE)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52910"></span>CEAE</td>

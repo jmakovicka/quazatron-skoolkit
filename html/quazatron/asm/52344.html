@@ -24,13 +24,13 @@ Next: <a href="52374.html">CC96</a>
 </td>
 </tr>
 </table>
-<div class="description">CC78: Assign player/enemy Grapple colours</div>
+<div class="description">CC78: Repaint Left/Right remaining-pulse bar graphs</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Assigns chosen colour (Green or Magenta) to KLP 2 and the opposite to the enemy droid.
+Writes KLP 2's (CEC4 + 1) and the enemy droid's (CEC6 + 1) remaining pulse bar heights into the attribute-rectangle table at CEEC (swapping Left/Right slots according to CEC8) and repaints both bars via <a href="46524.html">B5BC</a>.
 </div>
 </div>
 </td>
@@ -48,7 +48,7 @@ Assigns chosen colour (Green or Magenta) to KLP 2 and the opposite to the enemy 
 <tr>
 <td class="address-1"><span id="52350"></span>CC7E</td>
 <td class="instruction">LD A,($CEC8)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen side/colour (0=Left/Yellow, 1=Right/Blue)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52353"></span>CC81</td>
@@ -68,7 +68,7 @@ Assigns chosen colour (Green or Magenta) to KLP 2 and the opposite to the enemy 
 <tr>
 <td class="address-2"><span id="52357"></span>CC85</td>
 <td class="instruction">LD A,($CEC4)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write KLP 2 ($CEC4+1) and Enemy ($CEC6+1) bar heights into $CEF2/$CEFC and repaint via $B5BC</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52360"></span>CC88</td>

@@ -24,21 +24,34 @@ Next: <a href="52190.html">CBDE</a>
 </td>
 </tr>
 </table>
-<div class="description">CBD2: Look up and print Grapple node graphic glyph</div>
+<div class="description">CBD2: Look up and plot Grapple circuit element glyph</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Maps a Grapple element index via CF07 and plots it with <a href="52190.html">CBDE</a>.
+Maps element index A through the 8-byte glyph table at CF07 (25 75 76 77 9B 74 78 73) and plots it at DE via <a href="52190.html">CBDE</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Element index (0-7)</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen display file address</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
 <td class="address-2"><span id="52178"></span>CBD2</td>
 <td class="instruction">LD HL,$CF07</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Look up custom font glyph in 8-entry element table $CF07[A] ($25,$75,$76,$77,$9B,$74,$78,$73)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52181"></span>CBD5</td>
@@ -63,7 +76,7 @@ Maps a Grapple element index via CF07 and plots it with <a href="52190.html">CBD
 <tr>
 <td class="address-1"><span id="52186"></span>CBDA</td>
 <td class="instruction">CALL <a href="52190.html">$CBDE</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52190.html">CBDE</a> to plot single Grapple tile glyph A at screen address DE</td>
+<td class="comment-1" rowspan="1">Call <a href="52190.html">CBDE</a> to plot single Grapple tile glyph A at screen address DE and convert DE to attr addr</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52189"></span>CBDD</td>

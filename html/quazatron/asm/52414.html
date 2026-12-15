@@ -24,21 +24,34 @@ Next: <a href="52471.html">CCF7</a>
 </td>
 </tr>
 </table>
-<div class="description">CCBE: Advance Grapple pulse row cursor</div>
+<div class="description">CCBE: Move outer-edge Grapple pulse-launcher cursor</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Updates active pulse coordinates (CED7/CED8) and side pointers.
+Plots the forward launcher arrow (CED4 side colour CECD) at new row A on the side's outer cursor track (4084 Left / 409B Right) via <a href="52471.html">CCF7</a>, and erases the old cursor at row B back to plain wire (06 10) when A != B.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">New cursor row (0-11, or $FF off-board)</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Previous cursor row (0-11)</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
 <td class="address-2"><span id="52414"></span>CCBE</td>
 <td class="instruction">LD ($CED7),A</td>
-<td class="comment-1" rowspan="1">Store A in Grapple active pulse row (0-11)</td>
+<td class="comment-1" rowspan="1">Store A in Grapple active pulse / cursor new row (0-11)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52417"></span>CCC1</td>
@@ -48,12 +61,12 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-1"><span id="52418"></span>CCC2</td>
 <td class="instruction">LD ($CED8),A</td>
-<td class="comment-1" rowspan="1">Store A in Grapple active pulse column/side</td>
+<td class="comment-1" rowspan="1">Store A in Grapple previous cursor row (0-11) to erase</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52421"></span>CCC5</td>
 <td class="instruction">LD A,($CEB7)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (2=Left/Yellow, 1=Right/Blue)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52424"></span>CCC8</td>
@@ -63,7 +76,7 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-1"><span id="52425"></span>CCC9</td>
 <td class="instruction">LD HL,$4084</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Select outer cursor track screen base: $4084 (col 4, Left) or $409B (col 27, Right)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52428"></span>CCCC</td>
@@ -78,7 +91,7 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-2"><span id="52433"></span>CCD1</td>
 <td class="instruction">LD A,($CED4)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Plot forward launcher arrow ($CED4) at new row A in side colour ($CECD)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52436"></span>CCD4</td>
@@ -88,7 +101,7 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-1"><span id="52437"></span>CCD5</td>
 <td class="instruction">LD A,($CED7)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse / cursor new row (0-11)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52440"></span>CCD8</td>
@@ -98,7 +111,7 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-1"><span id="52443"></span>CCDB</td>
 <td class="instruction">CALL <a href="52471.html">$CCF7</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52471.html">CCF7</a> to advance screen address HL down (A + 2) character rows</td>
+<td class="comment-1" rowspan="1">Call <a href="52471.html">CCF7</a> to plot Grapple glyph E at character row (A + 2) below screen base HL</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52446"></span>CCDE</td>
@@ -113,7 +126,7 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-1"><span id="52450"></span>CCE2</td>
 <td class="instruction">LD A,($CED7)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active pulse row (0-11)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active pulse / cursor new row (0-11)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52453"></span>CCE5</td>
@@ -123,12 +136,12 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-1"><span id="52454"></span>CCE6</td>
 <td class="instruction">LD A,($CED8)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active pulse column/side</td>
+<td class="comment-1" rowspan="1">Load A from Grapple previous cursor row (0-11) to erase</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52457"></span>CCE9</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">If old row B != new row A, erase old cursor position back to plain wire ($06, $10)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52458"></span>CCEA</td>
@@ -148,7 +161,7 @@ Updates active pulse coordinates (CED7/CED8) and side pointers.
 <tr>
 <td class="address-1"><span id="52464"></span>CCF0</td>
 <td class="instruction">CALL <a href="52471.html">$CCF7</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52471.html">CCF7</a> to advance screen address HL down (A + 2) character rows</td>
+<td class="comment-1" rowspan="1">Call <a href="52471.html">CCF7</a> to plot Grapple glyph E at character row (A + 2) below screen base HL</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52467"></span>CCF3</td>

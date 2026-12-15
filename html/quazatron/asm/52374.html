@@ -24,13 +24,13 @@ Next: <a href="52414.html">CCBE</a>
 </td>
 </tr>
 </table>
-<div class="description">CC96: Update Grapple score bar and central node indicators</div>
+<div class="description">CC96: Deduct 1 pulse from active side and reset or retire cursor</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Counts controlled central nodes and updates the majority indicator.
+Selects KLP 2's (CEC4) or the enemy's (CEC6) remaining pulse count. If already 0, marks that side's cursor retired (80); otherwise decrements the count, resets its cursor row to FF hides the outer edge arrow (<a href="52414.html">CCBE</a>), and refreshes the pulse bars (<a href="52344.html">CC78</a>).
 </div>
 </div>
 </td>
@@ -38,7 +38,7 @@ Counts controlled central nodes and updates the majority indicator.
 <tr>
 <td class="address-2"><span id="52374"></span>CC96</td>
 <td class="instruction">LD A,($CEB7)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (2=Left/Yellow, 1=Right/Blue)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52377"></span>CC99</td>
@@ -53,12 +53,12 @@ Counts controlled central nodes and updates the majority indicator.
 <tr>
 <td class="address-1"><span id="52379"></span>CC9B</td>
 <td class="instruction">LD A,($CEC8)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple player chosen colour (0=Green, 1=Magenta)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple player chosen side/colour (0=Left/Yellow, 1=Right/Blue)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52382"></span>CC9E</td>
 <td class="instruction">XOR B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Select active side's remaining-pulse counter ($CEC4 KLP 2 or $CEC6 Enemy)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52383"></span>CC9F</td>
@@ -83,7 +83,7 @@ Counts controlled central nodes and updates the majority indicator.
 <tr>
 <td class="address-1"><span id="52392"></span>CCA8</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">If 0 pulses remain, mark cursor byte = $80 (retired) and return</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52393"></span>CCA9</td>
@@ -108,7 +108,7 @@ Counts controlled central nodes and updates the majority indicator.
 <tr>
 <td class="address-2"><span id="52399"></span>CCAF</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Decrement pulse budget, reset cursor row to $FF, hide edge arrow ($CCBE), and update bar ($CC78)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52400"></span>CCB0</td>
@@ -133,12 +133,12 @@ Counts controlled central nodes and updates the majority indicator.
 <tr>
 <td class="address-1"><span id="52407"></span>CCB7</td>
 <td class="instruction">CALL <a href="52414.html">$CCBE</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52414.html">CCBE</a> to update Grapple pulse cursor position and side pointers</td>
+<td class="comment-1" rowspan="1">Call <a href="52414.html">CCBE</a> to move edge pulse-launcher cursor from old row B to new row A</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52410"></span>CCBA</td>
 <td class="instruction">CALL <a href="52344.html">$CC78</a></td>
-<td class="comment-1" rowspan="1">Call <a href="52344.html">CC78</a> to assign player and enemy Grapple colours (Green/Magenta)</td>
+<td class="comment-1" rowspan="1">Call <a href="52344.html">CC78</a> to repaint Left/Right remaining-pulse bar graphs ($CEEC)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52413"></span>CCBD</td>

@@ -24,13 +24,13 @@ Next: <a href="52094.html">CB7E</a>
 </td>
 </tr>
 </table>
-<div class="description">CB5D: Pick random Grapple circuit row (0-11)</div>
+<div class="description">CB5D: Pick random AI target Grapple row and step direction</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Calls <a href="46499.html">B5A3</a> until a random value in 0..11 is obtained.
+Generates a random target row (0-11) in CEC9 different from the AI cursor's current row (CEC7) and sets vertical movement direction CEEB (+1 down / FF up).
 </div>
 </div>
 </td>
@@ -63,7 +63,7 @@ Calls <a href="46499.html">B5A3</a> until a random value in 0..11 is obtained.
 <tr>
 <td class="address-2"><span id="52072"></span>CB68</td>
 <td class="instruction">LD ($CEC9),A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Save new random AI target row (0-11) in $CEC9; retry if equal to current AI row ($CEC7)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52075"></span>CB6B</td>
@@ -98,7 +98,7 @@ Calls <a href="46499.html">B5A3</a> until a random value in 0..11 is obtained.
 <tr>
 <td class="address-1"><span id="52084"></span>CB74</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set AI vertical step direction $CEEB = +1 (move down) if target &gt; current, else $FF (move up)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52086"></span>CB76</td>
@@ -113,7 +113,7 @@ Calls <a href="46499.html">B5A3</a> until a random value in 0..11 is obtained.
 <tr>
 <td class="address-2"><span id="52090"></span>CB7A</td>
 <td class="instruction">LD ($CEEB),A</td>
-<td class="comment-1" rowspan="1">Store A in Grapple AI pulse counter</td>
+<td class="comment-1" rowspan="1">Store A in Grapple AI cursor vertical step direction (+1 down, $FF up)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52093"></span>CB7D</td>

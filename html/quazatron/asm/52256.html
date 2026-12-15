@@ -24,13 +24,13 @@ Next: <a href="52344.html">CC78</a>
 </td>
 </tr>
 </table>
-<div class="description">CC20: Select left or right Grapple side parameters</div>
+<div class="description">CC20: Configure Left or Right Grapple side parameters</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Configures board addresses and colours for player 1 or player 2 based on CEB7.
+Sets side-specific pointers, colours, and mirrored glyph indices from CEB7: Left (CEB7=2) uses step +1, matrix E700 screen 40C5 Yellow 16 pulse 71 Amplifier 07 / Blocker 05; Right (CEB7=1) uses step -1, matrix E760 screen 40DA Blue 11 pulse 72 Amplifier 05 / Blocker 07.
 </div>
 </div>
 </td>
@@ -38,7 +38,7 @@ Configures board addresses and colours for player 1 or player 2 based on CEB7.
 <tr>
 <td class="address-2"><span id="52256"></span>CC20</td>
 <td class="instruction">LD A,($CEB7)</td>
-<td class="comment-1" rowspan="1">Load A from Grapple active side selector (1=left, 2=right)</td>
+<td class="comment-1" rowspan="1">Load A from Grapple active side selector (2=Left/Yellow, 1=Right/Blue)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52259"></span>CC23</td>
@@ -53,7 +53,7 @@ Configures board addresses and colours for player 1 or player 2 based on CEB7.
 <tr>
 <td class="address-1"><span id="52262"></span>CC26</td>
 <td class="instruction">LD BC,$0001</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Left side ($CEB7=2): step +1, matrix $E700, screen $40C5, pulse $71, Yellow $16 / Blue $11, Amp $07 / Blk $05</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52265"></span>CC29</td>
@@ -123,7 +123,7 @@ Configures board addresses and colours for player 1 or player 2 based on CEB7.
 <tr>
 <td class="address-2"><span id="52298"></span>CC4A</td>
 <td class="instruction">LD BC,$FFFF</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Right side ($CEB7=1): step -1, matrix $E760, screen $40DA, pulse $72, Blue $11 / Yellow $16, Amp $05 / Blk $07</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52301"></span>CC4D</td>
@@ -188,12 +188,12 @@ Configures board addresses and colours for player 1 or player 2 based on CEB7.
 <tr>
 <td class="address-2"><span id="52332"></span>CC6C</td>
 <td class="instruction">LD ($CEBC),BC</td>
-<td class="comment-1" rowspan="1">Store BC in Grapple screen pointer</td>
+<td class="comment-1" rowspan="1">Store BC in Grapple horizontal screen step (+1 Left-&gt;Right, -1 Right-&gt;Left)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52336"></span>CC70</td>
 <td class="instruction">LD ($CED5),HL</td>
-<td class="comment-1" rowspan="1">Store HL in Grapple active rail screen address</td>
+<td class="comment-1" rowspan="1">Store HL in Grapple active side matrix base ($E700 Left, $E760 Right)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="52339"></span>CC73</td>

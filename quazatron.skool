@@ -7635,37 +7635,53 @@ b$C6E0 DEFB $00,$B5,$23,$4E,$23,$5E,$23,$56
 ; Full Paradroid-style real-time circuit-board duel: announces the target
 ; droid, procedurally generates the 12-row dual-side circuit board in scratch
 ; RAM (#N$E700-#N$E7BF), renders the circuit layout, computes each side's pulse
-; budget from their Power units, lets the player pick a colour, runs the timed
-; pulse-placement duel against the enemy AI, and resolves victory (#R$BBAB),
-; deadlock (rematch), or defeat burnout (#N$CB56).
+; budget from their Power units, lets the player pick a side (Yellow/Left or
+; Blue/Right), runs the timed pulse-placement duel against the enemy AI, and
+; resolves victory (#R$BBAB), deadlock (rematch), or defeat burnout (#N$CB56).
 ; .
-; BOARD MEMORY LAYOUT (#N$E700-#N$E7BF, 192 bytes): Two mirrored 12-row x
-; 4-column grids of 2-byte cells (8 bytes/row): Left side occupies
-; #N$E700-#N$E75F (48 cells) and Right side occupies #N$E760-#N$E7BF (48
-; cells). Each 2-byte cell holds (type, attr_flags): type 0 = blank/wire break
-; ($25), 1 = 3-row vertical bridge top cap ($75), 2 = vertical bridge middle
-; bar ($76), 3 = vertical bridge bottom cap ($77), 4 = inverter/crossover node
-; ($9B, flips pulse to opponent's colour), 5 = directional diode/bridge entry
-; ($74/$73 mirrored), 6 = plain horizontal wire ($78, initial default), 7 =
-; directional repeater/booster diode ($73/$74 mirrored). Byte 1 stores the
-; screen attribute colour in bits 0-6 and a wire-break flag in bit 7 (#N$80):
-; when set, the renderer (#N$C8B8) erases the 2 horizontal wire cells
-; immediately following that gate.
+; BOARD MEMORY LAYOUT & COLUMN DIRECTION (#N$E700-#N$E7BF, 192 bytes): Two
+; mirrored 12-row x 4-column grids of 2-byte cells (8 bytes/row): Left/Yellow
+; side occupies #N$E700-#N$E75F (48 cells, stepping left-to-right #N$CEBC = +1
+; from screen col 5) and Right/Blue side occupies #N$E760-#N$E7BF (48 cells,
+; stepping right-to-left #N$CEBC = -1 from screen col 26). On BOTH sides,
+; columns are ordered INWARD from the outer edge toward the middle of the
+; board: col 0 = outermost INPUT column (where players inject pulses via
+; #R$CB7E), col 1 = first interior gate column, col 2 = innermost interior gate
+; column, and col 3 = central OUTPUT column feeding directly into the 12
+; central target nodes (#N$58CF, screen cols 15-16).
 ; .
-; PROCEDURAL GENERATION (#N$C73A-#N$C87A): After pre-filling all 96 cells with
-; ($06, $10) plain wire, the generator scans both sides (#N$CEB7 = 2 then 1),
-; all 12 rows (#N$CEB8 = 12..1), and the 2 interior gate columns (#N$CEB9 =
-; 2..1, i.e. columns 1 and 2; columns 0 and 3 are updated as neighbours of
-; bridges/breaks). For each plain wire cell (type 6), a 4-bit PRNG roll
-; (#R$B5A3 & $0F, 0-15) selects: 0 (1/16) = type 7 diode; 1 (1/16, if >=3 rows
-; left and col-1 is not a bridge) = 3-row 1-to-2 forward splitter bridge
-; spanning rows r..r+2; 2 (1/16, if >=3 rows left and col+1 is not a bridge) =
-; 3-row 2-to-1 merger bridge spanning rows r..r+2; 3 (1/16, inner col only) =
-; type 4 opponent-coloured inverter node; 4 (1/16, inner col only) = type 5
-; wire-breaking diode; 5-15 (11/16) = leave as plain horizontal wire. Existing
-; gap cells (type 0) either propagate a gap into col+1 or (1/16) sprout a
-; splitter bridge; existing diode cells (type 5) have a 1/16 chance to sprout a
-; merger bridge.
+; CIRCUIT ELEMENT TYPES (2-byte cell = type, attr_flags): type 0 = blank / cut
+; wire (#N$25); 1 = 3-row vertical bridge top cap (#N$75); 2 = vertical bridge
+; middle bar (#N$76 — acts as 1-to-2 Splitter fan-out when bit 7 is set, or
+; 2-to-1 AND-Merger when bit 7 is clear); 3 = vertical bridge bottom cap
+; (#N$77); 4 = Inverter node (#N$9B, flips an active pulse to the opponent's
+; colour); 5 = Blocker (backward-pointing triangle #N$74/#N$73 mirrored, bit 7
+; set — cuts the wire ahead and stops signals); 6 = plain horizontal wire
+; (#N$78, initial default); 7 = Amplifier (forward-pointing triangle
+; #N$73/#N$74 mirrored — latches permanently ON once energised by a pulse,
+; ignoring later OFF states in #R$CD05). Byte 1 stores the screen attribute
+; colour in bits 0-6 (#N$16 Yellow / #N$11 Blue / #N$10 off) and the wire-break
+; / blocker flag in bit 7 (#N$80).
+; .
+; PROCEDURAL GENERATION ORDER (#N$C73A-#N$C87A — INPUTS TO OUTPUTS): After
+; pre-filling all 96 cells with ($06, $10) plain wire, the generator scans Left
+; (#N$CEB7 = 2) then Right (#N$CEB7 = 1), top-to-bottom across all 12 rows
+; (#N$CEB8 = 12..1), sweeping INWARD from the inputs toward the central
+; outputs: #N$C74B skips outer input col 0, the inner loop visits col 1
+; (#N$CEB9 = 2, closer to inputs) then col 2 (#N$CEB9 = 1, closer to outputs),
+; and #N$C86E skips output col 3. Columns 0 and 3 are never rolled directly —
+; they are only modified as neighbours (col-1 / col+1) of bridges or gap
+; propagation. For each plain wire cell (type 6), a 4-bit PRNG roll (#R$B5A3 &
+; $0F, 0-15) selects: 0 (1/16) = type 7 latching Amplifier; 1 (1/16, if >=3
+; rows left and col-1 is not a bridge) = 3-row 1-to-2 Splitter bridge (with
+; Blockers at col-1 on rows r and r+2); 2 (1/16, if >=3 rows left and col+1 is
+; not a bridge) = 3-row 2-to-1 AND-Merger bridge (with a Blocker at col-1 on
+; row r+1 and gaps at col+1 on rows r and r+2); 3 (1/16, innermost col 2 only)
+; = type 4 opponent-coloured Inverter; 4 (1/16, innermost col 2 only) = type 5
+; standalone Blocker; 5-15 (11/16) = plain horizontal wire. Existing gap cells
+; (type 0) either propagate inward into col+1 or (1/16) sprout a Splitter
+; bridge; existing Blocker cells (type 5) have a 1/16 chance to chain a Merger
+; bridge.
 ;
 ; .
 ;
@@ -7682,8 +7698,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C70E CALL $B265    ; Call #R$B265 to print word-indexed sentence from $73B9
                      ; at DE
  $C711 XOR A         ;
- $C712 CALL $CE9D    ; Call #R$CE9D to display Grapple phase/result banner
-                     ; (DEADLOCK/FAILED/COMPLETE)
+ $C712 CALL $CE9D    ; Call #R$CE9D to display Grapple status word ($CEB3[A])
+                     ; in HUD and play matching jingle ($B6E9)
 *$C715 XOR A         ;
  $C716 CALL $B2C9    ; Call #R$B2C9 to fill top 19 viewport bitmap rows with A
  $C719 LD A,$10      ;
@@ -7696,46 +7712,54 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C727 CALL $B297    ; Call #R$B297 to batch-print list of positioned
                      ; strings/sentences at HL
 ; Board memory initialisation: pre-fill all 96 two-byte cells in $E700-$E7BF (2
-; sides x 12 rows x 4 columns) with type $06 (plain horizontal wire) and attr
-; $10 (neutral).
+; sides x 12 rows x 4 columns: col 0 = outer inputs .. col 3 = central outputs)
+; with type $06 (plain horizontal wire) and attr $10 (unpowered).
  $C72A LD HL,$E700   ; Start of 192-byte Grapple board matrix ($E700-$E7BF: 2
                      ; sides x 12 rows x 4 cols x 2 bytes)
- $C72D LD ($CEBA),HL ; Store HL in Grapple circuit matrix pointer ($E700+)
+ $C72D LD ($CEBA),HL ; Store HL in Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
  $C730 LD B,$60      ; Loop 96 times ($60 cells) to initialise every cell to
                      ; plain wire
 *$C732 LD (HL),$06   ; Set cell byte 0 = $06 (plain horizontal wire)
  $C734 INC HL        ;
- $C735 LD (HL),$10   ; Set cell byte 1 = $10 (neutral attribute, bit 7 clear =
-                     ; wire intact)
+ $C735 LD (HL),$10   ; Set cell byte 1 = $10 (unpowered black-on-red, bit 7
+                     ; clear = wire intact)
  $C737 INC HL        ;
  $C738 DJNZ $C732    ;
-; Outer generation loop: generate Left side ($CEB7=2, $E700-$E75F) then Right
-; side ($CEB7=1, $E760-$E7BF). $CC20 loads HL = side base and sets B = side
-; colour ($CECD), C = B | $80 (side colour + wire-break bit).
- $C73A LD A,$02      ; Start with Left side ($CEB7 = 2); second pass generates
-                     ; Right side ($CEB7 = 1)
-*$C73C LD ($CEB7),A  ; Store A in Grapple active side selector (1=left,
-                     ; 2=right)
- $C73F CALL $CC20    ; Call #R$CC20 to configure left/right Grapple board side
-                     ; parameters
- $C742 LD A,($CECD)  ; Load side's primary colour attribute ($16 left / $11
-                     ; right) into B
+; Outer generation loop (inputs -> outputs): generate Left side ($CEB7=2,
+; Yellow $16, $E700-$E75F) then Right side ($CEB7=1, Blue $11, $E760-$E7BF).
+; Each row skips outer input col 0 ($C74B), rolls interior col 1 ($CEB9=2) then
+; innermost col 2 ($CEB9=1) moving inward toward the central outputs, and skips
+; col 3 ($C86E).
+ $C73A LD A,$02      ; Start with Left/Yellow side ($CEB7 = 2); second pass
+                     ; generates Right/Blue side ($CEB7 = 1)
+*$C73C LD ($CEB7),A  ; Store A in Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
+ $C73F CALL $CC20    ; Call #R$CC20 to configure Left ($CEB7=2, Yellow) or
+                     ; Right ($CEB7=1, Blue) Grapple side parameters
+ $C742 LD A,($CECD)  ; Load side's primary colour attribute ($16 Yellow left /
+                     ; $11 Blue right) into B
  $C745 LD B,A        ;
- $C746 OR $80        ; Set bit 7 ($80) in C = side colour + wire-break flag
+ $C746 OR $80        ; Set bit 7 ($80) in C = side colour + wire-break/blocker
+                     ; flag
  $C748 LD C,A        ;
- $C749 LD A,$0C      ; Process all 12 circuit rows ($CEB8 = $0C down to 1)
-*$C74B INC HL        ; Skip column 0 (+2 bytes) so generation starts at
-                     ; interior column 1
+ $C749 LD A,$0C      ; Process all 12 circuit rows top-to-bottom ($CEB8 = $0C
+                     ; down to 1)
+*$C74B INC HL        ; Skip outer input col 0 (+2 bytes) so generation sweeps
+                     ; inward starting at col 1
  $C74C INC HL        ;
- $C74D LD ($CEB8),A  ; Store A in Grapple board row counter
- $C750 LD A,$02      ; Process 2 interior gate columns per row ($CEB9 = 2 for
-                     ; col 1, 1 for col 2)
-*$C752 LD ($CEB9),A  ; Store A in Grapple pulse animation counter
-; Cell dispatch: inspect current cell in inner gate columns 1 and 2 ($CEB9 = 2,
-; 1). Already-placed type 0 (gap) branches to $C778; type 5 (diode) rolls 1/16
-; to sprout a merger bridge ($C81E); untouched type 6 (plain wire) branches to
-; $C791.
- $C755 LD ($CEBA),HL ; Store HL in Grapple circuit matrix pointer ($E700+)
+ $C74D LD ($CEB8),A  ; Store A in Grapple board row loop counter (12 down to 1,
+                     ; mapping to rows 0..11)
+ $C750 LD A,$02      ; Process 2 interior gate columns moving inward: $CEB9 = 2
+                     ; (col 1) -> 1 (col 2)
+*$C752 LD ($CEB9),A  ; Store A in Grapple column loop counter (inward from
+                     ; inputs toward centre)
+; Cell dispatch (moving inward: col 1 then col 2): untouched plain wire (type
+; 6) rolls a random element at $C791; an existing blank gap (type 0) branches
+; to $C778; an existing blocker (type 5) has a 1/16 chance to chain into a
+; 3-row merger bridge ($C81E).
+ $C755 LD ($CEBA),HL ; Store HL in Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
  $C758 LD A,(HL)     ;
  $C759 CP $06        ; Type $06 (untouched plain wire) -> jump to PRNG gate
                      ; selector ($C791)
@@ -7743,73 +7767,79 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C75D AND A         ;
  $C75E JR Z,$C778    ; Type $00 (blank gap created by earlier bridge) -> handle
                      ; at $C778
- $C760 CP $05        ; Type $05 (diode created by earlier bridge) -> 1/16
-                     ; chance to chain a merger bridge
+ $C760 CP $05        ; Type $05 (blocker placed by earlier bridge) -> 1/16
+                     ; chance to chain a 2-to-1 merger bridge
  $C762 JP NZ,$C85F   ;
  $C765 CALL $B5A3    ; Call #R$B5A3 to generate pseudo-random byte in A
                      ; (ROM-seeded)
  $C768 AND $0F       ; Roll 1-in-16 chance (A & $0F == 0)
  $C76A JP NZ,$C85F   ;
- $C76D LD A,($CEB8)  ; Load A from Grapple board row counter
+ $C76D LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
  $C770 CP $03        ; Ensure at least 3 rows remain ($CEB8 >= 3) so a 3-row
                      ; bridge fits
  $C772 JP NC,$C81E   ;
  $C775 JP $C85F      ;
 ; Existing blank gap (type 0): 1-in-16 chance (if >=3 rows remain) to graft a
 ; 3-row splitter bridge at $C7D3; otherwise propagate the blank gap ($00, $90)
-; one column forward into col+1.
+; one column inward into col+1.
 *$C778 CALL $B5A3    ; Call #R$B5A3 to generate pseudo-random byte in A
                      ; (ROM-seeded)
  $C77B AND $0F       ; Roll 1-in-16 chance to graft a 3-row splitter bridge
                      ; onto this blank gap
  $C77D JR NZ,$C787   ;
- $C77F LD A,($CEB8)  ; Load A from Grapple board row counter
+ $C77F LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
  $C782 CP $03        ;
  $C784 JP NC,$C7D3   ;
 *$C787 INC HL        ;
  $C788 INC HL        ;
- $C789 LD (HL),$00   ; Propagate blank gap into col+1: type = $00 (blank),
-                     ; flags = $90 (wire broken)
+ $C789 LD (HL),$00   ; Propagate blank gap inward into col+1: type = $00
+                     ; (blank), flags = $90 (blocked)
  $C78B INC HL        ;
  $C78C LD (HL),$90   ;
  $C78E JP $C85F      ;
 ; Untouched horizontal wire (type 6): roll PRNG ($B5A3) & $0F (0..15): 0 ->
-; type 7 diode ($C7AD); 1 -> 3-row splitter bridge ($C7B4); 2 -> 3-row merger
-; bridge ($C800); 3 -> inverter node ($C844); 4 -> blocking diode ($C854);
-; 5..15 -> keep plain wire.
+; type 7 latching Amplifier ($C7AD); 1 -> 3-row 1-to-2 Splitter bridge ($C7B4);
+; 2 -> 3-row 2-to-1 AND-Merger bridge ($C800); 3 -> type 4 Inverter ($C844, col
+; 2 only); 4 -> type 5 Blocker ($C854, col 2 only); 5..15 -> keep plain wire.
 *$C791 CALL $B5A3    ; Call #R$B5A3 to generate pseudo-random byte in A
                      ; (ROM-seeded)
  $C794 AND $0F       ; Mask PRNG to 4 bits (0..15) to pick random circuit
                      ; element
- $C796 JR Z,$C7AD    ; Roll == 0 (1/16): place type $07 directional
-                     ; booster/diode ($C7AD)
- $C798 CP $01        ; Roll == 1 (1/16): attempt 3-row forward splitter bridge
+ $C796 JR Z,$C7AD    ; Roll == 0 (1/16): place type $07 latching Amplifier
+                     ; ($C7AD)
+ $C798 CP $01        ; Roll == 1 (1/16): attempt 3-row 1-to-2 Splitter bridge
                      ; ($C7B4)
  $C79A JR Z,$C7B4    ;
- $C79C CP $02        ; Roll == 2 (1/16): attempt 3-row merger bridge ($C800)
+ $C79C CP $02        ; Roll == 2 (1/16): attempt 3-row 2-to-1 AND-Merger bridge
+                     ; ($C800)
  $C79E JR Z,$C800    ;
  $C7A0 CP $03        ; Roll == 3 (1/16): attempt type $04 opponent-coloured
-                     ; inverter ($C844)
+                     ; Inverter ($C844, col 2 only)
  $C7A2 JP Z,$C844    ;
- $C7A5 CP $04        ; Roll == 4 (1/16): attempt type $05 wire-breaking diode
-                     ; ($C854)
+ $C7A5 CP $04        ; Roll == 4 (1/16): attempt type $05 wire-breaking Blocker
+                     ; ($C854, col 2 only)
  $C7A7 JP Z,$C854    ;
  $C7AA JP $C85F      ; Rolls 5..15 (11/16): keep cell as plain horizontal wire
                      ; ($06)
-*$C7AD LD (HL),$07   ; Write type $07 (directional diode) with side colour B
+*$C7AD LD (HL),$07   ; Write type $07 (latching Amplifier, forward triangle)
+                     ; with side colour B
  $C7AF INC HL        ;
  $C7B0 LD (HL),B     ;
  $C7B1 JP $C85F      ;
-; 3-row forward 1-to-2 splitter bridge (R == 1): requires >=3 rows remaining
-; and col-1 not already a bridge (types 1/2/3). Places entry diode (5,C) at
-; col-1, top cap (1,B) at row r, middle bar (2,C) + cut wire at row r+1, and
-; entry diode + bottom cap (3,B) at row r+2.
-*$C7B4 LD A,($CEB8)  ; Load A from Grapple board row counter
+; 3-row forward 1-to-2 Splitter bridge (R == 1): requires >=3 rows remaining
+; and col-1 not already a bridge (types 1/2/3). Places a Blocker (5,C) at col-1
+; on rows r and r+2, top cap (1,B) at row r, middle splitter bar (2,C) + cut
+; wire at row r+1, and bottom cap (3,B) at row r+2. A pulse entering row r+1
+; fans out to BOTH rows r and r+2.
+*$C7B4 LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
  $C7B7 CP $03        ; Abort splitter bridge if fewer than 3 rows remain ($CEB8
                      ; < 3)
  $C7B9 JP C,$C85F    ;
- $C7BC DEC HL        ; Step back to col-1 and abort if col-1 is already part of
-                     ; a vertical bridge (types 1/2/3)
+ $C7BC DEC HL        ; Step back to col-1 (toward inputs) and abort if col-1 is
+                     ; already part of a bridge (types 1/2/3)
  $C7BD DEC HL        ;
  $C7BE LD A,(HL)     ;
  $C7BF CP $01        ;
@@ -7818,8 +7848,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C7C6 JP Z,$C85F    ;
  $C7C9 CP $03        ;
  $C7CB JP Z,$C85F    ;
- $C7CE LD (HL),$05   ; Write col-1 = type $05 (diode entry) with wire-break
-                     ; colour C
+ $C7CE LD (HL),$05   ; Write col-1 = type $05 (Blocker) with wire-break colour
+                     ; C to terminate upper straight rail
  $C7D0 INC HL        ;
  $C7D1 LD (HL),C     ;
  $C7D2 INC HL        ;
@@ -7830,7 +7860,7 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C7D7 LD DE,$0007   ; Advance +7 bytes (to row r+1, col: 1 row = 8 bytes minus
                      ; 1 byte already incremented)
  $C7DA ADD HL,DE     ;
- $C7DB LD (HL),$02   ; Row r+1, col: write type $02 (vertical bridge middle
+ $C7DB LD (HL),$02   ; Row r+1, col: write type $02 (1-to-2 Splitter middle
                      ; bar) with wire-break colour C
  $C7DD INC HL        ;
  $C7DE LD (HL),C     ;
@@ -7847,8 +7877,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
 *$C7ED INC HL        ;
  $C7EE INC HL        ;
  $C7EF INC HL        ;
- $C7F0 LD A,(HL)     ; Row r+2, col-1: if plain wire ($06), convert to entry
-                     ; diode ($05); always apply colour C
+ $C7F0 LD A,(HL)     ; Row r+2, col-1: if plain wire ($06), convert to Blocker
+                     ; ($05); always apply colour C
  $C7F1 CP $06        ;
  $C7F3 JR NZ,$C7F7   ;
  $C7F5 LD (HL),$05   ;
@@ -7860,16 +7890,18 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C7FC INC HL        ;
  $C7FD LD (HL),B     ;
  $C7FE JR $C85F      ;
-; 3-row 2-to-1 merger bridge (R == 2): requires >=3 rows remaining and col+1
-; not already a bridge (types 1/2/3). Cuts col+1 on rows r and r+2 with
-; ($00,$90), and places vertical bar caps (1,C), (2,B), (3,C) across rows
-; r..r+2 with entry diode (5,C) at col-1 of row r+1.
-*$C800 LD A,($CEB8)  ; Load A from Grapple board row counter
+; 3-row 2-to-1 AND-Merger bridge (R == 2): requires >=3 rows remaining and
+; col+1 not already a bridge (types 1/2/3). Cuts col+1 on rows r and r+2 to
+; blank ($00,$90), places Blocker (5,C) at col-1 of row r+1, and writes
+; vertical bar (1,C), (2,B), (3,C) across rows r..r+2. Both rows r and r+2 must
+; be powered to drive row r+1 forward.
+*$C800 LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
  $C803 CP $03        ; Abort merger bridge if fewer than 3 rows remain ($CEB8 <
                      ; 3)
  $C805 JR C,$C85F    ;
- $C807 INC HL        ; Inspect col+1 and abort if it is already part of a
-                     ; vertical bridge (types 1/2/3)
+ $C807 INC HL        ; Inspect col+1 (toward outputs) and abort if it is
+                     ; already part of a bridge (types 1/2/3)
  $C808 INC HL        ;
  $C809 LD A,(HL)     ;
  $C80A CP $01        ;
@@ -7885,28 +7917,28 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C81B DEC HL        ;
  $C81C DEC HL        ;
  $C81D DEC HL        ;
-*$C81E LD (HL),$01   ; Row r, col: write type $01 (vertical bridge top cap)
-                     ; with wire-break colour C
+*$C81E LD (HL),$01   ; Row r, col: write type $01 (merger top input cap) with
+                     ; wire-break colour C
  $C820 INC HL        ;
  $C821 LD (HL),C     ;
  $C822 LD DE,$0005   ; Advance +5 bytes to row r+1, col-1
  $C825 ADD HL,DE     ;
- $C826 LD A,(HL)     ; Row r+1, col-1: if plain wire ($06), convert to entry
-                     ; diode ($05, C)
+ $C826 LD A,(HL)     ; Row r+1, col-1: if plain wire ($06), convert to Blocker
+                     ; ($05, C) so only rows r & r+2 feed merger
  $C827 CP $06        ;
  $C829 JR NZ,$C82D   ;
  $C82B LD (HL),$05   ;
 *$C82D INC HL        ;
  $C82E LD (HL),C     ;
  $C82F INC HL        ;
- $C830 LD (HL),$02   ; Row r+1, col: write type $02 (vertical bridge middle
+ $C830 LD (HL),$02   ; Row r+1, col: write type $02 (2-to-1 AND-Merger middle
                      ; bar) with side colour B
  $C832 INC HL        ;
  $C833 LD (HL),B     ;
  $C834 LD DE,$0007   ; Advance +7 bytes to row r+2, col
  $C837 ADD HL,DE     ;
- $C838 LD (HL),$03   ; Row r+2, col: write type $03 (bottom cap, C) and cut
-                     ; col+1 to blank gap ($00, $90)
+ $C838 LD (HL),$03   ; Row r+2, col: write type $03 (merger bottom input cap,
+                     ; C) and cut col+1 to blank gap ($00, $90)
  $C83A INC HL        ;
  $C83B LD (HL),C     ;
  $C83C INC HL        ;
@@ -7914,77 +7946,88 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C83F INC HL        ;
  $C840 LD (HL),$90   ;
  $C842 JR $C85F      ;
-; Single-cell gates (R == 3 or R == 4, inner column $CEB9 == 1 only): R=3
-; places type 4 Inverter node in opponent's colour ($CECE); R=4 places type 5
-; wire-breaking diode.
-*$C844 LD A,($CEB9)  ; Load A from Grapple pulse animation counter
- $C847 CP $02        ; Skip inverter placement in outer column ($CEB9 == 2);
-                     ; only place in inner column ($CEB9 == 1)
+; Single-cell gates (R == 3 or R == 4, innermost gate column col 2 / $CEB9 == 1
+; only): R=3 places a type 4 Inverter node in opponent's colour ($CECE); R=4
+; places a type 5 wire-breaking Blocker.
+*$C844 LD A,($CEB9)  ; Load A from Grapple column loop counter (inward from
+                     ; inputs toward centre)
+ $C847 CP $02        ; Skip Inverter placement in outer interior col 1 ($CEB9
+                     ; == 2); only place in innermost col 2 ($CEB9 == 1)
  $C849 JR Z,$C85F    ;
- $C84B LD (HL),$04   ; Write type $04 (inverter/crossover node) with opponent's
-                     ; colour ($CECE)
+ $C84B LD (HL),$04   ; Write type $04 (Inverter node) with opponent's colour
+                     ; ($CECE)
  $C84D INC HL        ;
  $C84E LD A,($CECE)  ;
  $C851 LD (HL),A     ;
  $C852 JR $C85F      ;
-*$C854 LD A,($CEB9)  ; Load A from Grapple pulse animation counter
- $C857 CP $02        ; Skip blocking diode in outer column ($CEB9 == 2); only
-                     ; place in inner column
+*$C854 LD A,($CEB9)  ; Load A from Grapple column loop counter (inward from
+                     ; inputs toward centre)
+ $C857 CP $02        ; Skip standalone Blocker in outer interior col 1 ($CEB9
+                     ; == 2); only place in innermost col 2
  $C859 JR Z,$C85F    ;
- $C85B LD (HL),$05   ; Write type $05 (directional diode) with wire-break
-                     ; colour C
+ $C85B LD (HL),$05   ; Write type $05 (wire-breaking Blocker, backward
+                     ; triangle) with wire-break colour C
  $C85D INC HL        ;
  $C85E LD (HL),C     ;
-; Advance pointers across columns ($CEB9: 2->1, +2 bytes/cell), rows ($CEB8:
-; 12..1, skipping col 3 & next col 0), and sides ($CEB7: 2->1).
-*$C85F LD HL,($CEBA) ; Load HL from Grapple circuit matrix pointer ($E700+)
- $C862 INC HL        ; Advance matrix pointer +2 bytes to next column
+; Advance inward across columns ($CEB9: 2->1 = col 1 -> col 2, +2 bytes/cell),
+; then down rows ($CEB8: 12..1, skipping central output col 3 and next row's
+; input col 0), and across sides ($CEB7: 2->1).
+*$C85F LD HL,($CEBA) ; Load HL from Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
+ $C862 INC HL        ; Advance matrix pointer +2 bytes inward to next column
+                     ; (col 1 -> col 2)
  $C863 INC HL        ;
- $C864 LD A,($CEB9)  ; Load A from Grapple pulse animation counter
+ $C864 LD A,($CEB9)  ; Load A from Grapple column loop counter (inward from
+                     ; inputs toward centre)
  $C867 DEC A         ;
  $C868 JP NZ,$C752   ;
- $C86B LD A,($CEB8)  ; Load A from Grapple board row counter
- $C86E INC HL        ; End of row: skip col 3 (+2 bytes) and loop to next row
-                     ; ($C74B skips next col 0)
+ $C86B LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
+ $C86E INC HL        ; End of row: skip central output col 3 (+2 bytes) and
+                     ; loop to next row ($C74B skips next col 0)
  $C86F INC HL        ;
  $C870 DEC A         ;
  $C871 JP NZ,$C74B   ;
- $C874 LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
-                     ; 2=right)
+ $C874 LD A,($CEB7)  ; Load A from Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
  $C877 DEC A         ;
  $C878 JP NZ,$C73C   ;
-; Circuit board rendering pass: walk both sides ($CEB7=2,1), all 12 rows
-; ($CEB8=12..1), and the 3 visible gate columns ($CEB9=3..1, 3 character cells
-; apart). Skip plain wire (type 6, already drawn by $CF10), mirror diodes 5/7
-; via $CED3/$CED4, plot glyph via $CBD2, and set colour attribute.
- $C87B LD A,$02      ; Begin visual rendering pass: Left side ($CEB7 = 2) then
-                     ; Right side ($CEB7 = 1)
-*$C87D LD ($CEB7),A  ; Store A in Grapple active side selector (1=left,
-                     ; 2=right)
- $C880 CALL $CC20    ; Call #R$CC20 to configure left/right Grapple board side
-                     ; parameters
+; Circuit board rendering pass (inward col 0 -> col 1 -> col 2): walk both
+; sides ($CEB7=2,1), all 12 rows ($CEB8=12..1), and the 3 visible gate columns
+; ($CEB9=3..1, spaced 3 screen chars apart along $CEBC). Skip plain wire (type
+; 6), mirror Amplifier ($07) and Blocker ($05) triangles via $CED4/$CED3, plot
+; glyph via $CBD2, and paint its attribute.
+ $C87B LD A,$02      ; Begin visual rendering pass: Left/Yellow side ($CEB7 =
+                     ; 2) then Right/Blue side ($CEB7 = 1)
+*$C87D LD ($CEB7),A  ; Store A in Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
+ $C880 CALL $CC20    ; Call #R$CC20 to configure Left ($CEB7=2, Yellow) or
+                     ; Right ($CEB7=1, Blue) Grapple side parameters
  $C883 LD A,$0C      ; Render 12 rows ($CEB8 = $0C) x 3 visible gate columns
-                     ; ($CEB9 = 3, cols 0..2)
-*$C885 LD ($CEB8),A  ; Store A in Grapple board row counter
+                     ; inward ($CEB9 = 3 -> cols 0, 1, 2)
+*$C885 LD ($CEB8),A  ; Store A in Grapple board row loop counter (12 down to 1,
+                     ; mapping to rows 0..11)
  $C888 LD A,$03      ;
-*$C88A LD ($CEB9),A  ; Store A in Grapple pulse animation counter
- $C88D LD ($CEBA),HL ; Store HL in Grapple circuit matrix pointer ($E700+)
+*$C88A LD ($CEB9),A  ; Store A in Grapple column loop counter (inward from
+                     ; inputs toward centre)
+ $C88D LD ($CEBA),HL ; Store HL in Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
  $C890 LD ($CEBE),DE ;
  $C894 LD A,(HL)     ;
  $C895 CP $06        ; Skip plotting plain wire ($06) — already drawn as
                      ; continuous rails by $CF10
  $C897 JR Z,$C8D3    ;
- $C899 CP $07        ; Mirror type $07 glyph index via $CED4 ($07 left / $05
-                     ; right)
+ $C899 CP $07        ; Mirror Amplifier ($07) glyph via $CED4 (forward
+                     ; triangle: $07/$73 left, $05/$74 right)
  $C89B JR NZ,$C8A2   ;
  $C89D LD A,($CED4)  ;
  $C8A0 JR $C8A9      ;
-*$C8A2 CP $05        ; Mirror type $05 glyph index via $CED3 ($05 left / $07
-                     ; right)
+*$C8A2 CP $05        ; Mirror Blocker ($05) glyph via $CED3 (backward triangle:
+                     ; $05/$74 left, $07/$73 right)
  $C8A4 JR NZ,$C8A9   ;
  $C8A6 LD A,($CED3)  ;
-*$C8A9 CALL $CBD2    ; Call #R$CBD2 to look up and plot Grapple circuit node
-                     ; glyph
+*$C8A9 CALL $CBD2    ; Call #R$CBD2 to look up Grapple element glyph in $CF07
+                     ; and plot at screen address DE
  $C8AC INC HL        ;
  $C8AD LD A,(HL)     ;
  $C8AE AND $7F       ; Write cell colour attribute (bits 0-6) to screen
@@ -7992,20 +8035,22 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C8B0 LD (DE),A     ;
  $C8B1 LD A,(HL)     ;
  $C8B2 AND $80       ; Test bit 7 ($80): if set, erase the 2 horizontal wire
-                     ; cells immediately ahead
+                     ; cells immediately inward
  $C8B4 JR NZ,$C8B8   ;
  $C8B6 JR $C8D3      ;
-; Wire-break erase pass: if bit 7 ($80) of cell byte 1 was set, overwrite the 2
-; horizontal wire cells immediately ahead of the gate with spaces ($CEC2), then
-; normalise byte 1 to $90 (blocked) or $10 (open) for live signal simulation.
+; Wire-break erase pass: if bit 7 ($80) of cell byte 1 was set (Blocker, blank
+; gap, or blocked bridge cap), overwrite the 2 horizontal wire cells
+; immediately inward with spaces ($CEC2), then normalise byte 1 to $90
+; (blocked) or $10 (open/unpowered) for live signal simulation ($CD05).
 *$C8B8 LD DE,($CEBE) ;
  $C8BC LD A,$02      ;
 *$C8BE LD ($AF06),A  ; Store A in general loop / height counter
- $C8C1 LD HL,($CEBC) ; Load HL from Grapple screen pointer
+ $C8C1 LD HL,($CEBC) ; Load HL from Grapple horizontal screen step (+1
+                     ; Left->Right, -1 Right->Left)
  $C8C4 ADD HL,DE     ;
  $C8C5 EX DE,HL      ;
- $C8C6 LD HL,$CEC2   ; Print 1-space string ($CEC2) twice along direction $CEBC
-                     ; (+1 left / -1 right)
+ $C8C6 LD HL,$CEC2   ; Print 1-space string ($CEC2) twice along inward
+                     ; direction $CEBC (+1 left / -1 right)
  $C8C9 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $C8CC DEC DE        ;
@@ -8013,28 +8058,32 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C8D0 DEC A         ;
  $C8D1 JR NZ,$C8BE   ;
 *$C8D3 LD HL,($CEBE) ;
- $C8D6 LD DE,($CEBC) ; Load DE from Grapple screen pointer
- $C8DA ADD HL,DE     ; Advance screen cursor 3 columns horizontally (3 * $CEBC)
-                     ; to next gate column
+ $C8D6 LD DE,($CEBC) ; Load DE from Grapple horizontal screen step (+1
+                     ; Left->Right, -1 Right->Left)
+ $C8DA ADD HL,DE     ; Advance screen cursor 3 columns inward (3 * $CEBC) to
+                     ; next gate column
  $C8DB ADD HL,DE     ;
  $C8DC ADD HL,DE     ;
  $C8DD EX DE,HL      ;
- $C8DE LD HL,($CEBA) ; Load HL from Grapple circuit matrix pointer ($E700+)
+ $C8DE LD HL,($CEBA) ; Load HL from Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
  $C8E1 INC HL        ;
  $C8E2 LD A,(HL)     ;
- $C8E3 AND $80       ; Normalise cell byte 1 for runtime simulation: $90 if
-                     ; blocked (bit 7 set), else $10
+ $C8E3 AND $80       ; Normalise cell byte 1 for $CD05 simulation: $90 if
+                     ; blocked (bit 7 set), else $10 (unpowered)
  $C8E5 JR Z,$C8EB    ;
  $C8E7 LD (HL),$90   ;
  $C8E9 JR $C8ED      ;
 *$C8EB LD (HL),$10   ;
 *$C8ED INC HL        ;
- $C8EE LD A,($CEB9)  ; Load A from Grapple pulse animation counter
+ $C8EE LD A,($CEB9)  ; Load A from Grapple column loop counter (inward from
+                     ; inputs toward centre)
  $C8F1 DEC A         ;
  $C8F2 JP NZ,$C88A   ;
  $C8F5 INC HL        ;
  $C8F6 INC HL        ;
- $C8F7 LD ($CEBA),HL ; Store HL in Grapple circuit matrix pointer ($E700+)
+ $C8F7 LD ($CEBA),HL ; Store HL in Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
  $C8FA LD HL,($CEBC) ; Rewind 9 character columns (3 gates x 3 cols) and step
                      ; down 1 row via $B070
  $C8FD LD C,L        ;
@@ -8049,17 +8098,19 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C907 CALL $B070    ; Call #R$B070 to advance screen address HL down one
                      ; character row
  $C90A EX DE,HL      ;
- $C90B LD HL,($CEBA) ; Load HL from Grapple circuit matrix pointer ($E700+)
- $C90E LD A,($CEB8)  ; Load A from Grapple board row counter
+ $C90B LD HL,($CEBA) ; Load HL from Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
+ $C90E LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
  $C911 DEC A         ;
  $C912 JP NZ,$C885   ;
- $C915 LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
-                     ; 2=right)
+ $C915 LD A,($CEB7)  ; Load A from Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
  $C918 DEC A         ;
  $C919 JP NZ,$C87D   ;
 ; Calculate pulse budgets from Power units ($AF84 enemy -> $CEC6 capped at 13;
-; $AF89 KLP 2 -> $CEC4), reset player colour choice ($CEC8), and load 99-tick
-; BCD countdown timer ($CEDB = $99).
+; $AF89 KLP 2 -> $CEC4), reset player side choice ($CEC8 = 0 Yellow/Left), and
+; load 99-tick BCD countdown timer ($CEDB = $99).
  $C91C LD A,($AF84)  ; Compute enemy droid pulse budget = min(13, ($AF84 & 7) *
                      ; 2 + 4) -> $CEC6
  $C91F AND $07       ;
@@ -8076,24 +8127,25 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C933 ADD A,$03     ;
  $C935 LD ($CEC4),A  ;
  $C938 XOR A         ;
- $C939 LD ($CEC8),A  ; Store A in Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $C939 LD ($CEC8),A  ; Store A in Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $C93C LD A,$99      ; Initialise Grapple countdown timer ($CEDB) to $99 (99
                      ; BCD)
- $C93E LD ($CEDB),A  ; Store A in Grapple active pulse timer array
+ $C93E LD ($CEDB),A  ; Store A in Grapple 2-digit BCD countdown timer ($99 down
+                     ; to $00)
  $C941 LD A,$02      ;
-*$C943 LD ($CEB7),A  ; Store A in Grapple active side selector (1=left,
-                     ; 2=right)
- $C946 CALL $CC20    ; Call #R$CC20 to configure left/right Grapple board side
-                     ; parameters
- $C949 CALL $CC96    ; Call #R$CC96 to update Grapple score bar and central
-                     ; node majority indicator
- $C94C LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
-                     ; 2=right)
+*$C943 LD ($CEB7),A  ; Store A in Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
+ $C946 CALL $CC20    ; Call #R$CC20 to configure Left ($CEB7=2, Yellow) or
+                     ; Right ($CEB7=1, Blue) Grapple side parameters
+ $C949 CALL $CC96    ; Call #R$CC96 to deduct 1 pulse from active side's budget
+                     ; and reset or retire its cursor
+ $C94C LD A,($CEB7)  ; Load A from Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
  $C94F DEC A         ;
  $C950 JR NZ,$C943   ;
-*$C952 LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+*$C952 LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $C955 AND A         ;
  $C956 LD A,$30      ;
  $C958 JR Z,$C95C    ;
@@ -8104,8 +8156,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
                      ; HL
  $C965 LD HL,$CEE8   ;
  $C968 LD DE,$CEE3   ;
- $C96B LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $C96B LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $C96E AND A         ;
  $C96F JR Z,$C972    ;
  $C971 EX DE,HL      ;
@@ -8116,24 +8168,24 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C97A CALL $B5BC    ; Call #R$B5BC to paint attribute rectangles from list at
                      ; HL
  $C97D LD B,$8E      ;
- $C97F LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $C97F LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $C982 ADD A,B       ;
  $C983 LD DE,$4021   ;
  $C986 CALL $B1E6    ; Call #R$B1E6 to look up UI tile string in $69C5 table
  $C989 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $C98C LD B,$90      ;
- $C98E LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $C98E LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $C991 ADD A,B       ;
  $C992 LD DE,$4041   ;
  $C995 CALL $B1E6    ; Call #R$B1E6 to look up UI tile string in $69C5 table
  $C998 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $C99B LD B,$8F      ;
- $C99D LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $C99D LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $C9A0 NEG           ;
  $C9A2 ADD A,B       ;
  $C9A3 LD DE,$403D   ;
@@ -8141,20 +8193,21 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C9A9 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $C9AC LD B,$91      ;
- $C9AE LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $C9AE LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $C9B1 NEG           ;
  $C9B3 ADD A,B       ;
  $C9B4 LD DE,$405D   ;
  $C9B7 CALL $B1E6    ; Call #R$B1E6 to look up UI tile string in $69C5 table
  $C9BA CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
- $C9BD CALL $CC78    ; Call #R$CC78 to assign player and enemy Grapple colours
-                     ; (Green/Magenta)
+ $C9BD CALL $CC78    ; Call #R$CC78 to repaint Left/Right remaining-pulse bar
+                     ; graphs ($CEEC)
  $C9C0 LD A,$1A      ;
  $C9C2 CALL $B5EE    ; Call #R$B5EE to display status word A in bottom-left HUD
                      ; bar ("COLOUR")
-*$C9C5 CALL $CE79    ; Call #R$CE79 to decrement active Grapple pulse timers
+*$C9C5 CALL $CE79    ; Call #R$CE79 to decrement 2-digit BCD Grapple countdown
+                     ; timer ($CEDB) and print at $50A9
  $C9C8 AND A         ;
  $C9C9 JR Z,$CA0A    ;
  $C9CB ADD A,$60     ;
@@ -8190,13 +8243,14 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $C9FF LD A,$01      ;
  $CA01 JR C,$CA04    ;
  $CA03 XOR A         ;
-*$CA04 LD ($CEC8),A  ; Store A in Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+*$CA04 LD ($CEC8),A  ; Store A in Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $CA07 JP $C952      ;
 *$CA0A LD A,$99      ;
- $CA0C LD ($CEDB),A  ; Store A in Grapple active pulse timer array
+ $CA0C LD ($CEDB),A  ; Store A in Grapple 2-digit BCD countdown timer ($99 down
+                     ; to $00)
  $CA0F LD A,$0E      ;
- $CA11 LD ($CEEA),A  ; Store A in Grapple score / controlled nodes counter
+ $CA11 LD ($CEEA),A  ; Store A in Grapple majority/score scratch byte
  $CA14 LD A,$1B      ;
  $CA16 CALL $B5EE    ; Call #R$B5EE to display status word A in bottom-left HUD
                      ; bar ("TIME")
@@ -8225,7 +8279,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $CA3A LD A,(HL)     ;
  $CA3B AND $01       ;
  $CA3D JR NZ,$CA67   ;
- $CA3F LD A,($CEDB)  ; Load A from Grapple active pulse timer array
+ $CA3F LD A,($CEDB)  ; Load A from Grapple 2-digit BCD countdown timer ($99
+                     ; down to $00)
  $CA42 AND A         ;
  $CA43 JR Z,$CA60    ;
  $CA45 ADD A,$60     ;
@@ -8241,30 +8296,32 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $CA56 JR NZ,$CA52   ;
  $CA58 DEC H         ;
  $CA59 JR NZ,$CA52   ;
- $CA5B CALL $CE79    ; Call #R$CE79 to decrement active Grapple pulse timers
+ $CA5B CALL $CE79    ; Call #R$CE79 to decrement 2-digit BCD Grapple countdown
+                     ; timer ($CEDB) and print at $50A9
  $CA5E JR $CA67      ;
-*$CA60 LD HL,$CEEA   ; Point HL at Grapple score / controlled nodes counter
+*$CA60 LD HL,$CEEA   ; Point HL at Grapple majority/score scratch byte
  $CA63 DEC (HL)      ;
  $CA64 JP Z,$CB21    ;
-*$CA67 LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+*$CA67 LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $CA6A CP $01        ;
  $CA6C JR Z,$CA70    ;
  $CA6E LD A,$02      ;
-*$CA70 LD ($CEB7),A  ; Store A in Grapple active side selector (1=left,
-                     ; 2=right)
- $CA73 CALL $CC20    ; Call #R$CC20 to configure left/right Grapple board side
-                     ; parameters
+*$CA70 LD ($CEB7),A  ; Store A in Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
+ $CA73 CALL $CC20    ; Call #R$CC20 to configure Left ($CEB7=2, Yellow) or
+                     ; Right ($CEB7=1, Blue) Grapple side parameters
  $CA76 CALL $B61F    ; Call #R$B61F to read active keyboard or joystick
                      ; controls
- $CA79 LD A,($CEDB)  ; Load A from Grapple active pulse timer array
+ $CA79 LD A,($CEDB)  ; Load A from Grapple 2-digit BCD countdown timer ($99
+                     ; down to $00)
  $CA7C AND A         ;
  $CA7D JR Z,$CAB1    ;
  $CA7F LD A,($CEC5)  ;
  $CA82 CP $80        ;
  $CA84 JR Z,$CAB1    ;
  $CA86 LD B,A        ;
- $CA87 LD ($CED7),A  ; Store A in Grapple active pulse row (0-11)
+ $CA87 LD ($CED7),A  ; Store A in Grapple active pulse / cursor new row (0-11)
  $CA8A LD A,($AFCD)  ; Load A from signed horizontal input delta (-1, 0, +1)
  $CA8D LD C,A        ;
  $CA8E LD A,($AFCE)  ; Load A from signed vertical input delta (-1, 0, +1)
@@ -8279,34 +8336,35 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $CA9F JR $CAA2      ;
 *$CAA1 XOR A         ;
 *$CAA2 LD ($CEC5),A  ;
- $CAA5 CALL $CCBE    ; Call #R$CCBE to update Grapple pulse cursor position and
-                     ; side pointers
+ $CAA5 CALL $CCBE    ; Call #R$CCBE to move edge pulse-launcher cursor from old
+                     ; row B to new row A
 *$CAA8 LD A,($AFCA)  ; Load A from edge-triggered Fire button flag (1 = pressed
                      ; this frame)
  $CAAB AND A         ;
  $CAAC JR Z,$CAB1    ;
- $CAAE CALL $CB7E    ; Call #R$CB7E to calculate remaining Grapple board rows
-                     ; (12 - row)
-*$CAB1 CALL $CD05    ; Call #R$CD05 to animate active Grapple electrical pulse
-                     ; along circuit rail
- $CAB4 LD A,($CEEA)  ; Load A from Grapple score / controlled nodes counter
+ $CAAE CALL $CB7E    ; Call #R$CB7E to launch a new Grapple pulse into outer
+                     ; input column (col 0) at row $CED7
+*$CAB1 CALL $CD05    ; Call #R$CD05 to simulate Grapple circuit propagation,
+                     ; animate pulse rails, and tally central nodes
+ $CAB4 LD A,($CEEA)  ; Load A from Grapple majority/score scratch byte
  $CAB7 CP $01        ;
  $CAB9 JR NZ,$CAC3   ;
  $CABB CALL $B5A3    ; Call #R$B5A3 to generate pseudo-random byte in A
                      ; (ROM-seeded)
  $CABE AND $40       ;
  $CAC0 JP Z,$CB21    ;
-*$CAC3 LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+*$CAC3 LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $CAC6 INC A         ;
- $CAC7 LD ($CEB7),A  ; Store A in Grapple active side selector (1=left,
-                     ; 2=right)
- $CACA CALL $CC20    ; Call #R$CC20 to configure left/right Grapple board side
-                     ; parameters
+ $CAC7 LD ($CEB7),A  ; Store A in Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
+ $CACA CALL $CC20    ; Call #R$CC20 to configure Left ($CEB7=2, Yellow) or
+                     ; Right ($CEB7=1, Blue) Grapple side parameters
  $CACD LD A,($CECC)  ;
  $CAD0 AND $01       ;
  $CAD2 JR NZ,$CB1B   ;
- $CAD4 LD A,($CEDB)  ; Load A from Grapple active pulse timer array
+ $CAD4 LD A,($CEDB)  ; Load A from Grapple 2-digit BCD countdown timer ($99
+                     ; down to $00)
  $CAD7 AND A         ;
  $CAD8 JR Z,$CB1B    ;
  $CADA LD A,($CEC7)  ;
@@ -8314,21 +8372,24 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $CADF JR Z,$CB1B    ;
  $CAE1 CP $FF        ;
  $CAE3 JR NZ,$CAE8   ;
- $CAE5 CALL $CB5D    ; Call #R$CB5D to pick random Grapple circuit row (0-11)
+ $CAE5 CALL $CB5D    ; Call #R$CB5D to pick random AI target Grapple row (0-11)
+                     ; and step direction ($CEEB)
 *$CAE8 LD A,($CEC7)  ;
  $CAEB LD B,A        ;
- $CAEC LD ($CED7),A  ; Store A in Grapple active pulse row (0-11)
+ $CAEC LD ($CED7),A  ; Store A in Grapple active pulse / cursor new row (0-11)
  $CAEF LD A,($CEC9)  ;
  $CAF2 CP B          ;
  $CAF3 JR NZ,$CB04   ;
- $CAF5 CALL $CB7E    ; Call #R$CB7E to calculate remaining Grapple board rows
-                     ; (12 - row)
+ $CAF5 CALL $CB7E    ; Call #R$CB7E to launch a new Grapple pulse into outer
+                     ; input column (col 0) at row $CED7
  $CAF8 LD A,($CEC7)  ;
  $CAFB CP $FF        ;
  $CAFD JR Z,$CB1B    ;
- $CAFF CALL $CB5D    ; Call #R$CB5D to pick random Grapple circuit row (0-11)
+ $CAFF CALL $CB5D    ; Call #R$CB5D to pick random AI target Grapple row (0-11)
+                     ; and step direction ($CEEB)
  $CB02 JR $CB1B      ;
-*$CB04 LD A,($CEEB)  ; Load A from Grapple AI pulse counter
+*$CB04 LD A,($CEEB)  ; Load A from Grapple AI cursor vertical step direction
+                     ; (+1 down, $FF up)
  $CB07 ADD A,B       ;
  $CB08 CP $0C        ;
  $CB0A JR C,$CB15    ;
@@ -8338,10 +8399,10 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $CB12 JR $CB15      ;
 *$CB14 XOR A         ;
 *$CB15 LD ($CEC7),A  ;
- $CB18 CALL $CCBE    ; Call #R$CCBE to update Grapple pulse cursor position and
-                     ; side pointers
-*$CB1B CALL $CD05    ; Call #R$CD05 to animate active Grapple electrical pulse
-                     ; along circuit rail
+ $CB18 CALL $CCBE    ; Call #R$CCBE to move edge pulse-launcher cursor from old
+                     ; row B to new row A
+*$CB1B CALL $CD05    ; Call #R$CD05 to simulate Grapple circuit propagation,
+                     ; animate pulse rails, and tally central nodes
  $CB1E JP $CA19      ;
 *$CB21 LD A,($AFAD)  ; Load A from grapple / part-selection state flag
  $CB24 AND A         ;
@@ -8351,8 +8412,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $CB2C CALL $B265    ; Call #R$B265 to print word-indexed sentence from $73B9
                      ; at DE
  $CB2F LD A,$01      ;
- $CB31 CALL $CE9D    ; Call #R$CE9D to display Grapple phase/result banner
-                     ; (DEADLOCK/FAILED/COMPLETE)
+ $CB31 CALL $CE9D    ; Call #R$CE9D to display Grapple status word ($CEB3[A])
+                     ; in HUD and play matching jingle ($B6E9)
  $CB34 JP $C715      ;
 *$CB37 CP $80        ;
  $CB39 JR NC,$CB50   ;
@@ -8361,8 +8422,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
  $CB40 CALL $B265    ; Call #R$B265 to print word-indexed sentence from $73B9
                      ; at DE
  $CB43 LD A,$03      ;
- $CB45 CALL $CE9D    ; Call #R$CE9D to display Grapple phase/result banner
-                     ; (DEADLOCK/FAILED/COMPLETE)
+ $CB45 CALL $CE9D    ; Call #R$CE9D to display Grapple status word ($CEB3[A])
+                     ; in HUD and play matching jingle ($B6E9)
 ; Handle Grapple outcome: victory opens component specs ($BAFB) and part
 ; scavenging ($BBAB); defeat zeros KLP 2's energy ($AF93 = 0).
  $CB48 CALL $BAFB    ; Call #R$BAFB to display droid component specification
@@ -8371,8 +8432,8 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
                      ; selection ('SELECT REQUIRED PARTS')
  $CB4E JR $CB59      ;
 *$CB50 LD A,$02      ;
- $CB52 CALL $CE9D    ; Call #R$CE9D to display Grapple phase/result banner
-                     ; (DEADLOCK/FAILED/COMPLETE)
+ $CB52 CALL $CE9D    ; Call #R$CE9D to display Grapple status word ($CEB3[A])
+                     ; in HUD and play matching jingle ($B6E9)
  $CB55 XOR A         ; Grapple defeated: zero KLP 2 energy ($AF93 = 0) to
                      ; trigger burnout
  $CB56 LD ($AF93),A  ; Store A in KLP 2 current energy level (0-$3F)
@@ -8380,117 +8441,162 @@ c$C700 CALL $B8FB    ; Call #R$B8FB to draw blank framed screen with QUAZATRON
                      ; controls to be released
  $CB5C RET           ;
 
-; Pick random Grapple circuit row (0-11)
+; Pick random AI target Grapple row and step direction
 ;
-; Calls #R$B5A3 until a random value in 0..11 is obtained.
+; Generates a random target row (0-11) in #N$CEC9 different from the AI
+; cursor's current row (#N$CEC7) and sets vertical movement direction #N$CEEB
+; (+1 down / #N$FF up).
 c$CB5D CALL $B5A3    ; Call #R$B5A3 to generate pseudo-random byte in A
                      ; (ROM-seeded)
  $CB60 AND $0F       ;
  $CB62 CP $0C        ;
  $CB64 JR C,$CB68    ;
  $CB66 SUB $06       ;
-*$CB68 LD ($CEC9),A  ;
+*$CB68 LD ($CEC9),A  ; Save new random AI target row (0-11) in $CEC9; retry if
+                     ; equal to current AI row ($CEC7)
  $CB6B INC A         ;
  $CB6C LD C,A        ;
  $CB6D LD A,($CEC7)  ;
  $CB70 INC A         ;
  $CB71 CP C          ;
  $CB72 JR Z,$CB5D    ;
- $CB74 LD A,$01      ;
+ $CB74 LD A,$01      ; Set AI vertical step direction $CEEB = +1 (move down) if
+                     ; target > current, else $FF (move up)
  $CB76 JR C,$CB7A    ;
  $CB78 LD A,$FF      ;
-*$CB7A LD ($CEEB),A  ; Store A in Grapple AI pulse counter
+*$CB7A LD ($CEEB),A  ; Store A in Grapple AI cursor vertical step direction (+1
+                     ; down, $FF up)
  $CB7D RET           ;
 
-; Compute remaining Grapple board rows
+; Launch a new Grapple pulse into outer input column (col 0)
 ;
-; Computes 12 - ($CED7) into A.
-c$CB7E LD A,($CED7)  ; Load A from Grapple active pulse row (0-11)
+; Locates (row #N$CED7, col 0) via #R$CBEE. If it is an unoccupied plain wire
+; (#N$06), plays SFX #16, writes a 12-tick live pulse (#N$C8, side colour
+; #N$CECD) into #N$E700/#N$E760, plots the forward launcher arrow (#N$CED4),
+; restores plain wire behind it, and deducts 1 pulse via #R$CC96.
+;
+; .
+;
+; Locate (row $CED7, outer input col 0) via $CBEE; if it is an unoccupied plain
+; wire ($06), inject a live 12-tick pulse ($C8, side colour $CECD), play SFX
+; #16, plot the launcher arrow ($CED4), erase the edge cursor behind it, and
+; deduct 1 pulse via $CC96.
+c$CB7E LD A,($CED7)  ; Load A from Grapple active pulse / cursor new row (0-11)
  $CB81 LD B,A        ;
- $CB82 LD A,$0C      ;
+ $CB82 LD A,$0C      ; Convert row ($CED7) to inverted row counter $CEB8 = 12 -
+                     ; row, and $CEB9 = 3 (outer input col 0)
  $CB84 SUB B         ;
- $CB85 LD ($CEB8),A  ; Store A in Grapple board row counter
+ $CB85 LD ($CEB8),A  ; Store A in Grapple board row loop counter (12 down to 1,
+                     ; mapping to rows 0..11)
  $CB88 LD A,$03      ;
- $CB8A LD ($CEB9),A  ; Store A in Grapple pulse animation counter
- $CB8D CALL $CBEE    ; Call #R$CBEE to evaluate Grapple circuit signal
-                     ; propagation across logic gates
- $CB90 LD A,($CED7)  ; Load A from Grapple active pulse row (0-11)
+ $CB8A LD ($CEB9),A  ; Store A in Grapple column loop counter (inward from
+                     ; inputs toward centre)
+ $CB8D CALL $CBEE    ; Call #R$CBEE to compute screen bitmap address DE ($CEBE)
+                     ; for circuit cell ($CEB8, $CEB9)
+ $CB90 LD A,($CED7)  ; Compute matrix pointer HL = side_base ($CED5) + row * 8
+                     ; (col 0 of active row)
  $CB93 LD L,A        ;
  $CB94 LD H,$00      ;
  $CB96 ADD HL,HL     ;
  $CB97 ADD HL,HL     ;
  $CB98 ADD HL,HL     ;
- $CB99 LD BC,($CED5) ; Load BC from Grapple active rail screen address
+ $CB99 LD BC,($CED5) ; Load BC from Grapple active side matrix base ($E700
+                     ; Left, $E760 Right)
  $CB9D ADD HL,BC     ;
  $CB9E LD A,(HL)     ;
- $CB9F CP $06        ;
+ $CB9F CP $06        ; Abort launch if col 0 is not an unoccupied plain wire
+                     ; ($06)
  $CBA1 RET NZ        ;
  $CBA2 LD A,$10      ;
  $CBA4 LD ($B060),A  ; Request SFX #16 (city/level complete fanfare tick) via
                      ; #R$B060
- $CBA7 LD A,$08      ;
+ $CBA7 LD A,$08      ; Write active pulse byte 0 = $C8 (high nibble $C0 = 12
+                     ; lifetime ticks) & byte 1 = side colour ($CECD)
  $CBA9 OR $C0        ;
  $CBAB LD (HL),A     ;
  $CBAC INC HL        ;
  $CBAD LD A,($CECD)  ;
  $CBB0 LD (HL),A     ;
- $CBB1 LD A,($CED4)  ;
- $CBB4 CALL $CBD2    ; Call #R$CBD2 to look up and plot Grapple circuit node
-                     ; glyph
+ $CBB1 LD A,($CED4)  ; Plot forward launcher arrow ($CED4) in side colour
+                     ; ($CECD) at col 0 on screen
+ $CBB4 CALL $CBD2    ; Call #R$CBD2 to look up Grapple element glyph in $CF07
+                     ; and plot at screen address DE
  $CBB7 LD A,($CECD)  ;
  $CBBA LD (DE),A     ;
- $CBBB LD HL,($CEBE) ;
- $CBBE LD DE,($CEBC) ; Load DE from Grapple screen pointer
+ $CBBB LD HL,($CEBE) ; Step 1 cell outward (-$CEBC) behind col 0 and restore
+                     ; plain wire ($78, $10) where cursor sat
+ $CBBE LD DE,($CEBC) ; Load DE from Grapple horizontal screen step (+1
+                     ; Left->Right, -1 Right->Left)
  $CBC2 XOR A         ;
  $CBC3 SBC HL,DE     ;
  $CBC5 EX DE,HL      ;
  $CBC6 LD A,$78      ;
  $CBC8 CALL $CBDE    ; Call #R$CBDE to plot single Grapple tile glyph A at
-                     ; screen address DE
+                     ; screen address DE and convert DE to attr addr
  $CBCB LD A,$10      ;
  $CBCD LD (DE),A     ;
- $CBCE CALL $CC96    ; Call #R$CC96 to update Grapple score bar and central
-                     ; node majority indicator
+ $CBCE CALL $CC96    ; Call #R$CC96 to deduct 1 pulse from active side's budget
+                     ; and reset or retire its cursor
  $CBD1 RET           ;
 
-; Look up and print Grapple node graphic glyph
+; Look up and plot Grapple circuit element glyph
 ;
-; Maps a Grapple element index via #N$CF07 and plots it with #R$CBDE.
-c$CBD2 LD HL,$CF07   ;
+; Maps element index A through the 8-byte glyph table at #N$CF07 (#N$25, #N$75,
+; #N$76, #N$77, #N$9B, #N$74, #N$78, #N$73) and plots it at DE via #R$CBDE.
+;
+; A Element index (0-7)
+; DE Screen display file address
+c$CBD2 LD HL,$CF07   ; Look up custom font glyph in 8-entry element table
+                     ; $CF07[A] ($25,$75,$76,$77,$9B,$74,$78,$73)
  $CBD5 LD C,A        ;
  $CBD6 LD B,$00      ;
  $CBD8 ADD HL,BC     ;
  $CBD9 LD A,(HL)     ;
  $CBDA CALL $CBDE    ; Call #R$CBDE to plot single Grapple tile glyph A at
-                     ; screen address DE
+                     ; screen address DE and convert DE to attr addr
  $CBDD RET           ;
 
-; Plot single Grapple tile glyph at screen address DE
+; Plot single Grapple glyph at DE and convert DE to attribute address
 ;
-; Plots glyph A at DE via #R$B1FB.
-c$CBDE LD HL,$CEC1   ;
+; Writes glyph A into the 1-character string buffer at #N$CEC0, prints it at DE
+; via #R$B1FB, and converts DE to the matching Spectrum attribute address
+; (#N$5800-#N$5AFF) via #R$CE6F while restoring HL from #N$CEBA.
+;
+; A Custom font glyph code
+; DE Screen bitmap address (returned as attribute address)
+c$CBDE LD HL,$CEC1   ; Store glyph A into 1-char scratch string at $CEC0 ($01,
+                     ; A) and print at DE via $B1FB
  $CBE1 LD (HL),A     ;
  $CBE2 DEC HL        ;
  $CBE3 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $CBE6 DEC DE        ;
- $CBE7 CALL $CE6F    ; Call #R$CE6F to convert Grapple board Y coordinate D to
-                     ; character row (D >> 3)
- $CBEA LD HL,($CEBA) ; Load HL from Grapple circuit matrix pointer ($E700+)
+ $CBE7 CALL $CE6F    ; Convert screen bitmap address DE to attribute address DE
+                     ; ($5800-$5AFF) via $CE6F
+ $CBEA LD HL,($CEBA) ; Load HL from Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
  $CBED RET           ;
 
-; Evaluate Grapple circuit signal propagation
+; Compute screen bitmap address for Grapple circuit cell
 ;
-; Traces active electrical pulses across Grapple circuit rails and gates.
-c$CBEE LD ($CED9),HL ; Store HL in Grapple signal propagation pointer
- $CBF1 LD HL,($CEBC) ; Load HL from Grapple screen pointer
+; Converts the inverted row/column loop counters (#N$CEB8 = 12..1, #N$CEB9 =
+; 3..1) into the screen display file address for the active side (#N$CECA =
+; #N$40C5 Left or #N$40DA Right, stepping 3 cols per gate along #N$CEBC). Saves
+; result in #N$CEBE and returns it in DE while preserving HL.
+;
+; O:DE Screen bitmap address of circuit cell (also stored in $CEBE)
+c$CBEE LD ($CED9),HL ; Store HL in Grapple saved HL pointer across $CBEE
+                     ; address lookup
+ $CBF1 LD HL,($CEBC) ; Compute DE = 3 * $CEBC (+3 left / -3 right) = screen
+                     ; column pitch between gate columns
  $CBF4 LD D,H        ;
  $CBF5 LD E,L        ;
  $CBF6 ADD HL,HL     ;
  $CBF7 ADD HL,DE     ;
  $CBF8 EX DE,HL      ;
  $CBF9 LD HL,($CECA) ;
- $CBFC LD A,($CEB9)  ; Load A from Grapple pulse animation counter
+ $CBFC LD A,($CEB9)  ; Add (3 - $CEB9) * DE to side origin $CECA ($40C5 left /
+                     ; $40DA right) for column 0, 1, or 2
  $CBFF LD B,A        ;
  $CC00 LD A,$03      ;
  $CC02 SUB B         ;
@@ -8498,7 +8604,8 @@ c$CBEE LD ($CED9),HL ; Store HL in Grapple signal propagation pointer
  $CC05 LD B,A        ;
 *$CC06 ADD HL,DE     ;
  $CC07 DJNZ $CC06    ;
-*$CC09 LD A,($CEB8)  ; Load A from Grapple board row counter
+*$CC09 LD A,($CEB8)  ; Step HL down (12 - $CEB8) character rows via $B070 for
+                     ; row 0..11
  $CC0C LD B,A        ;
  $CC0D LD A,$0C      ;
  $CC0F SUB B         ;
@@ -8507,20 +8614,27 @@ c$CBEE LD ($CED9),HL ; Store HL in Grapple signal propagation pointer
 *$CC13 CALL $B070    ; Call #R$B070 to advance screen address HL down one
                      ; character row
  $CC16 DJNZ $CC13    ;
-*$CC18 LD ($CEBE),HL ;
+*$CC18 LD ($CEBE),HL ; Save computed screen bitmap address in $CEBE and return
+                     ; it in DE (restoring HL from $CED9)
  $CC1B EX DE,HL      ;
- $CC1C LD HL,($CED9) ; Load HL from Grapple signal propagation pointer
+ $CC1C LD HL,($CED9) ; Load HL from Grapple saved HL pointer across $CBEE
+                     ; address lookup
  $CC1F RET           ;
 
-; Select left or right Grapple side parameters
+; Configure Left or Right Grapple side parameters
 ;
-; Configures board addresses and colours for player 1 or player 2 based on
-; #N$CEB7.
-c$CC20 LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
-                     ; 2=right)
+; Sets side-specific pointers, colours, and mirrored glyph indices from
+; #N$CEB7: Left (#N$CEB7=2) uses step +1, matrix #N$E700, screen #N$40C5,
+; Yellow #N$16, pulse #N$71, Amplifier #N$07 / Blocker #N$05; Right (#N$CEB7=1)
+; uses step -1, matrix #N$E760, screen #N$40DA, Blue #N$11, pulse #N$72,
+; Amplifier #N$05 / Blocker #N$07.
+c$CC20 LD A,($CEB7)  ; Load A from Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
  $CC23 DEC A         ;
  $CC24 JR Z,$CC4A    ;
- $CC26 LD BC,$0001   ;
+ $CC26 LD BC,$0001   ; Left side ($CEB7=2): step +1, matrix $E700, screen
+                     ; $40C5, pulse $71, Yellow $16 / Blue $11, Amp $07 / Blk
+                     ; $05
  $CC29 LD HL,$E700   ; Point HL at Grapple circuit-board / terminal scratch
                      ; workspace ($E700)
  $CC2C LD DE,$40C5   ;
@@ -8535,7 +8649,9 @@ c$CC20 LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
  $CC43 LD A,$05      ;
  $CC45 LD ($CED3),A  ;
  $CC48 JR $CC6C      ;
-*$CC4A LD BC,$FFFF   ;
+*$CC4A LD BC,$FFFF   ; Right side ($CEB7=1): step -1, matrix $E760, screen
+                     ; $40DA, pulse $72, Blue $11 / Yellow $16, Amp $05 / Blk
+                     ; $07
  $CC4D LD HL,$E760   ;
  $CC50 LD DE,$40DA   ;
  $CC53 LD A,$72      ;
@@ -8548,23 +8664,27 @@ c$CC20 LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
  $CC64 LD ($CED4),A  ;
  $CC67 LD A,$07      ;
  $CC69 LD ($CED3),A  ;
-*$CC6C LD ($CEBC),BC ; Store BC in Grapple screen pointer
- $CC70 LD ($CED5),HL ; Store HL in Grapple active rail screen address
+*$CC6C LD ($CEBC),BC ; Store BC in Grapple horizontal screen step (+1
+                     ; Left->Right, -1 Right->Left)
+ $CC70 LD ($CED5),HL ; Store HL in Grapple active side matrix base ($E700 Left,
+                     ; $E760 Right)
  $CC73 LD ($CECA),DE ;
  $CC77 RET           ;
 
-; Assign player/enemy Grapple colours
+; Repaint Left/Right remaining-pulse bar graphs
 ;
-; Assigns chosen colour (Green or Magenta) to KLP 2 and the opposite to the
-; enemy droid.
+; Writes KLP 2's (#N$CEC4 + 1) and the enemy droid's (#N$CEC6 + 1) remaining
+; pulse bar heights into the attribute-rectangle table at #N$CEEC (swapping
+; Left/Right slots according to #N$CEC8) and repaints both bars via #R$B5BC.
 c$CC78 LD HL,$CEF2   ;
  $CC7B LD DE,$CEFC   ;
- $CC7E LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $CC7E LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $CC81 AND A         ;
  $CC82 JR Z,$CC85    ;
  $CC84 EX DE,HL      ;
-*$CC85 LD A,($CEC4)  ;
+*$CC85 LD A,($CEC4)  ; Write KLP 2 ($CEC4+1) and Enemy ($CEC6+1) bar heights
+                     ; into $CEF2/$CEFC and repaint via $B5BC
  $CC88 INC A         ;
  $CC89 LD (HL),A     ;
  $CC8A LD A,($CEC6)  ;
@@ -8575,187 +8695,279 @@ c$CC78 LD HL,$CEF2   ;
                      ; HL
  $CC95 RET           ;
 
-; Update Grapple score bar and central node indicators
+; Deduct 1 pulse from active side and reset or retire cursor
 ;
-; Counts controlled central nodes and updates the majority indicator.
-c$CC96 LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
-                     ; 2=right)
+; Selects KLP 2's (#N$CEC4) or the enemy's (#N$CEC6) remaining pulse count. If
+; already 0, marks that side's cursor retired (#N$80); otherwise decrements the
+; count, resets its cursor row to #N$FF, hides the outer edge arrow (#R$CCBE),
+; and refreshes the pulse bars (#R$CC78).
+c$CC96 LD A,($CEB7)  ; Load A from Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
  $CC99 DEC A         ;
  $CC9A LD B,A        ;
- $CC9B LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
- $CC9E XOR B         ;
+ $CC9B LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
+ $CC9E XOR B         ; Select active side's remaining-pulse counter ($CEC4 KLP
+                     ; 2 or $CEC6 Enemy)
  $CC9F LD HL,$CEC4   ;
  $CCA2 JR NZ,$CCA7   ;
  $CCA4 LD HL,$CEC6   ;
 *$CCA7 LD A,(HL)     ;
- $CCA8 AND A         ;
+ $CCA8 AND A         ; If 0 pulses remain, mark cursor byte = $80 (retired) and
+                     ; return
  $CCA9 JR NZ,$CCAF   ;
  $CCAB INC HL        ;
  $CCAC LD (HL),$80   ;
  $CCAE RET           ;
-*$CCAF DEC (HL)      ;
+*$CCAF DEC (HL)      ; Decrement pulse budget, reset cursor row to $FF, hide
+                     ; edge arrow ($CCBE), and update bar ($CC78)
  $CCB0 INC HL        ;
  $CCB1 LD (HL),$FF   ;
  $CCB3 LD A,$FF      ;
  $CCB5 LD B,$FF      ;
- $CCB7 CALL $CCBE    ; Call #R$CCBE to update Grapple pulse cursor position and
-                     ; side pointers
- $CCBA CALL $CC78    ; Call #R$CC78 to assign player and enemy Grapple colours
-                     ; (Green/Magenta)
+ $CCB7 CALL $CCBE    ; Call #R$CCBE to move edge pulse-launcher cursor from old
+                     ; row B to new row A
+ $CCBA CALL $CC78    ; Call #R$CC78 to repaint Left/Right remaining-pulse bar
+                     ; graphs ($CEEC)
  $CCBD RET           ;
 
-; Advance Grapple pulse row cursor
+; Move outer-edge Grapple pulse-launcher cursor
 ;
-; Updates active pulse coordinates (#N$CED7/#N$CED8) and side pointers.
-c$CCBE LD ($CED7),A  ; Store A in Grapple active pulse row (0-11)
+; Plots the forward launcher arrow (#N$CED4, side colour #N$CECD) at new row A
+; on the side's outer cursor track (#N$4084 Left / #N$409B Right) via #R$CCF7,
+; and erases the old cursor at row B back to plain wire (#N$06, #N$10) when A
+; != B.
+;
+; A New cursor row (0-11, or $FF off-board)
+; B Previous cursor row (0-11)
+c$CCBE LD ($CED7),A  ; Store A in Grapple active pulse / cursor new row (0-11)
  $CCC1 LD A,B        ;
- $CCC2 LD ($CED8),A  ; Store A in Grapple active pulse column/side
- $CCC5 LD A,($CEB7)  ; Load A from Grapple active side selector (1=left,
-                     ; 2=right)
+ $CCC2 LD ($CED8),A  ; Store A in Grapple previous cursor row (0-11) to erase
+ $CCC5 LD A,($CEB7)  ; Load A from Grapple active side selector (2=Left/Yellow,
+                     ; 1=Right/Blue)
  $CCC8 DEC A         ;
- $CCC9 LD HL,$4084   ;
+ $CCC9 LD HL,$4084   ; Select outer cursor track screen base: $4084 (col 4,
+                     ; Left) or $409B (col 27, Right)
  $CCCC JR NZ,$CCD1   ;
  $CCCE LD HL,$409B   ;
-*$CCD1 LD A,($CED4)  ;
+*$CCD1 LD A,($CED4)  ; Plot forward launcher arrow ($CED4) at new row A in side
+                     ; colour ($CECD)
  $CCD4 LD E,A        ;
- $CCD5 LD A,($CED7)  ; Load A from Grapple active pulse row (0-11)
+ $CCD5 LD A,($CED7)  ; Load A from Grapple active pulse / cursor new row (0-11)
  $CCD8 LD ($CEBE),HL ;
- $CCDB CALL $CCF7    ; Call #R$CCF7 to advance screen address HL down (A + 2)
-                     ; character rows
+ $CCDB CALL $CCF7    ; Call #R$CCF7 to plot Grapple glyph E at character row (A
+                     ; + 2) below screen base HL
  $CCDE LD A,($CECD)  ;
  $CCE1 LD (DE),A     ;
- $CCE2 LD A,($CED7)  ; Load A from Grapple active pulse row (0-11)
+ $CCE2 LD A,($CED7)  ; Load A from Grapple active pulse / cursor new row (0-11)
  $CCE5 LD B,A        ;
- $CCE6 LD A,($CED8)  ; Load A from Grapple active pulse column/side
- $CCE9 CP B          ;
+ $CCE6 LD A,($CED8)  ; Load A from Grapple previous cursor row (0-11) to erase
+ $CCE9 CP B          ; If old row B != new row A, erase old cursor position
+                     ; back to plain wire ($06, $10)
  $CCEA RET Z         ;
  $CCEB LD E,$06      ;
  $CCED LD HL,($CEBE) ;
- $CCF0 CALL $CCF7    ; Call #R$CCF7 to advance screen address HL down (A + 2)
-                     ; character rows
+ $CCF0 CALL $CCF7    ; Call #R$CCF7 to plot Grapple glyph E at character row (A
+                     ; + 2) below screen base HL
  $CCF3 LD A,$10      ;
  $CCF5 LD (DE),A     ;
  $CCF6 RET           ;
 
-; Step screen address HL down (A + 2) character rows
+; Plot Grapple glyph E at row (A + 2) below screen base HL
 ;
-; Calls #R$B070 (A + 2) times.
-c$CCF7 ADD A,$02     ;
+; Steps screen address HL down (A + 2) character rows via #R$B070 and plots
+; element glyph index E via #R$CBD2.
+;
+; A Row offset (0-11)
+; E Grapple element index (0-7)
+; HL Base screen display address
+c$CCF7 ADD A,$02     ; Step HL down (A + 2) character rows via $B070 and plot
+                     ; glyph index E via $CBD2
  $CCF9 LD B,A        ;
 *$CCFA CALL $B070    ; Call #R$B070 to advance screen address HL down one
                      ; character row
  $CCFD DJNZ $CCFA    ;
  $CCFF LD A,E        ;
  $CD00 EX DE,HL      ;
- $CD01 CALL $CBD2    ; Call #R$CBD2 to look up and plot Grapple circuit node
-                     ; glyph
+ $CD01 CALL $CBD2    ; Call #R$CBD2 to look up Grapple element glyph in $CF07
+                     ; and plot at screen address DE
  $CD04 RET           ;
 
-; Draw active Grapple pulse wave along circuit rail
+; Simulate Grapple circuit propagation, animate pulse rails & tally central
+; nodes
 ;
-; Animates a launched electrical pulse travelling into the central nodes.
-c$CD05 LD HL,($CED5) ; Load HL from Grapple active rail screen address
+; Heart of the Grapple duel, called every tick for the active side (#N$CED5 =
+; #N$E700 Left or #N$E760 Right). Sweeps INWARD column by column from outer
+; inputs to central outputs (col 0 -> col 1 -> col 2, 12 rows each): (1) decays
+; live launched pulses in col 0 (byte 0 >= #N$10, losing #N$10 every 8th frame
+; while timer #N$CEDB > 0, expiring back to plain wire at 0); (2) stops
+; immediately on blocked cells (byte 1 bit 7 set: Blockers, gaps, blocked
+; bridge caps); (3) evaluates 2-to-1 AND-Merger bridges (type #N$02 middle bar
+; outputs ON only when BOTH rows r-1 and r+1 are powered); (4) draws animated
+; pulse-wave (#N$71/#N$72) or plain-wire (#N$78) rail cells; (5) propagates the
+; signal into col+1 — fanning 1-to-2 Splitters (type #N$02) to rows r-1 and
+; r+1, flipping active pulses at Inverters (type #N$04) to opponent colour
+; #N$CECE, and LATCHING Amplifiers (type #N$07) permanently ON by ignoring
+; subsequent OFF (#N$10) states; and (6) walks central output col 3 to colour
+; the 12 central target nodes (#N$58CF: Yellow #N$30 / Blue #N$08), tally KLP
+; 2's net lead in #R$AFAD, and update the 2x2 majority box (#N$CF01 at
+; #N$588F).
+;
+; .
+;
+; Scan the active side ($CED5 = $E700 Left or $E760 Right) column by column
+; moving INWARD from outer inputs to central outputs ($CEB9 = 3 -> col 0, 2 ->
+; col 1, 1 -> col 2), visiting all 12 rows ($CEB8 = 12..1) per column.
+c$CD05 LD HL,($CED5) ; Start at active side matrix base ($CED5 = $E700 Left or
+                     ; $E760 Right), outer input col 0 ($CEB9 = 3)
  $CD08 LD A,$03      ;
-*$CD0A LD ($CEB9),A  ; Store A in Grapple pulse animation counter
+*$CD0A LD ($CEB9),A  ; Store A in Grapple column loop counter (inward from
+                     ; inputs toward centre)
  $CD0D LD A,$0C      ;
-*$CD0F LD ($CEBA),HL ; Store HL in Grapple circuit matrix pointer ($E700+)
- $CD12 LD ($CEB8),A  ; Store A in Grapple board row counter
- $CD15 CALL $CBEE    ; Call #R$CBEE to evaluate Grapple circuit signal
-                     ; propagation across logic gates
- $CD18 LD A,(HL)     ;
+*$CD0F LD ($CEBA),HL ; Store HL in Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
+ $CD12 LD ($CEB8),A  ; Store A in Grapple board row loop counter (12 down to 1,
+                     ; mapping to rows 0..11)
+ $CD15 CALL $CBEE    ; Call #R$CBEE to compute screen bitmap address DE ($CEBE)
+                     ; for circuit cell ($CEB8, $CEB9)
+; Check for a live launched pulse in col 0 (byte 0 >= $10): decay its
+; high-nibble lifetime by -$10 every 8th frame while timer $CEDB > 0 (or every
+; frame once $CEDB == 0). While non-zero, drive active pulse colour ($CECD); at
+; zero, expire back to plain wire ($06, $10).
+ $CD18 LD A,(HL)     ; Read cell byte 0: values >= $10 are active launched
+                     ; pulses (high nibble = remaining ticks)
  $CD19 CP $10        ;
  $CD1B JR C,$CD41    ;
- $CD1D LD A,($CEDB)  ; Load A from Grapple active pulse timer array
+ $CD1D LD A,($CEDB)  ; Load A from Grapple 2-digit BCD countdown timer ($99
+                     ; down to $00)
  $CD20 AND A         ;
- $CD21 JR Z,$CD2A    ;
+ $CD21 JR Z,$CD2A    ; While countdown timer $CEDB > 0, decay active pulse only
+                     ; every 8th frame ($CECC & 7 == 0)
  $CD23 LD A,($CECC)  ;
  $CD26 AND $07       ;
  $CD28 JR NZ,$CD32   ;
 *$CD2A LD A,(HL)     ;
- $CD2B SUB $10       ;
+ $CD2B SUB $10       ; Decrement pulse lifetime high nibble by $10; if
+                     ; non-zero, keep driving active side colour ($CECD)
  $CD2D LD (HL),A     ;
  $CD2E AND $F0       ;
  $CD30 JR Z,$CD38    ;
 *$CD32 INC HL        ;
  $CD33 LD A,($CECD)  ;
  $CD36 JR $CD71      ;
-*$CD38 LD C,$06      ;
+*$CD38 LD C,$06      ; Pulse lifetime reached 0 -> revert cell to plain wire
+                     ; ($06, $10) and turn rail OFF
  $CD3A LD (HL),C     ;
  $CD3B INC HL        ;
  $CD3C LD A,$10      ;
  $CD3E LD (HL),A     ;
  $CD3F JR $CD49      ;
-*$CD41 LD C,A        ;
+; Non-pulse cell (byte 0 < $10): read byte 1 state/flags. If bit 7 is set
+; ($80-$FF = Blocker, blank gap, or blocked bridge cap), skip drawing &
+; propagation ($CDED). Otherwise select plain wire ($78) if unpowered ($10) or
+; active pulse glyph ($CED1) if powered.
+*$CD41 LD C,A        ; Regular circuit element (byte 0 < $10): C = element
+                     ; type, A = byte 1 (colour + bit 7 blocker flag)
  $CD42 INC HL        ;
  $CD43 LD A,(HL)     ;
- $CD44 CP $80        ;
+ $CD44 CP $80        ; Bit 7 set ($80-$FF: Blocker, blank gap, or blocked
+                     ; bridge cap) -> stop! Skip drawing & propagation ($CDED)
  $CD46 JP NC,$CDED   ;
 *$CD49 LD ($CED0),A  ;
- $CD4C CP $10        ;
+ $CD4C CP $10        ; If unpowered ($10), pick plain wire glyph ($78); if
+                     ; powered, pick active pulse wave glyph ($CED1)
  $CD4E LD A,$78      ;
  $CD50 JR Z,$CD55    ;
  $CD52 LD A,($CED1)  ;
 *$CD55 LD ($CECF),A  ;
+; 2-to-1 AND-Merger evaluation (type $02 middle bar): inspect both vertical
+; neighbours — top cap (row r-1, HL-8) and bottom cap (row r+1, HL+16). Only if
+; NEITHER is unpowered ($90) — i.e., BOTH inputs are simultaneously energised —
+; strip bit 7 and drive this output rail ON!
  $CD58 LD A,C        ;
- $CD59 CP $02        ;
+ $CD59 CP $02        ; Check if cell is type $02 (middle bar of a 3-row 2-to-1
+                     ; AND-Merger bridge)
  $CD5B JR NZ,$CD7A   ;
- $CD5D LD BC,$FFF8   ;
+ $CD5D LD BC,$FFF8   ; Step -8 bytes to row r-1 byte 1 (merger top input cap);
+                     ; if $90 (unpowered), merger stays OFF
  $CD60 ADD HL,BC     ;
  $CD61 LD A,(HL)     ;
  $CD62 CP $90        ;
  $CD64 JR Z,$CD7A    ;
- $CD66 LD BC,$0010   ;
+ $CD66 LD BC,$0010   ; Step +16 bytes to row r+1 byte 1 (merger bottom input
+                     ; cap); if $90 (unpowered), merger stays OFF
  $CD69 ADD HL,BC     ;
  $CD6A LD A,(HL)     ;
  $CD6B CP $90        ;
  $CD6D JR Z,$CD7A    ;
- $CD6F AND $7F       ;
+ $CD6F AND $7F       ; BOTH merger inputs (r-1 and r+1) are powered! Strip bit
+                     ; 7 and drive output rail ON ($CD71)
 *$CD71 LD ($CED0),A  ;
  $CD74 LD A,($CED1)  ;
  $CD77 LD ($CECF),A  ;
-*$CD7A LD HL,($CEBA) ; Load HL from Grapple circuit matrix pointer ($E700+)
+; Draw animated rail segment on screen: plain wire ($06) paints 3 character
+; cells (gate + 2 rail cells); any other gate keeps its symbol intact by
+; stepping 1 cell inward ($CEBC) and painting only the 2 rail cells immediately
+; ahead.
+*$CD7A LD HL,($CEBA) ; Load HL from Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
  $CD7D LD A,(HL)     ;
- $CD7E CP $06        ;
+ $CD7E CP $06        ; Plain wire ($06) draws 3 cells (self + 2 ahead); gates
+                     ; keep their symbol by stepping +$CEBC & drawing 2
  $CD80 LD A,$03      ;
  $CD82 JR Z,$CD8A    ;
- $CD84 LD HL,($CEBC) ; Load HL from Grapple screen pointer
+ $CD84 LD HL,($CEBC) ; Load HL from Grapple horizontal screen step (+1
+                     ; Left->Right, -1 Right->Left)
  $CD87 ADD HL,DE     ;
  $CD88 EX DE,HL      ;
  $CD89 DEC A         ;
 *$CD8A LD ($CEBE),DE ;
  $CD8E LD ($CED2),A  ;
- $CD91 LD A,($CECF)  ;
+ $CD91 LD A,($CECF)  ; Plot glyph ($CECF: $78 wire or $71/$72 pulse) and paint
+                     ; colour ($CED0) for each rail cell
  $CD94 CALL $CBDE    ; Call #R$CBDE to plot single Grapple tile glyph A at
-                     ; screen address DE
+                     ; screen address DE and convert DE to attr addr
  $CD97 LD A,($CED0)  ;
  $CD9A LD (DE),A     ;
  $CD9B LD DE,($CEBE) ;
- $CD9F LD HL,($CEBC) ; Load HL from Grapple screen pointer
+ $CD9F LD HL,($CEBC) ; Load HL from Grapple horizontal screen step (+1
+                     ; Left->Right, -1 Right->Left)
  $CDA2 ADD HL,DE     ;
  $CDA3 EX DE,HL      ;
  $CDA4 LD A,($CED2)  ;
  $CDA7 DEC A         ;
  $CDA8 JR NZ,$CD8A   ;
- $CDAA LD HL,($CEBA) ; Load HL from Grapple circuit matrix pointer ($E700+)
- $CDAD INC HL        ;
+; Propagate current signal colour D ($CED0) one column inward into (col + 1):
+; type $02 (Splitter bar) fans out to BOTH row r-1 and row r+1; type $04
+; (Inverter) flips active pulses to opponent colour ($CECE); type $07
+; (Amplifier) ignores OFF ($10) so it LATCHES permanently ON once powered; all
+; other cells copy D while preserving bit 7.
+ $CDAA LD HL,($CEBA) ; Load HL from Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
+ $CDAD INC HL        ; Advance HL +2 bytes inward to next column (col + 1); D =
+                     ; current signal colour ($CED0)
  $CDAE INC HL        ;
  $CDAF LD A,($CED0)  ;
  $CDB2 LD D,A        ;
  $CDB3 LD A,(HL)     ;
  $CDB4 INC HL        ;
- $CDB5 CP $02        ;
+ $CDB5 CP $02        ; Next cell is type $02 (1-to-2 Splitter bar) -> fan
+                     ; signal D out to rows r-1 & r+1 ($CDC8)
  $CDB7 JR Z,$CDC8    ;
- $CDB9 CP $04        ;
+ $CDB9 CP $04        ; Next cell is type $04 (Inverter) -> flip active signal
+                     ; to opponent colour ($CDDC)
  $CDBB JR Z,$CDDC    ;
- $CDBD CP $07        ;
+ $CDBD CP $07        ; Next cell is type $07 (Amplifier) -> latch permanently
+                     ; ON once powered ($CDE7)
  $CDBF JR Z,$CDE7    ;
- $CDC1 LD A,(HL)     ;
+ $CDC1 LD A,(HL)     ; Standard propagation: write signal D into (col+1) byte 1
+                     ; while preserving bit 7 blocker flag
  $CDC2 AND $80       ;
  $CDC4 OR D          ;
  $CDC5 LD (HL),A     ;
  $CDC6 JR $CDED      ;
-*$CDC8 LD BC,$FFF8   ;
+*$CDC8 LD BC,$FFF8   ; 1-to-2 Splitter fan-out: write D into BOTH row r-1
+                     ; (HL-8) and row r+1 (HL+16), preserving bit 7
  $CDCB ADD HL,BC     ;
  $CDCC LD A,(HL)     ;
  $CDCD AND $80       ;
@@ -8768,36 +8980,54 @@ c$CD05 LD HL,($CED5) ; Load HL from Grapple active rail screen address
  $CDD8 OR D          ;
  $CDD9 LD (HL),A     ;
  $CDDA JR $CDED      ;
-*$CDDC LD A,D        ;
+*$CDDC LD A,D        ; Inverter: pass $10 (OFF) through, or flip any active
+                     ; signal to opponent's colour ($CECE)
  $CDDD CP $10        ;
  $CDDF JR Z,$CDE4    ;
  $CDE1 LD A,($CECE)  ;
 *$CDE4 LD (HL),A     ;
  $CDE5 JR $CDED      ;
-*$CDE7 LD A,D        ;
+*$CDE7 LD A,D        ; Amplifier latch: ignore $10 (OFF) so cell stays
+                     ; permanently powered once triggered by a pulse!
  $CDE8 CP $10        ;
  $CDEA JR Z,$CDED    ;
  $CDEC LD (HL),A     ;
-*$CDED LD HL,($CEBA) ; Load HL from Grapple circuit matrix pointer ($E700+)
- $CDF0 LD DE,$0008   ;
+; Advance +8 bytes to next row; after 12 rows rewind -94 bytes ($FFA2 = -96 +
+; 2) to row 0 of the next column inward (col + 1). After finishing col 0, 1, 2,
+; HL points to row 0 of central output column col 3.
+*$CDED LD HL,($CEBA) ; Load HL from Grapple circuit matrix cell pointer
+                     ; ($E700-$E7BF)
+ $CDF0 LD DE,$0008   ; Step +8 bytes down to next row; loop across all 12 rows
+                     ; ($CEB8 = 12..1)
  $CDF3 ADD HL,DE     ;
- $CDF4 LD A,($CEB8)  ; Load A from Grapple board row counter
+ $CDF4 LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
  $CDF7 DEC A         ;
  $CDF8 JP NZ,$CD0F   ;
- $CDFB LD DE,$FFA2   ;
+ $CDFB LD DE,$FFA2   ; Rewind -94 bytes ($FFA2 = -12*8 + 2) to row 0 of next
+                     ; column inward (col + 1); loop col 0, 1, 2
  $CDFE ADD HL,DE     ;
- $CDFF LD A,($CEB9)  ; Load A from Grapple pulse animation counter
+ $CDFF LD A,($CEB9)  ; Load A from Grapple column loop counter (inward from
+                     ; inputs toward centre)
  $CE02 DEC A         ;
  $CE03 JP NZ,$CD0A   ;
- $CE06 LD ($AFAD),A  ; Store A in grapple / part-selection state flag
+; Central output column (col 3) & majority tally: walk all 12 rows alongside
+; the 2-cell central target column at $58CF (+32 bytes/row), painting Yellow
+; ($30) or Blue ($08) for powered outputs, accumulating KLP 2's net lead in
+; $AFAD (+1 own / -1 opponent), and colouring the 2x2 majority box ($CF01 at
+; $588F).
+ $CE06 LD ($AFAD),A  ; HL now points to row 0, central output col 3; clear net
+                     ; balance $AFAD and point DE at central nodes $58CF
  $CE09 LD A,$0C      ;
  $CE0B INC HL        ;
  $CE0C LD DE,$58CF   ;
-*$CE0F LD ($CEB8),A  ; Store A in Grapple board row counter
+*$CE0F LD ($CEB8),A  ; Store A in Grapple board row loop counter (12 down to 1,
+                     ; mapping to rows 0..11)
  $CE12 EX DE,HL      ;
  $CE13 LD A,(DE)     ;
  $CE14 AND $7F       ;
- $CE16 CP $10        ;
+ $CE16 CP $10        ; If col 3 output is powered ($16 Yellow -> $30, $11 Blue
+                     ; -> $08), paint both central node cells at (HL),(HL+1)
  $CE18 JR Z,$CE26    ;
  $CE1A CP $16        ;
  $CE1C LD A,$30      ;
@@ -8807,19 +9037,21 @@ c$CD05 LD HL,($CED5) ; Load HL from Grapple active rail screen address
  $CE23 INC HL        ;
  $CE24 LD (HL),A     ;
  $CE25 DEC HL        ;
-*$CE26 LD B,$01      ;
+*$CE26 LD B,$01      ; Score central node: B = +1 if Yellow ($30) else -1
+                     ; ($FF), negated if player chose Blue ($CEC8=1)
  $CE28 LD A,(HL)     ;
  $CE29 CP $30        ;
  $CE2B JR Z,$CE2F    ;
  $CE2D LD B,$FF      ;
-*$CE2F LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+*$CE2F LD A,($CEC8)  ; Load A from Grapple player chosen side/colour
+                     ; (0=Left/Yellow, 1=Right/Blue)
  $CE32 AND A         ;
  $CE33 JR Z,$CE39    ;
  $CE35 LD A,B        ;
  $CE36 NEG           ;
  $CE38 LD B,A        ;
-*$CE39 LD A,($AFAD)  ; Load A from grapple / part-selection state flag
+*$CE39 LD A,($AFAD)  ; Accumulate player's net central-node lead into $AFAD (>0
+                     ; winning, 0 tie, <0 losing)
  $CE3C ADD A,B       ;
  $CE3D LD ($AFAD),A  ; Store A in grapple / part-selection state flag
  $CE40 LD BC,$0020   ;
@@ -8827,11 +9059,13 @@ c$CD05 LD HL,($CED5) ; Load HL from Grapple active rail screen address
  $CE44 EX DE,HL      ;
  $CE45 LD BC,$0008   ;
  $CE48 ADD HL,BC     ;
- $CE49 LD A,($CEB8)  ; Load A from Grapple board row counter
+ $CE49 LD A,($CEB8)  ; Load A from Grapple board row loop counter (12 down to
+                     ; 1, mapping to rows 0..11)
  $CE4C DEC A         ;
  $CE4D JR NZ,$CE0F   ;
- $CE4F LD A,($CEC8)  ; Load A from Grapple player chosen colour (0=Green,
-                     ; 1=Magenta)
+ $CE4F LD A,($CEC8)  ; Set 2x2 majority box colour ($CF05 at $588F): Yellow
+                     ; ($30) if Yellow leads, Blue ($08) if Blue leads, Black
+                     ; ($00) if tied
  $CE52 AND A         ;
  $CE53 LD A,($AFAD)  ; Load A from grapple / part-selection state flag
  $CE56 JR Z,$CE5A    ;
@@ -8848,10 +9082,16 @@ c$CD05 LD HL,($CED5) ; Load HL from Grapple active rail screen address
                      ; HL
  $CE6E RET           ;
 
-; Convert Grapple board Y coordinate to character row
+; Convert Spectrum screen bitmap address DE to attribute address
 ;
-; Divides D by 8 (RRA x 3).
-c$CE6F LD A,D        ;
+; Transforms display file high byte D (#N$40-#N$57) into the corresponding
+; attribute RAM high byte (#N$58-#N$5A) using <code>D = ((D >> 3) & $0F) |
+; $50</code>, leaving column/row bits in E unchanged.
+;
+;   DE Screen bitmap address ($4000-$57FF)
+; O:DE Attribute RAM address ($5800-$5AFF)
+c$CE6F LD A,D        ; Convert Spectrum display address D ($40-$57) to
+                     ; attribute high byte ($58-$5A): ((D >> 3) & $0F) | $50
  $CE70 RRA           ;
  $CE71 RRA           ;
  $CE72 RRA           ;
@@ -8860,14 +9100,20 @@ c$CE6F LD A,D        ;
  $CE77 LD D,A        ;
  $CE78 RET           ;
 
-; Decrement active Grapple pulse timers
+; Decrement 2-digit BCD Grapple countdown timer and print at $50A9
 ;
-; Ticks down remaining pulse lifetimes in #N$CEDB.
-c$CE79 LD HL,$CEDB   ; Point HL at Grapple active pulse timer array
+; Subtracts 1 from #N$CEDB using DAA, unpacks both BCD digits via RLD into
+; #N$CEDD-#N$CEDE, prints the 2-digit timer on the bottom HUD at #N$50A9, and
+; returns the remaining BCD count in A.
+;
+; O:A Remaining BCD countdown value ($00-$99)
+c$CE79 LD HL,$CEDB   ; Point HL at Grapple 2-digit BCD countdown timer ($99
+                     ; down to $00)
  $CE7C LD A,(HL)     ;
  $CE7D AND A         ;
  $CE7E RET Z         ;
- $CE7F SUB $01       ;
+ $CE7F SUB $01       ; Decrement BCD countdown timer ($CEDB) by 1 using DAA and
+                     ; unpack both digits via RLD to $50A9
  $CE81 DAA           ; Decimal-adjust A for packed BCD score arithmetic
  $CE82 LD (HL),A     ;
  $CE83 LD DE,$CEDD   ;
@@ -8882,21 +9128,29 @@ c$CE79 LD HL,$CEDB   ; Point HL at Grapple active pulse timer array
  $CE93 LD DE,$50A9   ;
  $CE96 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
- $CE99 LD A,($CEDB)  ; Load A from Grapple active pulse timer array
+ $CE99 LD A,($CEDB)  ; Load A from Grapple 2-digit BCD countdown timer ($99
+                     ; down to $00)
  $CE9C RET           ;
 
-; Display Grapple status banner ('DEADLOCK', 'FAILED', 'COMPLETE')
+; Display Grapple status word in HUD and play matching jingle
 ;
-; Prints a Grapple result banner from #N$CEB3 and pauses briefly.
+; Looks up status word index A in #N$CEB3 (0=GRAPPLE, 1=DEADLOCK, 2=FAILED,
+; 3=COMPLETE), displays it in the bottom-left HUD via #R$B5EE, and plays tune A
+; via #R$B6E9.
+;
+; A Status/jingle index (0=GRAPPLE, 1=DEADLOCK, 2=FAILED, 3=COMPLETE)
 c$CE9D LD E,A        ;
- $CE9E LD ($CEB2),A  ; Store A in Grapple status banner index
+ $CE9E LD ($CEB2),A  ; Store A in Grapple status banner / jingle index
+                     ; (0=GRAPPLE, 1=DEADLOCK, 2=FAILED, 3=COMPLETE)
  $CEA1 LD D,$00      ;
- $CEA3 LD HL,$CEB3   ;
+ $CEA3 LD HL,$CEB3   ; Look up HUD status word in $CEB3[A] ($09 GRAPPLE, $1E
+                     ; DEADLOCK, $1F FAILED, $20 COMPLETE) & play jingle A
  $CEA6 ADD HL,DE     ;
  $CEA7 LD A,(HL)     ;
  $CEA8 CALL $B5EE    ; Call #R$B5EE to display status word A in bottom-left HUD
                      ; bar
- $CEAB LD A,($CEB2)  ; Load A from Grapple status banner index
+ $CEAB LD A,($CEB2)  ; Load A from Grapple status banner / jingle index
+                     ; (0=GRAPPLE, 1=DEADLOCK, 2=FAILED, 3=COMPLETE)
  $CEAE CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
                      ; (0-5=jingles, 6=title theme at $EC00; Fire skips)
  $CEB1 RET           ;
