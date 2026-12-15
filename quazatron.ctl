@@ -748,7 +748,7 @@ B $AE7F,129,16 Additional sprite / auxiliary graphic data ($AE7F-$AEFF)
 ; ============================================================================
 g $AF00 Game state variables and viewport parameters
 D $AF00 Individually addressed core game variables covering level/city state, sprite blitter coordinates, viewport scrolling, active entity physics, KLP 2 installed components (#R$AF87-#R$AF8A), KLP 2 energy (#R$AF93, #R$AFA9, #R$AFAA), and control input flags.
-B $AF00,1,1 screen-flash / weapon-hit effect flag
+B $AF00,1,1 enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)
 B $AF01,2,2 general scratch pointer (terminal/map tables)
 B $AF03,1,1 sprite decode loop counter
 B $AF04,1,1 remaining vertical strip count in sprite blitter
@@ -818,7 +818,7 @@ B $AF81,1,1 active entity animation frame count
 B $AF82,1,1 inspected/defeated droid Drive component byte
 B $AF83,1,1 inspected/defeated droid Chassis/Weapon byte
 B $AF84,1,1 inspected/defeated droid Power component byte
-B $AF85,1,1 inspected/defeated droid Device component byte
+B $AF85,1,1 active/inspected enemy droid Device byte (bits 0-2=tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
 B $AF86,1,1 KLP 2 weapon firing cooldown counter
 B $AF87,1,1 KLP 2 installed Drive byte (hi nibble = tier 0-7)
 B $AF88,1,1 KLP 2 installed Chassis (hi) & Weapon (lo) byte
@@ -912,11 +912,11 @@ B $B052,1,1 current score least-significant BCD byte
 B $B053,1,1 length byte (6) of unpacked HUD score string
 B $B054,6,6 6-digit unpacked HUD score characters ($B054-$B059)
 B $B05A,2,2 pending bonus points waiting to tick into score (16-bit)
-B $B05C,2,2 enemy AI / combat tick counter
+B $B05C,2,2 KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)
 B $B05E,1,1 KLP 2 mode-switch / fire debounce counter
 B $B05F,1,1 HUD mode-toggle key debounce flag
 B $B060,1,1 requested sound effect ID (1-17, played by IM2 $BD2D)
-B $B061,1,1 energy recharger / passive power drain tick accumulator
+B $B061,1,1 KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)
 B $B062,1,1 length byte (2) of HUD target enemy droid code string
 B $B063,1,1 HUD target enemy droid code character 1
 B $B064,1,1 HUD target enemy droid code character 2
@@ -1458,19 +1458,21 @@ D $BA60 36 bytes: suffix word indices (#N$BA60), 2-char buffer (#N$BA6A), mini-f
 
 c $BA84 Recalculate KLP 2 speed and power drain from installed components
 D $BA84 Sums thrust/weight and power deltas across KLP 2's 5 component slots (#R$AF87-#R$AF8A) from #R$6D59 and clamps speed (#R$AFA6) and power drain (#R$AFAA).
-N $BA84 Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis, and Device slots using $6D59.
- $BA87,3 Extract Drive tier (bits 4-6 of $AF87) and add stats from $6D59
+N $BA84 Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis, and Device slots using $6D59. Overdrive (Device tier 2, $02) adds +4 thrust / -8 power; Power Boost (Device tier 3, $03) adds +0 thrust / +8 power; Shields & Ram Thruster cost -1 thrust and -8 or -16 power.
+ $BA87,3 Extract Drive tier (bits 4-6 of $AF87) and add thrust/power stats from $6D59
  $BA8E,3 Call #R$BAEC to accumulate component thrust/power deltas from $6D59 table
- $BA91,3 Extract Power tier (bits 4-6 of $AF89) and add stats from $6D79
+ $BA91,3 Extract Power tier (bits 4-6 of $AF89) and add thrust/power stats from $6D79
  $BA9A,3 Call #R$BAEC to accumulate component thrust/power deltas from $6D59 table
- $BA9D,3 Extract Weapon tier (bits 0-2 of $AF88) and add stats from $6DB9
+ $BA9D,3 Extract Weapon tier (bits 0-2 of $AF88) and add thrust/power stats from $6DB9
  $BAA6,3 Call #R$BAEC to accumulate component thrust/power deltas from $6D59 table
- $BAA9,3 Extract Chassis tier (bits 4-6 of $AF88) and add stats from $6D99
+ $BAA9,3 Extract Chassis tier (bits 4-6 of $AF88) and add thrust/power stats from $6D99
  $BAB2,3 Call #R$BAEC to accumulate component thrust/power deltas from $6D59 table
- $BAB5,3 Extract Device tier (bits 0-2 of $AF8A) and add stats from $6DD9
+ $BAB5,3 Extract Device tier (bits 0-2 of $AF8A) and add stats from $6DD9 (Overdrive +4 thrust/-8 pwr; Power Boost +8 pwr; Shields/Ram -1 thrust/-8..-16 pwr)
  $BABE,3 Call #R$BAEC to accumulate component thrust/power deltas from $6D59 table
-N $BAC1 Clamp net power drain into 1-6 ($AFAA) and net movement speed into 3-6 ($AFA6).
+N $BAC1 Clamp net power drain into 1-6 ($AFAA — Power Boost keeps this at 1, while heavy gear/Overdrive/Shields raise burnout rate) and net movement speed into 3-6 ($AFA6 — Overdrive boosts speed toward max 6).
+ $BAC1,1 Convert net power surplus/deficit E into passive burnout rate $AFAA (clamped 1..6; Power Boost keeps at 1)
  $BAD2,3 Store A in KLP 2 passive energy drain rate (1-6, calculated by $BA84)
+ $BAD5,1 Clamp net thrust D into KLP 2 max movement speed $AFA6 (3..6; Overdrive boosts toward 6)
  $BAE8,3 Store A in KLP 2 movement speed (3-6, calculated by $BA84)
 
 c $BAEC Add single component stats from $6D59 table
@@ -1495,7 +1497,7 @@ D $BAFB Lists all five installed component names (DRIVE, POWER, WEAPON, CHASSIS,
  $BB39,3 Call #R$BB5F to look up component encyclopedia sentence ID in $6D59
  $BB40,3 Call #R$BB6E to shift high nibble of A into low nibble
  $BB45,3 Call #R$BB5F to look up component encyclopedia sentence ID in $6D59
- $BB4B,3 Load A from inspected/defeated droid Device component byte
+ $BB4B,3 Load A from active/inspected enemy droid Device byte (bits 0-2=tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $BB52,3 Call #R$BB5F to look up component encyclopedia sentence ID in $6D59
  $BB5B,3 Call #R$B297 to batch-print list of positioned strings/sentences at HL
 
@@ -1521,9 +1523,9 @@ D $BBAB Lets the player select which parts from a defeated droid to scavenge and
  $BBED,3 Load A from signed vertical input delta (-1, 0, +1)
  $BC19,3 Call #R$B5BC to paint attribute rectangles from list at HL
  $BC1E,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #4: Confirmation chime ($B77A)]
- $BC57,3 Load A from inspected/defeated droid Device component byte
+ $BC57,3 Load A from active/inspected enemy droid Device byte (bits 0-2=tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $BC5E,3 Store A in KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
- $BC6E,3 Load A from inspected/defeated droid Device component byte
+ $BC6E,3 Load A from active/inspected enemy droid Device byte (bits 0-2=tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $BC73,3 Load A from inspected/defeated droid Chassis/Weapon byte
  $BC7D,3 Load A from inspected/defeated droid Drive component byte
  $BC80,3 Store A in KLP 2 installed Drive byte (hi nibble = tier 0-7)
@@ -1867,10 +1869,10 @@ N $C300 Apply velocity ($AF7B, $AF7C) to world coordinates ($AF78, $AF79), test 
  $C4B2,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
  $C4B7,2 If carry, jump to #R$C537 (handle enemy droid patrol, wall turning and weapon firing)
  $C4BE,3 Load A from signed horizontal input delta (-1, 0, +1)
- $C4D2,3 Load A from KLP 2 movement speed (3-6, calculated by $BA84)
+ $C4D2,3 Load KLP 2 max X speed $AFA6 (3-6, boosted by Drive + Overdrive in $BA84) and blend velocity
  $C4E3,3 Load A from signed vertical input delta (-1, 0, +1)
- $C4F9,3 Load A from KLP 2 movement speed (3-6, calculated by $BA84)
- $C503,3 Load A from KLP 2 movement speed (3-6, calculated by $BA84)
+ $C4F9,3 Load KLP 2 max Y speed $AFA6 (3-6, boosted by Drive + Overdrive in $BA84) for upward acceleration
+ $C503,3 Load KLP 2 max Y speed $AFA6 (3-6, boosted by Drive + Overdrive in $BA84) for downward acceleration
 
 b $C52F 4-way isometric direction vector table
 D $C52F 8 bytes storing four (dX, dY) unit movement pairs.
@@ -2635,22 +2637,27 @@ N $D5BB Poll controls & Pause ('H'), reset the Z-sorted render list ($A320), and
  $D657,3 Load A from active entity animation timer (hi) / frame index (lo)
  $D65F,3 Load A from active entity facing / animation speed
  $D666,3 Load A from active viewport scroll / burnout state code
+N $D66D KLP 2 Disruptor blast check ($B05C): if KLP 2 fired a Disruptor this frame, damage every visible enemy droid by (40 - class_id) * 2 UNLESS the enemy has Disruptor Shields (bit 6 = $40 of $AF85, Device byte $45).
  $D66D,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
- $D675,3 Load A from enemy AI / combat tick counter
- $D67B,3 Load A from inspected/defeated droid Device component byte
+ $D675,3 Check if KLP 2 fired a Disruptor flash this frame ($B05C != 0)
+ $D67B,3 Check enemy droid's Device byte ($AF85) bit 6 ($40) = Disruptor Shields
+ $D67E,2 Bit 6 set (Device $45 = Disruptor Shields) -> enemy is completely immune to KLP 2's Disruptor!
  $D682,3 Point HL at active entity facing / animation speed
+ $D685,2 Unshielded enemy takes Disruptor damage = (40 - enemy_class_id) * 2 (stronger droids resist more)
  $D68A,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
  $D696,3 Load A from active entity animation timer (hi) / frame index (lo)
  $D69E,3 Call #R$DDDF to check 3D bounding-box collision against active entities in $A000
  $D6A4,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
  $D6AE,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
+N $D6C4 Enemy AI firing logic: roll firing probability scaled by city ($AF0C) and enemy Power tier ($AF84). Weapon tier 5 (Disruptor) triggers a full-screen enemy Disruptor flash ($AF00 = 1); weapon tiers 1-4 fire aligned projectiles ($D526).
  $D6C4,3 Load A from active dirty-rectangle / entity counter
  $D6CC,3 Load A from global frame / animation counter
  $D6D4,3 Call #R$B5A3 to generate pseudo-random byte in A (ROM-seeded)
  $D6DA,3 Load A from current city index (0=Quazatron .. 7=IBMOS)
  $D6E1,3 Load A from inspected/defeated droid Power component byte
  $D6EF,3 Load A from inspected/defeated droid Chassis/Weapon byte
- $D6FD,3 Store A in screen-flash / weapon-hit effect flag
+ $D6F7,2 Check if enemy weapon tier == 5 (Disruptor): if so, trigger full-screen enemy Disruptor flash ($AF00 = 1)
+ $D6FD,3 Store A in enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)
  $D703,3 Load A from KLP 2 weapon firing cooldown counter
  $D721,3 Load A from KLP 2 world Y coordinate
  $D725,3 Load A from active entity world Y coordinate
@@ -2663,24 +2670,30 @@ N $D5BB Poll controls & Pause ('H'), reset the Z-sorted render list ($A320), and
  $D74F,3 Store A in active entity Y velocity
  $D757,3 Load A from active entity facing / animation speed
  $D75F,3 Store A in active entity facing / animation speed
-N $D765 Check for Grapple contact with an enemy droid in GRAPPLE mode and launch the Grapple minigame ($C700).
+N $D765 Droid-to-KLP 2 contact: if KLP 2 is in GRAPPLE mode ($AF68 != 0), enter the Grapple circuit-board duel ($C700). Otherwise resolve ramming collision combat using Chassis armour + Ram Thruster ($AF8A/$AF85 bit 4 = $10).
  $D765,3 Load A from grapple / mode-switch latch flag
  $D76B,3 Call #R$C700 to run Grapple circuit-board minigame
  $D76E,3 Call #R$C05A to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes
  $D771,3 Call #R$DE49 to clear fire/grapple latch ($AF68) and refresh HUD control mode
  $D774,3 Load A from KLP 2 current energy level (0-$3F)
  $D780,3 Request SFX #7 (menu click) via #R$B060
- $D785,3 Store A in energy recharger / passive power drain tick accumulator
- $D788,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
- $D791,3 Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
- $D798,3 Load A from inspected/defeated droid Chassis/Weapon byte
- $D7A1,3 Load A from inspected/defeated droid Device component byte
-N $D7AC Apply collision or enemy laser damage to KLP 2's energy ($AF93) via $DE42 and impart knockback velocity.
+ $D785,3 Store A in KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)
+N $D788 Ram Thruster collision combat: compare KLP 2's ram rating C = chassis_tier*2 + ($10 if KLP 2 has Ram Thruster $AF8A bit 4) against enemy's rating B = enemy_chassis_tier*2 + ($10 if enemy has Ram Thruster $AF85 bit 4). Higher rating wins, damaging and knocking back the loser!
+ $D788,3 Compute KLP 2 base ram rating C = KLP 2 chassis_tier * 2 (0..14)
+ $D791,3 Check KLP 2 Device byte ($AF8A) bit 4 ($10) = Ram Thruster (Device $16)
+ $D794,2 If KLP 2 has Ram Thruster ($10), add +16 to KLP 2's ram rating C (16..30, beating any non-Ram droid!)
+ $D798,3 Compute enemy droid base ram rating B = enemy chassis_tier * 2 (0..14)
+ $D7A1,3 Check enemy droid Device byte ($AF85) bit 4 ($10) = Ram Thruster (Device $16)
+ $D7A4,2 If enemy has Ram Thruster ($10), add +16 to enemy's ram rating B (16..30)
+ $D7A8,1 Compare enemy rating B vs KLP 2 rating C: if C > B (carry set), KLP 2 wins collision ($D7E8)!
+N $D7AC Enemy won collision (B >= C): deal (B - C) >> 2 damage to KLP 2's energy ($AF93) via $DE42 and impart knockback velocity.
+ $D7AC,2 Enemy won collision: KLP 2 takes (B - C) >> 2 energy damage via $DE42
  $D7B0,3 Point HL at KLP 2 current energy level (0-$3F)
  $D7B3,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
  $D7B6,3 Point HL at active entity X velocity
  $D7B9,3 Point DE at KLP 2 Y velocity
- $D7E8,3 Point HL at active entity facing / animation speed
+N $D7E8 KLP 2 won collision (C > B, e.g. with Ram Thruster): deal full (C - B) hull damage to the enemy droid ($AF7E) via $DE42 and knock the enemy back!
+ $D7E8,3 KLP 2 won collision (e.g. Ram Thruster advantage): enemy takes full (C - B) hull damage via $DE42
  $D7EE,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
  $D7F1,3 Point DE at active entity X velocity
  $D7F4,3 Point HL at KLP 2 Y velocity
@@ -2688,16 +2701,27 @@ N $D7AC Apply collision or enemy laser damage to KLP 2's energy ($AF93) via $DE4
  $D837,3 Store A in active entity X velocity
  $D83B,3 Load A from active entity Y velocity
  $D84F,3 Store A in active entity Y velocity
+N $D870 BUG (chain-explosion splash damage): enemy colliding with an explosion loads B = $28 (40) then executes SUB A ($D878), zeroing A instead of computing 40 - enemy_class — so splash damage subtracts 0!
  $D870,3 Point HL at active entity facing / animation speed
  $D873,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
+ $D876,2 BUG: loads B = $28 (40) then executes SUB A ($D878), zeroing A instead of computing 40 - enemy_class!
  $D87D,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
- $D887,3 Load A from active entity facing / animation speed
+N $D883 Projectile & explosion hit resolution: enemy shots ($30-$3F) hitting KLP 2 check Chassis + Laser Shields ($AF8A bit 5 = $20, BUGGED at $D8AF due to missing LD A,B!); shots hitting enemies deal (power - enemy_class)*4 + 48 damage ($D8B5); explosions ($80+) hitting enemies repeat the SUB A ($D8DF) zero-damage bug.
+ $D887,3 Load projectile damage ($AF7E = weapon_tier * 8: 8/16/24/32) into B
+ $D88C,2 Check whether projectile hit KLP 2 ($7F -> $D896), another projectile (>= $21 -> $D8EA), or an enemy ($D8B5)
  $D896,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
- $D89E,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
- $D8A6,3 Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
+ $D899,2 Ignore KLP 2's own projectiles ($40-$4F) so KLP 2 cannot shoot itself
+ $D89E,3 Compute KLP 2 armour C = chassis_tier * 4 (bits 4-6 of $AF88 >> 2, masked $1E -> 0..28)
+ $D8A6,3 Check KLP 2 Device byte ($AF8A) bit 5 ($20) = Laser Shields (Device $24)
+ $D8A9,2 A becomes $20 if Laser Shields fitted, or $00 if NOT fitted!
+ $D8AD,2 Laser Shields fitted: halve projectile damage B (SRA B) — BUG: missing 'LD A,B' before SUB C at $D8AF!
+ $D8AF,1 BUG: subtracts C from A ($00 or $20) instead of B! Without Laser Shields -> 0 dmg; WITH Laser Shields -> (32 - C) dmg!
+ $D8B5,1 Projectile hit enemy droid: damage = (B - enemy_class) * 4 + 48 (if B >= enemy_class)
  $D8C4,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
  $D8C9,3 Request SFX #10 (disruptor weapon fire) via #R$B060
+ $D8DD,2 BUG: explosion splash loads B = $28 then executes SUB A ($D8DF), zeroing A so blast deals 0 damage!
  $D8E4,3 Call #R$DE42 to saturating subtract C from (HL), clamping at 0 [combat damage]
+N $D8F2 Destroy enemy droid ($AF7E == 0): transform entity into a 7-frame explosion ($A493, SFX #17), award Power-scaled score (10-80 pts), decrement remaining level droids at $8078, and award 500 bonus pts if level cleared.
  $D8F2,3 Load A from active entity elevation Z
  $D8F9,3 Load A from active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
  $D903,3 Store A in active entity type ID ($7F=KLP 2, 1-32=enemy droid, >=$30=projectile)
@@ -3021,9 +3045,9 @@ N $DF76 Enter the active level ($AF0B): calculate wall texture style ($B008), le
  $DFC4,3 Store A in viewport camera origin Y (half-tiles)
  $DFC7,3 Call #R$E69F to project isometric map offsets (B, C) to screen pixel offsets ($AF25, $AF27)
  $DFCC,3 Store A in KLP 2 visual turn/angle counter
- $DFD0,3 Store A in enemy AI / combat tick counter
- $DFD3,3 Store A in energy recharger / passive power drain tick accumulator
- $DFD6,3 Store A in screen-flash / weapon-hit effect flag
+ $DFD0,3 Store A in KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)
+ $DFD3,3 Store A in KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)
+ $DFD6,3 Store A in enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)
  $DFD9,3 Store A in active weapon/device HUD indicator selector
  $DFDC,3 Store A in KLP 2 movement/collision status flag
  $DFDF,3 Store A in KLP 2 X velocity
@@ -3099,9 +3123,9 @@ N $E0DC Main per-frame gameplay loop: update all entities ($D5BB), flush dirty r
  $E1DA,3 Store A in active viewport scroll / burnout state code
  $E1DD,3 Point HL at full/scroll viewport parameter template table ($AF36-$AF67)
  $E1E1,3 Point DE at remaining isometric scroll steps
- $E1EC,3 Load A from enemy AI / combat tick counter
+ $E1EC,3 Load A from KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)
  $E1F2,3 Call #R$C05A to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes
- $E1F6,3 Store A in enemy AI / combat tick counter
+ $E1F6,3 Store A in KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)
  $E1F9,3 Load A from grapple / mode-switch latch flag
  $E201,3 Store A in fire-held / grapple-engaged flag
  $E204,3 Load A from global frame / animation counter
@@ -3123,15 +3147,16 @@ N $E0DC Main per-frame gameplay loop: update all entities ($D5BB), flush dirty r
  $E26F,3 Load A from map tile byte currently beneath KLP 2
  $E276,2 If zero, jump to #R$E2E6 (handle tile interactions (lifts, terminals, rechargers), energy drain & game over)
  $E280,3 Load A from KLP 2 mode-switch / fire debounce counter
- $E28A,3 Load A from energy recharger / passive power drain tick accumulator
+ $E28A,3 Load A from KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)
  $E291,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
- $E29C,3 Store A in enemy AI / combat tick counter
- $E2A1,3 Store A in energy recharger / passive power drain tick accumulator
+ $E296,2 Weapon tier 5 (Disruptor): set KLP 2 Disruptor blast flag ($B05C = 1), flash screen white ($0F), cooldown $80
+ $E29C,3 Store A in KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)
+ $E2A1,3 Store A in KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)
  $E2A6,3 Call #R$B2E7 to fill top 19 viewport attribute rows with A
  $E2AB,3 Request SFX #6 (grapple node capture / flash) via #R$B060
  $E2B0,3 Load A from active weapon/disruptor timer
  $E2B8,3 Store A in active weapon/disruptor timer
- $E2BD,3 Store A in energy recharger / passive power drain tick accumulator
+ $E2BD,3 Store A in KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)
  $E2C9,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
  $E2D0,3 Call #R$D526 to spawn projectile or explosion entity into active entity table ($B012)
 
@@ -3156,22 +3181,23 @@ N $E2E6 Check tile beneath KLP 2 for Lift pad ($D356), Computer Terminal ($CFB8)
  $E332,1 Increment KLP 2 energy ($AF93) up to max capacity ($AFA9)
  $E336,3 Store A in KLP 2 current energy level (0-$3F)
  $E33B,3 Request SFX #11 (energy recharger tick) via #R$B060
-N $E33E Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE), and redraw the yellow energy bar on the bottom-left HUD ($5AA2).
- $E33E,3 Point HL at energy recharger / passive power drain tick accumulator
- $E341,3 Load A from KLP 2 installed Power byte (hi nibble = tier 0-7)
+N $E33E Tick KLP 2 weapon recharge ($B061) faster with higher Power units, process enemy Disruptor flash damage ($AF00, blocked by Disruptor Shields $AF8A bit 6 = $40), apply 64-frame overload burnout decay ($AFAA, lowered by Power Boost / raised by Overdrive & Shields), and redraw the yellow HUD energy bar ($5AA2).
+ $E33E,3 Point HL at KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)
+ $E341,3 Tick weapon recharge timer $B061 down by (10 + power_tier * 4) — stronger Power units recharge faster
  $E34B,3 Call #R$E6BE to saturating subtract C from (HL), clamping at 0 [energy drain]
- $E34E,3 Load A from screen-flash / weapon-hit effect flag
+ $E34E,3 Load A from enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)
  $E35A,3 Request SFX #6 (grapple node capture / flash) via #R$B060
  $E35F,3 Call #R$B2E7 to fill top 19 viewport attribute rows with A
  $E366,3 Call #R$C05A to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes
- $E369,3 Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
- $E370,3 Load A from KLP 2 installed Chassis (hi) & Weapon (lo) byte
+ $E369,3 Enemy Disruptor hit: check KLP 2 Device byte ($AF8A) bit 6 ($40) = Disruptor Shields (Device $45)
+ $E36C,2 Bit 6 set (Disruptor Shields fitted) -> KLP 2 is completely immune to enemy Disruptor flashes ($E386)!
+ $E370,3 Unshielded KLP 2 takes enemy Disruptor damage = (24 + city) - KLP 2 chassis_tier * 2
  $E379,3 Load A from current city index (0=Quazatron .. 7=IBMOS)
  $E380,3 Point HL at KLP 2 current energy level (0-$3F)
  $E383,3 Call #R$E6BE to saturating subtract C from (HL), clamping at 0 [energy drain]
- $E387,3 Store A in screen-flash / weapon-hit effect flag
+ $E387,3 Store A in enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)
  $E38A,3 Load A from global frame / animation counter
- $E391,3 Load A from KLP 2 passive energy drain rate (1-6, calculated by $BA84)
+ $E391,3 Every 64 frames, decay KLP 2 max capacity $AFA9 by ($AFAA >> 1) + 1 (Power Boost minimises $AFAA to 1; Overdrive/Shields/Ram raise it)
  $E398,3 Point HL at KLP 2 maximum energy capacity (decays if overloaded)
  $E39B,3 Call #R$E6BE to saturating subtract C from (HL), clamping at 0 [energy drain]
  $E39E,3 Load A from KLP 2 current energy level (0-$3F)

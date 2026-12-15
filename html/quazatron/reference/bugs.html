@@ -14,11 +14,53 @@
 </tr>
 </table>
 <ul class="contents">
+<li><a href="#laserShieldsBug">Laser Shields bug — missing LD A,B makes KLP 2 immune WITHOUT shields and hurt WITH shields</a></li>
+<li><a href="#explosionSplashBug">Chain-explosion splash damage always deals zero (SUB A bug)</a></li>
 <li><a href="#detectorBug">The Detector never highlights active levels in red on the city map</a></li>
 <li><a href="#hexMonitorCrash">Hidden hex monitor still polled and jumps to $F70F on '0'</a></li>
 <li><a href="#duplicateSubRoutine">Identical saturating-subtraction routine compiled twice</a></li>
 <li><a href="#orphanedIm2Code">Orphaned dead routine overwritten by IM 2 jump stub</a></li>
 </ul>
+<div><span id="laserShieldsBug"></span></div>
+<div class="box box-1">
+<div class="box-title">Laser Shields bug — missing LD A,B makes KLP 2 immune WITHOUT shields and hurt WITH shields</div>
+<div class="paragraph">
+When an enemy projectile hits KLP 2 inside <a href="../asm/54715.html">D5BB</a> (D896–D8B3), the game
+loads the projectile's power (<code>weapon_tier * 8</code>) into <code>B</code>
+at D88A computes KLP 2's Chassis armour <code>C = chassis_tier * 4</code> at
+D89E–D8A5 and checks bit 5 (<code>$20</code>, <strong>Laser
+Shields</strong>, Device byte <code>$24</code>) of <a href="../asm/44800.html#44938">AF8A</a> at D8A6–D8AD:
+<code>LD A,($AF8A); AND $20; JR Z,$D8AF; SRA B</code>. Immediately afterward,
+D8AF executes <code>SUB C</code> — but an instruction <strong><code>LD A,B</code></strong>
+(present on the matching enemy-hit path at D8B6!) is missing! Because
+<code>A</code> still holds the result of <code>AND $20</code> instead of the
+projectile power <code>B</code>:
+<ul>
+<li><strong>Without Laser Shields</strong> (<code>A = $00</code>): <code>SUB C</code>
+produces either <code>0</code> (Chassis tier 0) or Carry set (Chassis tiers
+1–7, jumping to D92D), so <strong>enemy lasers and cannons deal 0 damage to
+KLP 2!</strong></li>
+<li><strong>With Laser Shields equipped</strong> (<code>A = $20</code> = 32):
+<code>SRA B</code> halves <code>B</code> and discards it, and <code>SUB C</code>
+inflicts <code>32 - chassis_tier * 4</code> (4 to 32 points of damage on every
+hit, even from the weakest tier-1 Pulse Laser)!</li>
+</ul>
+</div>
+</div>
+<div><span id="explosionSplashBug"></span></div>
+<div class="box box-2">
+<div class="box-title">Chain-explosion splash damage always deals zero (SUB A bug)</div>
+<div class="paragraph">
+At both D876–D87D (enemy droid colliding with an explosion) and
+D8DD–D8E4 (explosion colliding with an enemy droid) inside <a href="../asm/54715.html">D5BB</a>, the
+code loads <code>LD B,$28</code> (40) and then executes <code>SUB A</code>
+(which always sets <code>A = 0</code> and clears Carry) before calling <a href="../asm/56898.html">DE42</a>
+with <code>C = A</code>. Compare with D685–D68A (Disruptor damage:
+<code>LD A,$28; SUB C</code>): the author evidently intended <code>40 - enemy_class</code>
+splash damage, but <code>SUB A</code> guarantees chain-explosion blast damage is
+always zero.
+</div>
+</div>
 <div><span id="detectorBug"></span></div>
 <div class="box box-1">
 <div class="box-title">The Detector never highlights active levels in red on the city map</div>

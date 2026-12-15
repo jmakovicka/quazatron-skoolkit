@@ -938,17 +938,17 @@ Enter the active level ($AF0B): calculate wall texture style ($B008), level map 
 <tr>
 <td class="address-1"><span id="57296"></span>DFD0</td>
 <td class="instruction">LD (<a href="45061.html#45148">$B05C</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in enemy AI / combat tick counter</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="57299"></span>DFD3</td>
 <td class="instruction">LD (<a href="45061.html#45153">$B061</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in energy recharger / passive power drain tick accumulator</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="57302"></span>DFD6</td>
 <td class="instruction">LD (<a href="44800.html">$AF00</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in screen-flash / weapon-hit effect flag</td>
+<td class="comment-1" rowspan="1">Store A in enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="57305"></span>DFD9</td>
@@ -2253,7 +2253,7 @@ Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangle
 <tr>
 <td class="address-2"><span id="57836"></span>E1EC</td>
 <td class="instruction">LD A,(<a href="45061.html#45148">$B05C</a>)</td>
-<td class="comment-1" rowspan="1">Load A from enemy AI / combat tick counter</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="57839"></span>E1EF</td>
@@ -2278,7 +2278,7 @@ Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangle
 <tr>
 <td class="address-1"><span id="57846"></span>E1F6</td>
 <td class="instruction">LD (<a href="45061.html#45148">$B05C</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in enemy AI / combat tick counter</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)</td>
 </tr>
 <tr>
 <td class="address-2"><span id="57849"></span>E1F9</td>
@@ -2623,7 +2623,7 @@ Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangle
 <tr>
 <td class="address-1"><span id="57994"></span>E28A</td>
 <td class="instruction">LD A,(<a href="45061.html#45153">$B061</a>)</td>
-<td class="comment-1" rowspan="1">Load A from energy recharger / passive power drain tick accumulator</td>
+<td class="comment-1" rowspan="1">Load A from KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="57997"></span>E28D</td>
@@ -2648,7 +2648,7 @@ Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangle
 <tr>
 <td class="address-1"><span id="58006"></span>E296</td>
 <td class="instruction">CP $05</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Weapon tier 5 (Disruptor): set KLP 2 Disruptor blast flag ($B05C = 1), flash screen white ($0F), cooldown $80</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58008"></span>E298</td>
@@ -2663,7 +2663,7 @@ Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangle
 <tr>
 <td class="address-1"><span id="58012"></span>E29C</td>
 <td class="instruction">LD (<a href="45061.html#45148">$B05C</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in enemy AI / combat tick counter</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 Disruptor flash active flag (1 = damage all unshielded enemies on screen)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58015"></span>E29F</td>
@@ -2673,7 +2673,7 @@ Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangle
 <tr>
 <td class="address-1"><span id="58017"></span>E2A1</td>
 <td class="instruction">LD (<a href="45061.html#45153">$B061</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in energy recharger / passive power drain tick accumulator</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58020"></span>E2A4</td>
@@ -2733,7 +2733,7 @@ Main per-frame gameplay loop: update all entities ($D5BB), flush dirty rectangle
 <tr>
 <td class="address-1"><span id="58045"></span>E2BD</td>
 <td class="instruction">LD (<a href="45061.html#45153">$B061</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in energy recharger / passive power drain tick accumulator</td>
+<td class="comment-1" rowspan="1">Store A in KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58048"></span>E2C0</td>

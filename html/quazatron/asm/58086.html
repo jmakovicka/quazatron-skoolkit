@@ -290,7 +290,7 @@ This entry point is used by the routine at <a href="56944.html">DE70</a>.
 <span id="58174"></span>
 <div class="comments">
 <div class="paragraph">
-Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE), and redraw the yellow energy bar on the bottom-left HUD ($5AA2).
+Tick KLP 2 weapon recharge ($B061) faster with higher Power units, process enemy Disruptor flash damage ($AF00, blocked by Disruptor Shields $AF8A bit 6 = $40), apply 64-frame overload burnout decay ($AFAA, lowered by Power Boost / raised by Overdrive &amp; Shields), and redraw the yellow HUD energy bar ($5AA2).
 </div>
 </div>
 </td>
@@ -298,12 +298,12 @@ Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE),
 <tr>
 <td class="address-2"><span id="58174"></span>E33E</td>
 <td class="instruction">LD HL,<a href="45061.html#45153">$B061</a></td>
-<td class="comment-1" rowspan="1">Point HL at energy recharger / passive power drain tick accumulator</td>
+<td class="comment-1" rowspan="1">Point HL at KLP 2 weapon recharge / firing cooldown timer (ticked down by Power unit at $E33E)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58177"></span>E341</td>
 <td class="instruction">LD A,(<a href="44800.html#44937">$AF89</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 installed Power byte (hi nibble = tier 0-7)</td>
+<td class="comment-1" rowspan="1">Tick weapon recharge timer $B061 down by (10 + power_tier * 4) — stronger Power units recharge faster</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58180"></span>E344</td>
@@ -338,7 +338,7 @@ Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE),
 <tr>
 <td class="address-1"><span id="58190"></span>E34E</td>
 <td class="instruction">LD A,(<a href="44800.html">$AF00</a>)</td>
-<td class="comment-1" rowspan="1">Load A from screen-flash / weapon-hit effect flag</td>
+<td class="comment-1" rowspan="1">Load A from enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58193"></span>E351</td>
@@ -398,12 +398,12 @@ Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE),
 <tr>
 <td class="address-1"><span id="58217"></span>E369</td>
 <td class="instruction">LD A,(<a href="44800.html#44938">$AF8A</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)</td>
+<td class="comment-1" rowspan="1">Enemy Disruptor hit: check KLP 2 Device byte ($AF8A) bit 6 ($40) = Disruptor Shields (Device $45)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58220"></span>E36C</td>
 <td class="instruction">AND $40</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Bit 6 set (Disruptor Shields fitted) -&gt; KLP 2 is completely immune to enemy Disruptor flashes ($E386)!</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58222"></span>E36E</td>
@@ -413,7 +413,7 @@ Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE),
 <tr>
 <td class="address-1"><span id="58224"></span>E370</td>
 <td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 installed Chassis (hi) &amp; Weapon (lo) byte</td>
+<td class="comment-1" rowspan="1">Unshielded KLP 2 takes enemy Disruptor damage = (24 + city) - KLP 2 chassis_tier * 2</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58227"></span>E373</td>
@@ -478,7 +478,7 @@ Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE),
 <tr>
 <td class="address-2"><span id="58247"></span>E387</td>
 <td class="instruction">LD (<a href="44800.html">$AF00</a>),A</td>
-<td class="comment-1" rowspan="1">Store A in screen-flash / weapon-hit effect flag</td>
+<td class="comment-1" rowspan="1">Store A in enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)</td>
 </tr>
 <tr>
 <td class="address-2"><span id="58250"></span>E38A</td>
@@ -498,7 +498,7 @@ Apply passive energy drain ($E6BE), max-capacity overload burnout decay ($E6BE),
 <tr>
 <td class="address-1"><span id="58257"></span>E391</td>
 <td class="instruction">LD A,(<a href="44800.html#44970">$AFAA</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 passive energy drain rate (1-6, calculated by $BA84)</td>
+<td class="comment-1" rowspan="1">Every 64 frames, decay KLP 2 max capacity $AFA9 by ($AFAA &gt;&gt; 1) + 1 (Power Boost minimises $AFAA to 1; Overdrive/Shields/Ram raise it)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="58260"></span>E394</td>

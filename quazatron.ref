@@ -420,6 +420,38 @@ the ROM-seeded PRNG (#R$B5A3).</p>
 ; BUGS
 ; ============================================================================
 
+[Bug:laserShieldsBug:Laser Shields bug — missing LD A,B makes KLP 2 immune WITHOUT shields and hurt WITH shields]
+When an enemy projectile hits KLP 2 inside #R$D5BB (#N$D896–#N$D8B3), the game
+loads the projectile's power (<code>weapon_tier * 8</code>) into <code>B</code>
+at #N$D88A, computes KLP 2's Chassis armour <code>C = chassis_tier * 4</code> at
+#N$D89E–#N$D8A5, and checks bit 5 (<code>$20</code>, <strong>Laser
+Shields</strong>, Device byte <code>$24</code>) of #R$AF8A at #N$D8A6–#N$D8AD:
+<code>LD A,($AF8A); AND $20; JR Z,$D8AF; SRA B</code>. Immediately afterward,
+#N$D8AF executes <code>SUB C</code> — but an instruction <strong><code>LD A,B</code></strong>
+(present on the matching enemy-hit path at #N$D8B6!) is missing! Because
+<code>A</code> still holds the result of <code>AND $20</code> instead of the
+projectile power <code>B</code>:
+<ul>
+<li><strong>Without Laser Shields</strong> (<code>A = $00</code>): <code>SUB C</code>
+produces either <code>0</code> (Chassis tier 0) or Carry set (Chassis tiers
+1–7, jumping to #N$D92D), so <strong>enemy lasers and cannons deal 0 damage to
+KLP 2!</strong></li>
+<li><strong>With Laser Shields equipped</strong> (<code>A = $20</code> = 32):
+<code>SRA B</code> halves <code>B</code> and discards it, and <code>SUB C</code>
+inflicts <code>32 - chassis_tier * 4</code> (4 to 32 points of damage on every
+hit, even from the weakest tier-1 Pulse Laser)!</li>
+</ul>
+
+[Bug:explosionSplashBug:Chain-explosion splash damage always deals zero (SUB A bug)]
+At both #N$D876–#N$D87D (enemy droid colliding with an explosion) and
+#N$D8DD–#N$D8E4 (explosion colliding with an enemy droid) inside #R$D5BB, the
+code loads <code>LD B,$28</code> (40) and then executes <code>SUB A</code>
+(which always sets <code>A = 0</code> and clears Carry) before calling #R$DE42
+with <code>C = A</code>. Compare with #N$D685–#N$D68A (Disruptor damage:
+<code>LD A,$28; SUB C</code>): the author evidently intended <code>40 - enemy_class</code>
+splash damage, but <code>SUB A</code> guarantees chain-explosion blast damage is
+always zero.
+
 [Bug:detectorBug:The Detector never highlights active levels in red on the city map]
 Routine #R$D452 draws the 8-level city and lift-shaft schematic, colouring KLP 2's
 current level white (<code>$07</code>) and all other levels yellow

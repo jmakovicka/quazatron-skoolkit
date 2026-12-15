@@ -38,7 +38,7 @@ Individually addressed core game variables covering level/city state, sprite bli
 <tr>
 <td class="address-1"><span id="44800"></span>AF00</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">screen-flash / weapon-hit effect flag</td>
+<td class="comment-1" rowspan="1">enemy Disruptor flash state (0=none, 1=flash pending, 2=apply damage)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="44801"></span>AF01</td>
@@ -400,7 +400,7 @@ Individually addressed core game variables covering level/city state, sprite bli
 <tr>
 <td class="address-1"><span id="44933"></span>AF85</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">inspected/defeated droid Device component byte</td>
+<td class="comment-1" rowspan="1">active/inspected enemy droid Device byte (bits 0-2=tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="44934"></span>AF86</td>

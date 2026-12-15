@@ -1283,7 +1283,7 @@ Apply velocity ($AF7B, $AF7C) to world coordinates ($AF78, $AF79), test 16x16 ma
 <tr>
 <td class="address-1"><span id="50386"></span>C4D2</td>
 <td class="instruction">LD A,(<a href="44800.html#44966">$AFA6</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 movement speed (3-6, calculated by $BA84)</td>
+<td class="comment-1" rowspan="1">Load KLP 2 max X speed $AFA6 (3-6, boosted by Drive + Overdrive in $BA84) and blend velocity</td>
 </tr>
 <tr>
 <td class="address-1"><span id="50389"></span>C4D5</td>
@@ -1393,7 +1393,7 @@ Apply velocity ($AF7B, $AF7C) to world coordinates ($AF78, $AF79), test 16x16 ma
 <tr>
 <td class="address-1"><span id="50425"></span>C4F9</td>
 <td class="instruction">LD A,(<a href="44800.html#44966">$AFA6</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 movement speed (3-6, calculated by $BA84)</td>
+<td class="comment-1" rowspan="1">Load KLP 2 max Y speed $AFA6 (3-6, boosted by Drive + Overdrive in $BA84) for upward acceleration</td>
 </tr>
 <tr>
 <td class="address-1"><span id="50428"></span>C4FC</td>
@@ -1418,7 +1418,7 @@ Apply velocity ($AF7B, $AF7C) to world coordinates ($AF78, $AF79), test 16x16 ma
 <tr>
 <td class="address-2"><span id="50435"></span>C503</td>
 <td class="instruction">LD A,(<a href="44800.html#44966">$AFA6</a>)</td>
-<td class="comment-1" rowspan="1">Load A from KLP 2 movement speed (3-6, calculated by $BA84)</td>
+<td class="comment-1" rowspan="1">Load KLP 2 max Y speed $AFA6 (3-6, boosted by Drive + Overdrive in $BA84) for downward acceleration</td>
 </tr>
 <tr>
 <td class="address-1"><span id="50438"></span>C506</td>

@@ -40,7 +40,7 @@ Sums thrust/weight and power deltas across KLP 2's 5 component slots (<a href="4
 <span id="47748"></span>
 <div class="comments">
 <div class="paragraph">
-Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis, and Device slots using $6D59.
+Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis, and Device slots using $6D59. Overdrive (Device tier 2, $02) adds +4 thrust / -8 power; Power Boost (Device tier 3, $03) adds +0 thrust / +8 power; Shields &amp; Ram Thruster cost -1 thrust and -8 or -16 power.
 </div>
 </div>
 </td>
@@ -53,7 +53,7 @@ Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis
 <tr>
 <td class="address-1"><span id="47751"></span>BA87</td>
 <td class="instruction">LD A,(<a href="44800.html#44935">$AF87</a>)</td>
-<td class="comment-1" rowspan="1">Extract Drive tier (bits 4-6 of $AF87) and add stats from $6D59</td>
+<td class="comment-1" rowspan="1">Extract Drive tier (bits 4-6 of $AF87) and add thrust/power stats from $6D59</td>
 </tr>
 <tr>
 <td class="address-1"><span id="47754"></span>BA8A</td>
@@ -78,7 +78,7 @@ Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis
 <tr>
 <td class="address-1"><span id="47761"></span>BA91</td>
 <td class="instruction">LD A,(<a href="44800.html#44937">$AF89</a>)</td>
-<td class="comment-1" rowspan="1">Extract Power tier (bits 4-6 of $AF89) and add stats from $6D79</td>
+<td class="comment-1" rowspan="1">Extract Power tier (bits 4-6 of $AF89) and add thrust/power stats from $6D79</td>
 </tr>
 <tr>
 <td class="address-1"><span id="47764"></span>BA94</td>
@@ -108,7 +108,7 @@ Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis
 <tr>
 <td class="address-1"><span id="47773"></span>BA9D</td>
 <td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
-<td class="comment-1" rowspan="1">Extract Weapon tier (bits 0-2 of $AF88) and add stats from $6DB9</td>
+<td class="comment-1" rowspan="1">Extract Weapon tier (bits 0-2 of $AF88) and add thrust/power stats from $6DB9</td>
 </tr>
 <tr>
 <td class="address-1"><span id="47776"></span>BAA0</td>
@@ -138,7 +138,7 @@ Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis
 <tr>
 <td class="address-1"><span id="47785"></span>BAA9</td>
 <td class="instruction">LD A,(<a href="44800.html#44936">$AF88</a>)</td>
-<td class="comment-1" rowspan="1">Extract Chassis tier (bits 4-6 of $AF88) and add stats from $6D99</td>
+<td class="comment-1" rowspan="1">Extract Chassis tier (bits 4-6 of $AF88) and add thrust/power stats from $6D99</td>
 </tr>
 <tr>
 <td class="address-1"><span id="47788"></span>BAAC</td>
@@ -168,7 +168,7 @@ Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis
 <tr>
 <td class="address-1"><span id="47797"></span>BAB5</td>
 <td class="instruction">LD A,(<a href="44800.html#44938">$AF8A</a>)</td>
-<td class="comment-1" rowspan="1">Extract Device tier (bits 0-2 of $AF8A) and add stats from $6DD9</td>
+<td class="comment-1" rowspan="1">Extract Device tier (bits 0-2 of $AF8A) and add stats from $6DD9 (Overdrive +4 thrust/-8 pwr; Power Boost +8 pwr; Shields/Ram -1 thrust/-8..-16 pwr)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="47800"></span>BAB8</td>
@@ -200,7 +200,7 @@ Sum thrust/weight (D) and power (E) across KLP 2's Drive, Power, Weapon, Chassis
 <span id="47809"></span>
 <div class="comments">
 <div class="paragraph">
-Clamp net power drain into 1-6 ($AFAA) and net movement speed into 3-6 ($AFA6).
+Clamp net power drain into 1-6 ($AFAA — Power Boost keeps this at 1, while heavy gear/Overdrive/Shields raise burnout rate) and net movement speed into 3-6 ($AFA6 — Overdrive boosts speed toward max 6).
 </div>
 </div>
 </td>
@@ -208,7 +208,7 @@ Clamp net power drain into 1-6 ($AFAA) and net movement speed into 3-6 ($AFA6).
 <tr>
 <td class="address-1"><span id="47809"></span>BAC1</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Convert net power surplus/deficit E into passive burnout rate $AFAA (clamped 1..6; Power Boost keeps at 1)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="47810"></span>BAC2</td>
@@ -258,7 +258,7 @@ Clamp net power drain into 1-6 ($AFAA) and net movement speed into 3-6 ($AFA6).
 <tr>
 <td class="address-1"><span id="47829"></span>BAD5</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Clamp net thrust D into KLP 2 max movement speed $AFA6 (3..6; Overdrive boosts toward 6)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="47830"></span>BAD6</td>
