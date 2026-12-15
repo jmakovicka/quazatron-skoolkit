@@ -65,31 +65,58 @@ def _decode_sprite_strips(mem, addr):
     return strips
 
 
-def _render_strips_to_udgs(strips, cw, ch, ox, oy, attr=0x70):
+def _render_strips_to_udgs(strips, cw, ch, ox, oy, attr=0x70, arch_tile=False):
     w, h = cw * 8, ch * 8
-    all_and = strips and all(m == 'AND' for _, _, m, _ in strips)
-    pix = [[0] * w for _ in range(h)]
-    for xo, yo, mode, data in strips:
-        for r, byte in enumerate(data):
-            y = oy + yo + r
-            if not (0 <= y < h):
-                continue
-            for bit in range(8):
-                x = ox + xo + bit
-                if not (0 <= x < w):
+    if arch_tile:
+        # Architectural tiles ($9603) are composited by $BE38 onto a solid ink ($FF = 1)
+        # canvas: AND clears bits to lit paper (0), OR sets bits back to ink (1).
+        # Compositing on bg=1 first preserves all AND geometry in mixed OR+AND tiles
+        # (ramps #35-#36, computer terminals #40-#41), then inverting displays them as
+        # dark ink on bright yellow/cyan cells to match the rest of Graphics.html.
+        pix = [[1] * w for _ in range(h)]
+        for xo, yo, mode, data in strips:
+            for r, byte in enumerate(data):
+                y = oy + yo + r
+                if not (0 <= y < h):
                     continue
-                b = (byte >> (7 - bit)) & 1
-                if all_and:
-                    if b:
-                        pix[y][x] = 1
-                elif mode == 'AND':
-                    if b:
-                        pix[y][x] = 0
-                elif mode == 'OR':
-                    if b:
-                        pix[y][x] = 1
-                else:
-                    pix[y][x] = b
+                for bit in range(8):
+                    x = ox + xo + bit
+                    if not (0 <= x < w):
+                        continue
+                    b = (byte >> (7 - bit)) & 1
+                    if mode == 'AND':
+                        if b:
+                            pix[y][x] = 0
+                    elif mode == 'OR':
+                        if b:
+                            pix[y][x] = 1
+                    else:
+                        pix[y][x] = b
+        pix = [[1 - p for p in row] for row in pix]
+    else:
+        all_and = strips and all(m == 'AND' for _, _, m, _ in strips)
+        pix = [[0] * w for _ in range(h)]
+        for xo, yo, mode, data in strips:
+            for r, byte in enumerate(data):
+                y = oy + yo + r
+                if not (0 <= y < h):
+                    continue
+                for bit in range(8):
+                    x = ox + xo + bit
+                    if not (0 <= x < w):
+                        continue
+                    b = (byte >> (7 - bit)) & 1
+                    if all_and:
+                        if b:
+                            pix[y][x] = 1
+                    elif mode == 'AND':
+                        if b:
+                            pix[y][x] = 0
+                    elif mode == 'OR':
+                        if b:
+                            pix[y][x] = 1
+                    else:
+                        pix[y][x] = b
     udgs = []
     for cy in range(ch):
         row = []
@@ -295,8 +322,12 @@ class QuazatronHtmlWriter(HtmlWriter):
     def sprite_sheet(self, cwd, table_name, fname):
         """Render full sprite sheet for 'tiles' ($9603) or 'sprites' ($A403)."""
         mem = self.snapshot
-        if table_name == 'tiles':
-            table_addr, count, cols, cw, ch, ox, oy = 0x9603, 46, 10, 3, 3, 12, 4
+        is_tiles = (table_name == 'tiles')
+        if is_tiles:
+            # Uniform 24x32 cells with oy=11 so all 46 tiles (y=-7..15, including
+            # tall ramps #34-#37 and computer terminals #40-#41) share the exact
+            # same isometric baseline with zero vertical cropping.
+            table_addr, count, cols, cw, ch, ox, oy = 0x9603, 46, 10, 3, 4, 12, 11
         else:
             table_addr, count, cols, cw, ch, ox, oy = 0xA403, 85, 9, 3, 4, 12, 24
         valid_entries = []
@@ -311,7 +342,7 @@ class QuazatronHtmlWriter(HtmlWriter):
         for k, (idx, ptr, strips) in enumerate(valid_entries):
             r0, c0 = (k // cols) * ch, (k % cols) * cw
             attr = 0x70 if ((k // cols) + (k % cols)) % 2 == 0 else 0x68
-            # Auto-center vertically & horizontally so top-offset sprites (like Klepto's hat y=-29..-21) never clip
+            # Auto-center vertically & horizontally only if a sprite would exceed cell bounds
             min_y = min((yo for _, yo, _, _ in strips), default=0)
             max_y = max((yo + len(d) for _, yo, _, d in strips), default=0)
             min_x = min((xo for xo, _, _, _ in strips), default=0)
@@ -322,7 +353,7 @@ class QuazatronHtmlWriter(HtmlWriter):
             local_ox = ox
             if ox + min_x < 0 or ox + max_x > cw * 8:
                 local_ox = (cw * 8 - (max_x - min_x)) // 2 - min_x
-            cell_udgs = _render_strips_to_udgs(strips, cw, ch, local_ox, local_oy, attr)
+            cell_udgs = _render_strips_to_udgs(strips, cw, ch, local_ox, local_oy, attr, arch_tile=is_tiles)
             for cy in range(ch):
                 for cx in range(cw):
                     udgs[r0 + cy][c0 + cx] = cell_udgs[cy][cx]
