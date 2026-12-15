@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at EC00</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59077.html">E6C5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60416">Map</a></td>
+<td class="next">
+</td>
+</tr>
+</table>
+<div class="description">EC00: Title screen theme tune (beeper note sequence)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+656 note period bytes terminated by FF at EE90 (657 bytes total), played by <a href="46825.html">B6E9</a> (tune #6 via <a href="46912.html">B740</a> / B74E) when <a href="56944.html">DE70</a> displays the Title Screen (DEB5). Each byte sets Oscillator 1's period B (Oscillator 2 runs detuned at C = B - 1) for 5,168 inner-loop ticks (~0.13 s per note, ~85 seconds total; 00 = period 256, ~155 Hz bass). Pressing Fire skips playback.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="60416"></span>EC00</td>
+<td class="instruction">DEFB $00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80,$50,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60432"></span>EC10</td>
+<td class="instruction">DEFB $00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80,$50,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60448"></span>EC20</td>
+<td class="instruction">DEFB $00,$61,$80,$50,$00,$61,$80,$50,$F2,$61,$79,$48,$F2,$61,$79,$48</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60464"></span>EC30</td>
+<td class="instruction">DEFB $00,$6C,$56,$6C,$00,$6C,$56,$6C,$F2,$61,$50,$61,$00,$61,$50,$61</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60480"></span>EC40</td>
+<td class="instruction">DEFB $F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60496"></span>EC50</td>
+<td class="instruction">DEFB $00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80,$00,$79</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60512"></span>EC60</td>
+<td class="instruction">DEFB $F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60528"></span>EC70</td>
+<td class="instruction">DEFB $00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80,$00,$79</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60544"></span>EC80</td>
+<td class="instruction">DEFB $E7,$AC,$E7,$A1,$E7,$90,$E7,$80,$E7,$73,$E7,$61,$E7,$6C,$E7,$73</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60560"></span>EC90</td>
+<td class="instruction">DEFB $00,$6C,$00,$73,$00,$80,$00,$73,$00,$6C,$00,$73,$00,$80,$00,$73</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60576"></span>ECA0</td>
+<td class="instruction">DEFB $00,$6C,$00,$61,$00,$6C,$00,$73,$00,$80,$56,$80,$00,$80,$56,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60592"></span>ECB0</td>
+<td class="instruction">DEFB $00,$80,$50,$80,$00,$80,$50,$80,$00,$80,$56,$80,$00,$80,$56,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60608"></span>ECC0</td>
+<td class="instruction">DEFB $00,$80,$50,$80,$00,$80,$50,$80,$00,$61,$80,$50,$00,$61,$80,$50</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60624"></span>ECD0</td>
+<td class="instruction">DEFB $F2,$61,$79,$48,$F2,$61,$79,$48,$00,$6C,$56,$6C,$00,$6C,$56,$6C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60640"></span>ECE0</td>
+<td class="instruction">DEFB $F2,$61,$50,$61,$00,$61,$50,$61,$F2,$79,$F2,$80,$F2,$90,$F2,$A1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60656"></span>ECF0</td>
+<td class="instruction">DEFB $F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60672"></span>ED00</td>
+<td class="instruction">DEFB $00,$A1,$00,$90,$00,$80,$00,$79,$F2,$79,$F2,$80,$F2,$90,$F2,$A1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60688"></span>ED10</td>
+<td class="instruction">DEFB $F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60704"></span>ED20</td>
+<td class="instruction">DEFB $00,$A1,$00,$90,$00,$80,$00,$79,$E7,$AC,$E7,$A1,$E7,$90,$E7,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60720"></span>ED30</td>
+<td class="instruction">DEFB $E7,$73,$E7,$61,$E7,$6C,$E7,$73,$00,$6C,$00,$73,$00,$80,$00,$73</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60736"></span>ED40</td>
+<td class="instruction">DEFB $00,$6C,$00,$73,$00,$80,$00,$73,$00,$6C,$00,$61,$00,$6C,$00,$73</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60752"></span>ED50</td>
+<td class="instruction">DEFB $00,$61,$50,$61,$80,$61,$50,$61,$00,$56,$48,$56,$80,$56,$48,$56</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60768"></span>ED60</td>
+<td class="instruction">DEFB $00,$50,$40,$50,$80,$50,$40,$50,$00,$56,$48,$56,$80,$56,$48,$56</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60784"></span>ED70</td>
+<td class="instruction">DEFB $00,$61,$50,$61,$80,$61,$50,$61,$00,$56,$48,$56,$80,$56,$48,$56</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60800"></span>ED80</td>
+<td class="instruction">DEFB $00,$50,$40,$50,$80,$50,$40,$50,$00,$56,$48,$56,$80,$56,$48,$56</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60816"></span>ED90</td>
+<td class="instruction">DEFB $79,$90,$AC,$90,$79,$90,$AC,$90,$73,$90,$AC,$90,$73,$90,$AC,$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60832"></span>EDA0</td>
+<td class="instruction">DEFB $6C,$90,$AC,$90,$6C,$90,$AC,$90,$66,$90,$AC,$90,$66,$90,$AC,$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60848"></span>EDB0</td>
+<td class="instruction">DEFB $48,$56,$79,$56,$48,$56,$79,$56,$56,$90,$AC,$90,$79,$80,$79,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60864"></span>EDC0</td>
+<td class="instruction">DEFB $79,$80,$90,$A1,$AC,$C2,$CD,$C2,$CD,$C2,$F2,$00,$F2,$00,$CD,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60880"></span>EDD0</td>
+<td class="instruction">DEFB $AC,$00,$00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60896"></span>EDE0</td>
+<td class="instruction">DEFB $50,$80,$00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60912"></span>EDF0</td>
+<td class="instruction">DEFB $50,$80,$00,$61,$80,$50,$00,$61,$80,$50,$F2,$61,$79,$48,$F2,$61</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60928"></span>EE00</td>
+<td class="instruction">DEFB $79,$48,$00,$6C,$56,$6C,$00,$6C,$56,$6C,$F2,$61,$50,$61,$00,$61</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60944"></span>EE10</td>
+<td class="instruction">DEFB $50,$61,$F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60960"></span>EE20</td>
+<td class="instruction">DEFB $F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60976"></span>EE30</td>
+<td class="instruction">DEFB $00,$79,$F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="60992"></span>EE40</td>
+<td class="instruction">DEFB $F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61008"></span>EE50</td>
+<td class="instruction">DEFB $00,$79,$E7,$AC,$E7,$A1,$E7,$90,$E7,$80,$E7,$73,$E7,$61,$E7,$6C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61024"></span>EE60</td>
+<td class="instruction">DEFB $E7,$73,$00,$6C,$00,$73,$00,$80,$00,$73,$00,$6C,$00,$73,$00,$80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61040"></span>EE70</td>
+<td class="instruction">DEFB $00,$73,$00,$6C,$00,$61,$00,$6C,$00,$73,$6C,$6C,$73,$73,$80,$90</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61056"></span>EE80</td>
+<td class="instruction">DEFB $A1,$AC,$C2,$D8,$E7,$88,$AC,$88,$80,$80,$AC,$AC,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61072"></span>EE90</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End-of-tune terminator ($FF)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="59077.html">E6C5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60416">Map</a></td>
+<td class="next">
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

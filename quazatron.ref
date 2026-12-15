@@ -388,7 +388,27 @@ clamped 1–6):</p>
 PageContent=#INCLUDE(SoundEffectsContent)
 
 [SoundEffectsContent]
-<p>All sound effects are driven by the 50 Hz IM 2 interrupt handler at #R$BD2D.
+<h2>Title theme tune &amp; beeper jingles (#R$B6E9, #R$B740, #R$EC00)</h2>
+<p>Quazatron's title theme and short event jingles are played by Steve Turner's
+detuned dual-oscillator beeper player at #R$B6E9, which selects one of 7
+<code>$FF</code>-terminated note-period sequences from the pointer table at
+#R$B740 (#N$B742–#N$B74F). Each note byte sets Oscillator 1's period <code>B</code>
+and Oscillator 2's slightly detuned period <code>C = B - 1</code> for 5,168
+inner-loop ticks (~0.13 s per note), toggling the ULA speaker bit via a clever
+4-instruction flip-flop in register <code>A</code> while polling Fire (#R$B61F)
+to allow skipping.</p>
+<ul>
+<li><strong>Tune #0 (#N$B750–#N$B75A, 10 notes)</strong>: Grapple start (#N$C712) &amp; Transporting to new city (#N$DED9).</li>
+<li><strong>Tune #1 (#N$B76D–#N$B779, 12 notes)</strong>: Grapple Deadlock (#N$CB31) &amp; Game Over (#N$E57A).</li>
+<li><strong>Tune #2 (#N$B764–#N$B76C, 8 notes)</strong>: Descending sweep — Grapple Failed (#N$CB52) &amp; Parts burnt out (#N$E4C2).</li>
+<li><strong>Tune #3 (#N$B75B–#N$B763, 8 notes)</strong>: Grapple Complete victory jingle (#N$CB45).</li>
+<li><strong>Tune #4 (#N$B77A–#N$B77B, 1 note)</strong>: Short confirmation chime (Interface menu #N$BC1E/#N$BCD3 &amp; High Score #N$E5CC).</li>
+<li><strong>Tune #5 (#N$B77C, 0 notes)</strong>: Silent placeholder.</li>
+<li><strong>Tune #6 (#R$EC00–#N$EE90, 656 notes + <code>$FF</code>)</strong>: Full <strong>Title Screen theme tune</strong> (~85 seconds), triggered at #N$DEB5.</li>
+</ul>
+
+<h2>In-game IM 2 sound effects (#R$BD2D, #R$772C)</h2>
+<p>All in-game sound effects are driven by the 50 Hz IM 2 interrupt handler at #R$BD2D.
 Game routines request a sound by writing its ID (<code>$01</code>–<code>$11</code>)
 to #N$B060. Sound effects 1–16 copy an 8-byte tonal/sweep parameter block from
 #R$772C–#N$77AB into the active channel buffer at #R$BDFD, while sound effect 17

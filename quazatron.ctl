@@ -1275,17 +1275,53 @@ D $B6AA Calls #R$B61F and checks key 'H' to toggle in-game pause ('PAUSED').
 b $B6E8 Pause key debounce flag
 D $B6E8 1-byte debounce flag for the Pause ('H') key in #R$B6AA.
 
-c $B6E9 Delay loop with early fire-button skip
-D $B6E9 Timed wait scaled by register A while polling #R$B61F and allowing sound effects to finish.
-R $B6E9 A Delay duration factor
+c $B6E9 Play beeper music or jingle (with Fire-button skip)
+D $B6E9 Steve Turner's detuned dual-oscillator beeper music player. Looks up tune index A (0-6) in the 7-entry pointer table at #R$B742 (tune #6 points to the 656-note Title Screen theme at #R$EC00) and synthesises each period byte for 5,168 inner-loop ticks (~0.13 s/note) by running two slightly detuned counters (period B and B-1) into a 1-bit toggle flip-flop in register A. Pressing Fire (#R$AFCA) aborts playback early.
+R $B6E9 A Tune index (0=Grapple/New city, 1=Deadlock/Game Over, 2=Failed/Burnt out, 3=Complete, 4=Chime, 5=Silent, 6=Title theme at $EC00)
+N $B6E9 Silence IM2 sound effects ($B060/$B065 = 0), disable interrupts for cycle-accurate speaker timing, and look up tune A (0-6) in the 7-entry pointer table at $B742 (tune #6 points to the 656-note title theme at $EC00).
+ $B6E9,1 Disable interrupts for cycle-accurate beeper synthesis
  $B6EC,3 Clear pending SFX request (#R$B060 = 0)
  $B6EF,3 Store A in currently playing sound effect ID (0 = silent)
+ $B6F3,3 Point HL at 7-entry 16-bit tune pointer table ($B742-$B74F)
+ $B6FC,3 Save tune data start pointer in current note cursor ($B740)
+N $B6FF Per-note loop: poll controls ($B61F) so pressing Fire ($AFCA) skips the tune, fetch the next period byte from ($B740) until $FF, set Oscillator 1 period B = note and Oscillator 2 period C = B - 1 (slight detune for a shimmering chorus), and run 5,168 ticks (~0.13 s/note).
  $B6FF,3 Call #R$B61F to read active keyboard or joystick controls
  $B705,3 Load A from edge-triggered Fire button flag (1 = pressed this frame)
+ $B709,2 Abort music early if Fire button was pressed
+ $B70B,1 Read next note period byte from tune sequence
+ $B70C,2 $FF marks end of tune -> re-enable interrupts and return ($B73E)
+ $B710,1 B = Oscillator 1 reload period (0 wraps to 256 -> ~155 Hz bass)
+ $B712,1 C = Oscillator 2 reload period (B - 1 -> slight detune chorus)
+ $B717,1 Initialise Osc 1 counter H = B; Osc 2 counter L = (cursor_lo * 4) for phase offset
+ $B71C,3 Note duration = 48 ($30) + 20 * 256 = 5,168 ticks (~0.13 s per note)
+N $B720 Inner dual-oscillator toggle-flip-flop loop (~88 T-states/tick, ~39.8 kHz): every underflow of H (period B) or L (period B-1) ORs $10 into A. Because A stays at $01 (LOW) or $09 (HIGH), ADD A,$08; AND $10; OR $02; OUT ($FE),A; SRL A acts as a 1-bit speaker toggle flip-flop while holding border red ($02).
+ $B720,1 Tick Oscillator 1; on underflow trigger flip-flop ($10) and reload H = B
+ $B726,1 Tick Oscillator 2; on underflow trigger flip-flop ($10) and reload L = C
+ $B72C,2 Toggle flip-flop: $01+$08->$00 (LOW), $11+$08->$10 (HIGH), $09+$08->$10 (HOLD), $19+$08->$00 (TOGGLE LOW)
+ $B730,2 OR $02 to keep ULA border colour RED while driving beeper bit 4
  $B732,2 Write border colour / beeper bit to ULA port $FE
+ $B734,2 Shift speaker bit 4 -> bit 3 ($09 HIGH / $01 LOW) to latch flip-flop state for next tick
+ $B73E,1 Re-enable IM 2 interrupts and return
 
-b $B740 Delay counter and title-screen layout data
-D $B740 61 bytes of local data including saved counter (#N$B740) and pointer/coordinate tables.
+w $B740 Beeper music cursor and 7-entry tune pointer table
+D $B740 Current note pointer (#N$B740) followed by seven 16-bit pointers (#N$B742-#N$B74F) for tunes 0-6 played by #R$B6E9. Entry #6 (#N$B74E) points to the 656-note Title Screen theme at #R$EC00.
+W $B740,2,2 Current note pointer scratch variable for #R$B6E9
+W $B742,2,2 Tune #0 pointer -> #N$B750 (Grapple start / Transporting to city, 10 notes)
+W $B744,2,2 Tune #1 pointer -> #N$B76D (Grapple Deadlock / Game Over, 12 notes)
+W $B746,2,2 Tune #2 pointer -> #N$B764 (Grapple Failed / Parts burnt out, 8-note descending sweep)
+W $B748,2,2 Tune #3 pointer -> #N$B75B (Grapple Complete victory jingle, 8 notes)
+W $B74A,2,2 Tune #4 pointer -> #N$B77A (Single confirmation chime, 1 note)
+W $B74C,2,2 Tune #5 pointer -> #N$B77C (Empty / silent, 0 notes)
+W $B74E,2,2 Tune #6 pointer -> #R$EC00 (Title screen theme tune, 656 notes)
+
+b $B750 Short in-game beeper jingles (tunes 0-5)
+D $B750 Six #N$FF-terminated note-period sequences for #R$B6E9: tune #0 (#N$B750, 10 notes: Grapple start / New city), tune #3 (#N$B75B, 8 notes: Grapple complete), tune #2 (#N$B764, 8-note descending sweep: Failed / Parts burnt out), tune #1 (#N$B76D, 12 notes: Deadlock / Game Over), tune #4 (#N$B77A, 1-note chime), and tune #5 (#N$B77C, silent).
+B $B750,11,11 Tune #0: Grapple start / New city ($46/$32 x 5, $FF-terminated)
+B $B75B,9,9 Tune #3: Grapple Complete victory jingle ($80/$73/$66/$73 x 2, $FF-terminated)
+B $B764,9,9 Tune #2: Grapple Failed / Parts burnt out (descending sweep $AC..$00, $FF-terminated)
+B $B76D,13,13 Tune #1: Grapple Deadlock / Game Over ($50/$61/$50/$62 x 3, $FF-terminated)
+B $B77A,2,2 Tune #4: Short confirmation chime ($50, $FF)
+B $B77C,1,1 Tune #5: Silent ($FF)
 
 c $B77D Tick pending bonus points into BCD score
 D $B77D Decrements pending bonus points (#R$B05A), adds 1 to the 3-byte packed BCD score (#R$B050) using DAA, and falls through to #R$B795.
@@ -1484,7 +1520,7 @@ D $BBAB Lets the player select which parts from a defeated droid to scavenge and
  $BBE9,3 Load A from signed horizontal input delta (-1, 0, +1)
  $BBED,3 Load A from signed vertical input delta (-1, 0, +1)
  $BC19,3 Call #R$B5BC to paint attribute rectangles from list at HL
- $BC1E,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $BC1E,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #4: Confirmation chime ($B77A)]
  $BC57,3 Load A from inspected/defeated droid Device component byte
  $BC5E,3 Store A in KLP 2 installed Device byte (bits 0-2 = tier; bit 4=Ram, bit 5=Laser Shield, bit 6=Disruptor Shield, bit 7=Detector)
  $BC6E,3 Load A from inspected/defeated droid Device component byte
@@ -1504,7 +1540,7 @@ D $BBAB Lets the player select which parts from a defeated droid to scavenge and
  $BCB5,3 Store A in KLP 2 installed Chassis (hi) & Weapon (lo) byte
  $BCC0,3 Call #R$B070 to advance screen address HL down one character row
  $BCCE,3 Call #R$B297 to batch-print list of positioned strings/sentences at HL
- $BCD3,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $BCD3,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #4: Confirmation chime ($B77A)]
  $BCD9,3 Load A from KLP 2 installed Power byte (hi nibble = tier 0-7)
  $BCDF,3 Load A from inspected/defeated droid Power component byte
  $BCE5,3 Store A in KLP 2 installed Power byte (hi nibble = tier 0-7)
@@ -2201,7 +2237,7 @@ D $CE9D Prints a Grapple result banner from #N$CEB3 and pauses briefly.
  $CE9E,3 Store A in Grapple status banner index
  $CEA8,3 Call #R$B5EE to display status word A in bottom-left HUD bar
  $CEAB,3 Load A from Grapple status banner index
- $CEAE,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $CEAE,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips)
 
 b $CEB2 Grapple minigame state variables, board templates and layouts
 D $CEB2 262 bytes of local state, pulse arrays, colour tables, and screen/attribute layouts for #R$C700.
@@ -2858,7 +2894,7 @@ N $DE70 Install the IM 2 interrupt handler (writing 'JP $BD2D' at $E6E6 and fill
  $DEA9,3 Call #R$B1FB to print custom-encoded string at DE (saving line start)
  $DEAD,3 Point HL at high score initials string ('SRT   ')
  $DEB0,3 Call #R$B1FB to print custom-encoded string at DE (saving line start)
- $DEB5,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $DEB5,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #6: Title screen theme ($EC00)]
  $DEB8,3 Call #R$B87C to initialise red bottom HUD panel and reset score to 000000
 N $DEBB Initialise a new game: reset KLP 2 to starting components ($E67C), set City 0 (QUAZATRON), and display the transport banner.
  $DEBB,3 Call #R$E67C to reset KLP 2 to starting components ($6C00) and full energy capacity
@@ -2869,7 +2905,7 @@ N $DEBB Initialise a new game: reset KLP 2 to starting components ($E67C), set C
  $DECD,3 Load A from current city index (0=Quazatron .. 7=IBMOS)
  $DED2,3 Call #R$B1ED to look up word in $77C0 dictionary
  $DED5,3 Call #R$B1FB to print custom-encoded string at DE (saving line start)
- $DED9,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $DED9,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #0: Grapple start / New city ($B750)]
  $DEDC,3 Point HL at sprite scratchpad buffer ($A180)
  $DEE4,3 Store HL in sprite save-buffer allocation pointer (16-bit)
  $DEE9,3 Store A in KLP 2 current energy level (0-$3F)
@@ -3115,7 +3151,7 @@ N $E3EB KLP 2 energy depleted (burnout): animate explosion, reset to base KLP 2 
  $E4B2,3 Call #R$B872 to print target enemy droid 2-char code on HUD panel
  $E4B5,3 Call #R$B8FB to draw blank framed screen with QUAZATRON title logo
  $E4BD,3 Call #R$B265 to print word-indexed sentence from $73B9 at DE ("INTERFACED PARTS BURNT OUT")
- $E4C2,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $E4C2,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #2: Grapple Failed / Parts burnt out ($B764)]
  $E4C5,3 Call #R$C05A to blit offscreen isometric viewport ($8300) to screen ($4000) and update attributes
 N $E4CB Save surviving enemy droids from the active entity table ($A000) back into the level roster ($A1B0) before transferring levels.
  $E4CB,3 Load A from level number saved before entering lift schematic
@@ -3148,7 +3184,7 @@ N $E560 Game Over: flush remaining score, compare against high score ($E633), an
  $E56D,3 Call #R$B1ED to look up word in $77C0 dictionary ("TRANSMISSION /  /  TERMINATED")
  $E570,3 Call #R$B1FB to print custom-encoded string at DE (saving line start)
  $E573,3 Call #R$B77D to tick pending bonus points ($B05A) into 6-digit BCD score
- $E57A,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $E57A,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #1: Grapple Deadlock / Game Over ($B76D)]
  $E57D,3 Compare final 6-digit score ($B054) against current high score ($E633)
  $E580,3 Point DE at 6-digit unpacked HUD score characters ($B054-$B059)
  $E598,3 Call #R$B8FB to draw blank framed screen with QUAZATRON title logo
@@ -3157,7 +3193,7 @@ N $E560 Game Over: flush remaining score, compare against high score ($E633), an
  $E5B4,3 Store A in general loop / height counter
  $E5C4,3 Point HL at high score initials string ('SRT   ')
  $E5C7,3 Call #R$B1FB to print custom-encoded string at DE (saving line start)
- $E5CC,3 Call #R$B6E9 to timed delay loop (with early fire-button skip)
+ $E5CC,3 Call #R$B6E9 to play beeper music / jingle A (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune #4: Confirmation chime ($B77A)]
  $E5CF,3 Call #R$B61F to read active keyboard or joystick controls
  $E5D2,3 Load A from edge-triggered Fire button flag (1 = pressed this frame)
  $E5D8,3 Load A from signed vertical input delta (-1, 0, +1)
@@ -3213,6 +3249,14 @@ D $E6C5 Writes a grid-aligned X and random Y coordinate to (DE) and (DE+1) durin
  $E6CF,3 Call #R$B5A3 to generate pseudo-random byte in A (ROM-seeded)
 
 ; ============================================================================
-; ORPHANED DEAD CODE & UPPER RAM ($E6D7-$FFFF)
+; ORPHANED DEAD CODE ($E6D7-$EBFF) & TITLE SCREEN THEME TUNE ($EC00-$EE90)
 ; ============================================================================
 i $E6D7
+@ $EC00 org
+
+b $EC00 Title screen theme tune (beeper note sequence)
+D $EC00 656 note period bytes terminated by #N$FF at #N$EE90 (657 bytes total), played by #R$B6E9 (tune #6 via #R$B740 / #N$B74E) when #R$DE70 displays the Title Screen (#N$DEB5). Each byte sets Oscillator 1's period B (Oscillator 2 runs detuned at C = B - 1) for 5,168 inner-loop ticks (~0.13 s per note, ~85 seconds total; #N$00 = period 256, ~155 Hz bass). Pressing Fire skips playback.
+B $EC00,656,16
+B $EE90,1,1 End-of-tune terminator ($FF)
+
+i $EE91

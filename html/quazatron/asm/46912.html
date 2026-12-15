@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 </head>
-<body class="Asm-b">
+<body class="Asm-w">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
@@ -20,60 +20,60 @@ Prev: <a href="46825.html">B6E9</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#46912">Map</a></td>
 <td class="next">
-Next: <a href="46973.html">B77D</a>
+Next: <a href="46928.html">B750</a>
 </td>
 </tr>
 </table>
-<div class="description">B740: Delay counter and title-screen layout data</div>
+<div class="description">B740: Beeper music cursor and 7-entry tune pointer table</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-61 bytes of local data including saved counter (B740) and pointer/coordinate tables.
+Current note pointer (B740) followed by seven 16-bit pointers (B742-B74F) for tunes 0-6 played by <a href="46825.html">B6E9</a>. Entry #6 (B74E) points to the 656-note Title Screen theme at <a href="60416.html">EC00</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="address-1"><span id="46912"></span>B740</td>
-<td class="instruction">DEFB $00,$00,$50,$B7,$6D,$B7,$64,$B7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Current note pointer scratch variable for <a href="46825.html">B6E9</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="46914"></span>B742</td>
+<td class="instruction">DEFW <a href="46928.html">$B750</a></td>
+<td class="comment-1" rowspan="1">Tune #0 pointer -&gt; B750 (Grapple start / Transporting to city, 10 notes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46916"></span>B744</td>
+<td class="instruction">DEFW <a href="46928.html#46957">$B76D</a></td>
+<td class="comment-1" rowspan="1">Tune #1 pointer -&gt; B76D (Grapple Deadlock / Game Over, 12 notes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46918"></span>B746</td>
+<td class="instruction">DEFW <a href="46928.html#46948">$B764</a></td>
+<td class="comment-1" rowspan="1">Tune #2 pointer -&gt; B764 (Grapple Failed / Parts burnt out, 8-note descending sweep)</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46920"></span>B748</td>
-<td class="instruction">DEFB $5B,$B7,$7A,$B7,$7C,$B7,$00,$EC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="46928.html#46939">$B75B</a></td>
+<td class="comment-1" rowspan="1">Tune #3 pointer -&gt; B75B (Grapple Complete victory jingle, 8 notes)</td>
 </tr>
 <tr>
-<td class="address-1"><span id="46928"></span>B750</td>
-<td class="instruction">DEFB $46,$32,$46,$32,$46,$32,$46,$32</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="46922"></span>B74A</td>
+<td class="instruction">DEFW <a href="46928.html#46970">$B77A</a></td>
+<td class="comment-1" rowspan="1">Tune #4 pointer -&gt; B77A (Single confirmation chime, 1 note)</td>
 </tr>
 <tr>
-<td class="address-1"><span id="46936"></span>B758</td>
-<td class="instruction">DEFB $46,$32,$FF,$80,$73,$66,$73,$80</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="46924"></span>B74C</td>
+<td class="instruction">DEFW <a href="46928.html#46972">$B77C</a></td>
+<td class="comment-1" rowspan="1">Tune #5 pointer -&gt; B77C (Empty / silent, 0 notes)</td>
 </tr>
 <tr>
-<td class="address-1"><span id="46944"></span>B760</td>
-<td class="instruction">DEFB $73,$66,$73,$FF,$AC,$B7,$C2,$CD</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="46952"></span>B768</td>
-<td class="instruction">DEFB $D8,$E7,$F2,$00,$FF,$50,$61,$50</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="46960"></span>B770</td>
-<td class="instruction">DEFB $62,$50,$61,$50,$62,$50,$61,$50</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="46968"></span>B778</td>
-<td class="instruction">DEFB $62,$FF,$50,$FF,$FF</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="46926"></span>B74E</td>
+<td class="instruction">DEFW <a href="60416.html">$EC00</a></td>
+<td class="comment-1" rowspan="1">Tune #6 pointer -&gt; <a href="60416.html">EC00</a> (Title screen theme tune, 656 notes)</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -83,7 +83,7 @@ Prev: <a href="46825.html">B6E9</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#46912">Map</a></td>
 <td class="next">
-Next: <a href="46973.html">B77D</a>
+Next: <a href="46928.html">B750</a>
 </td>
 </tr>
 </table>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quazatron: Data at B750</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="Quazatron" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46912.html">B740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46928">Map</a></td>
+<td class="next">
+Next: <a href="46973.html">B77D</a>
+</td>
+</tr>
+</table>
+<div class="description">B750: Short in-game beeper jingles (tunes 0-5)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Six FF-terminated note-period sequences for <a href="46825.html">B6E9</a>: tune #0 (B750 10 notes: Grapple start / New city), tune #3 (B75B 8 notes: Grapple complete), tune #2 (B764 8-note descending sweep: Failed / Parts burnt out), tune #1 (B76D 12 notes: Deadlock / Game Over), tune #4 (B77A 1-note chime), and tune #5 (B77C silent).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46928"></span>B750</td>
+<td class="instruction">DEFB $46,$32,$46,$32,$46,$32,$46,$32,$46,$32,$FF</td>
+<td class="comment-1" rowspan="1">Tune #0: Grapple start / New city ($46/$32 x 5, $FF-terminated)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46939"></span>B75B</td>
+<td class="instruction">DEFB $80,$73,$66,$73,$80,$73,$66,$73,$FF</td>
+<td class="comment-1" rowspan="1">Tune #3: Grapple Complete victory jingle ($80/$73/$66/$73 x 2, $FF-terminated)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46948"></span>B764</td>
+<td class="instruction">DEFB $AC,$B7,$C2,$CD,$D8,$E7,$F2,$00,$FF</td>
+<td class="comment-1" rowspan="1">Tune #2: Grapple Failed / Parts burnt out (descending sweep $AC..$00, $FF-terminated)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46957"></span>B76D</td>
+<td class="instruction">DEFB $50,$61,$50,$62,$50,$61,$50,$62,$50,$61,$50,$62,$FF</td>
+<td class="comment-1" rowspan="1">Tune #1: Grapple Deadlock / Game Over ($50/$61/$50/$62 x 3, $FF-terminated)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46970"></span>B77A</td>
+<td class="instruction">DEFB $50,$FF</td>
+<td class="comment-1" rowspan="1">Tune #4: Short confirmation chime ($50, $FF)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="46972"></span>B77C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Tune #5: Silent ($FF)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46912.html">B740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46928">Map</a></td>
+<td class="next">
+Next: <a href="46973.html">B77D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">Quazatron &copy; 1986 Hewson Consultants / Steve Turner (Graftgold).</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

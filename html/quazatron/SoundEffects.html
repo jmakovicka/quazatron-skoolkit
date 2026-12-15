@@ -13,7 +13,27 @@
 <td class="page-header">Sound effects</td>
 </tr>
 </table>
-<p>All sound effects are driven by the 50 Hz IM 2 interrupt handler at <a href="asm/48429.html">BD2D</a>.
+<h2>Title theme tune &amp; beeper jingles (<a href="asm/46825.html">B6E9</a>, <a href="asm/46912.html">B740</a>, <a href="asm/60416.html">EC00</a>)</h2>
+<p>Quazatron's title theme and short event jingles are played by Steve Turner's
+detuned dual-oscillator beeper player at <a href="asm/46825.html">B6E9</a>, which selects one of 7
+<code>$FF</code>-terminated note-period sequences from the pointer table at
+<a href="asm/46912.html">B740</a> (B742–B74F). Each note byte sets Oscillator 1's period <code>B</code>
+and Oscillator 2's slightly detuned period <code>C = B - 1</code> for 5,168
+inner-loop ticks (~0.13 s per note), toggling the ULA speaker bit via a clever
+4-instruction flip-flop in register <code>A</code> while polling Fire (<a href="asm/46623.html">B61F</a>)
+to allow skipping.</p>
+<ul>
+<li><strong>Tune #0 (B750–B75A 10 notes)</strong>: Grapple start (C712) &amp; Transporting to new city (DED9).</li>
+<li><strong>Tune #1 (B76D–B779 12 notes)</strong>: Grapple Deadlock (CB31) &amp; Game Over (E57A).</li>
+<li><strong>Tune #2 (B764–B76C 8 notes)</strong>: Descending sweep — Grapple Failed (CB52) &amp; Parts burnt out (E4C2).</li>
+<li><strong>Tune #3 (B75B–B763 8 notes)</strong>: Grapple Complete victory jingle (CB45).</li>
+<li><strong>Tune #4 (B77A–B77B 1 note)</strong>: Short confirmation chime (Interface menu BC1E/BCD3 &amp; High Score E5CC).</li>
+<li><strong>Tune #5 (B77C 0 notes)</strong>: Silent placeholder.</li>
+<li><strong>Tune #6 (<a href="asm/60416.html">EC00</a>–EE90 656 notes + <code>$FF</code>)</strong>: Full <strong>Title Screen theme tune</strong> (~85 seconds), triggered at DEB5.</li>
+</ul>
+
+<h2>In-game IM 2 sound effects (<a href="asm/48429.html">BD2D</a>, <a href="asm/30508.html">772C</a>)</h2>
+<p>All in-game sound effects are driven by the 50 Hz IM 2 interrupt handler at <a href="asm/48429.html">BD2D</a>.
 Game routines request a sound by writing its ID (<code>$01</code>–<code>$11</code>)
 to B060. Sound effects 1–16 copy an 8-byte tonal/sweep parameter block from
 <a href="asm/30508.html">772C</a>–77AB into the active channel buffer at <a href="asm/48637.html">BDFD</a>, while sound effect 17

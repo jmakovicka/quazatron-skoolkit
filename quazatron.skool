@@ -5077,82 +5077,163 @@ c$B6AA CALL $B61F    ; Call #R$B61F to read active keyboard or joystick
 ; 1-byte debounce flag for the Pause ('H') key in #R$B6AA.
 b$B6E8 DEFB $00
 
-; Delay loop with early fire-button skip
+; Play beeper music or jingle (with Fire-button skip)
 ;
-; Timed wait scaled by register A while polling #R$B61F and allowing sound
-; effects to finish.
+; Steve Turner's detuned dual-oscillator beeper music player. Looks up tune
+; index A (0-6) in the 7-entry pointer table at #R$B742 (tune #6 points to the
+; 656-note Title Screen theme at #R$EC00) and synthesises each period byte for
+; 5,168 inner-loop ticks (~0.13 s/note) by running two slightly detuned
+; counters (period B and B-1) into a 1-bit toggle flip-flop in register A.
+; Pressing Fire (#R$AFCA) aborts playback early.
 ;
-; A Delay duration factor
-c$B6E9 DI            ;
+; A Tune index (0=Grapple/New city, 1=Deadlock/Game Over, 2=Failed/Burnt out,
+; . 3=Complete, 4=Chime, 5=Silent, 6=Title theme at $EC00)
+;
+; Silence IM2 sound effects ($B060/$B065 = 0), disable interrupts for
+; cycle-accurate speaker timing, and look up tune A (0-6) in the 7-entry
+; pointer table at $B742 (tune #6 points to the 656-note title theme at $EC00).
+c$B6E9 DI            ; Disable interrupts for cycle-accurate beeper synthesis
  $B6EA LD E,A        ;
  $B6EB XOR A         ;
  $B6EC LD ($B060),A  ; Clear pending SFX request (#R$B060 = 0)
  $B6EF LD ($B065),A  ; Store A in currently playing sound effect ID (0 =
                      ; silent)
  $B6F2 LD D,A        ;
- $B6F3 LD HL,$B742   ;
+ $B6F3 LD HL,$B742   ; Point HL at 7-entry 16-bit tune pointer table
+                     ; ($B742-$B74F)
  $B6F6 ADD HL,DE     ;
  $B6F7 ADD HL,DE     ;
  $B6F8 LD E,(HL)     ;
  $B6F9 INC HL        ;
  $B6FA LD D,(HL)     ;
  $B6FB EX DE,HL      ;
- $B6FC LD ($B740),HL ;
+ $B6FC LD ($B740),HL ; Save tune data start pointer in current note cursor
+                     ; ($B740)
+; Per-note loop: poll controls ($B61F) so pressing Fire ($AFCA) skips the tune,
+; fetch the next period byte from ($B740) until $FF, set Oscillator 1 period B
+; = note and Oscillator 2 period C = B - 1 (slight detune for a shimmering
+; chorus), and run 5,168 ticks (~0.13 s/note).
 *$B6FF CALL $B61F    ; Call #R$B61F to read active keyboard or joystick
                      ; controls
  $B702 LD HL,($B740) ;
  $B705 LD A,($AFCA)  ; Load A from edge-triggered Fire button flag (1 = pressed
                      ; this frame)
  $B708 AND A         ;
- $B709 JR NZ,$B73E   ;
- $B70B LD A,(HL)     ;
- $B70C CP $FF        ;
+ $B709 JR NZ,$B73E   ; Abort music early if Fire button was pressed
+ $B70B LD A,(HL)     ; Read next note period byte from tune sequence
+ $B70C CP $FF        ; $FF marks end of tune -> re-enable interrupts and return
+                     ; ($B73E)
  $B70E JR Z,$B73E    ;
- $B710 LD B,A        ;
+ $B710 LD B,A        ; B = Oscillator 1 reload period (0 wraps to 256 -> ~155
+                     ; Hz bass)
  $B711 DEC A         ;
- $B712 LD C,A        ;
+ $B712 LD C,A        ; C = Oscillator 2 reload period (B - 1 -> slight detune
+                     ; chorus)
  $B713 INC HL        ;
  $B714 LD ($B740),HL ;
- $B717 LD H,B        ;
+ $B717 LD H,B        ; Initialise Osc 1 counter H = B; Osc 2 counter L =
+                     ; (cursor_lo * 4) for phase offset
  $B718 LD A,L        ;
  $B719 ADD A,A       ;
  $B71A ADD A,A       ;
  $B71B LD L,A        ;
- $B71C LD DE,$1530   ;
+ $B71C LD DE,$1530   ; Note duration = 48 ($30) + 20 * 256 = 5,168 ticks (~0.13
+                     ; s per note)
  $B71F XOR A         ;
-*$B720 DEC H         ;
+; Inner dual-oscillator toggle-flip-flop loop (~88 T-states/tick, ~39.8 kHz):
+; every underflow of H (period B) or L (period B-1) ORs $10 into A. Because A
+; stays at $01 (LOW) or $09 (HIGH), ADD A,$08; AND $10; OR $02; OUT ($FE),A;
+; SRL A acts as a 1-bit speaker toggle flip-flop while holding border red
+; ($02).
+*$B720 DEC H         ; Tick Oscillator 1; on underflow trigger flip-flop ($10)
+                     ; and reload H = B
  $B721 JR NZ,$B726   ;
  $B723 OR $10        ;
  $B725 LD H,B        ;
-*$B726 DEC L         ;
+*$B726 DEC L         ; Tick Oscillator 2; on underflow trigger flip-flop ($10)
+                     ; and reload L = C
  $B727 JR NZ,$B72C   ;
  $B729 OR $10        ;
  $B72B LD L,C        ;
-*$B72C ADD A,$08     ;
+*$B72C ADD A,$08     ; Toggle flip-flop: $01+$08->$00 (LOW), $11+$08->$10
+                     ; (HIGH), $09+$08->$10 (HOLD), $19+$08->$00 (TOGGLE LOW)
  $B72E AND $10       ;
- $B730 OR $02        ;
+ $B730 OR $02        ; OR $02 to keep ULA border colour RED while driving
+                     ; beeper bit 4
  $B732 OUT ($FE),A   ; Write border colour / beeper bit to ULA port $FE
- $B734 SRL A         ;
+ $B734 SRL A         ; Shift speaker bit 4 -> bit 3 ($09 HIGH / $01 LOW) to
+                     ; latch flip-flop state for next tick
  $B736 DEC E         ;
  $B737 JR NZ,$B720   ;
  $B739 DEC D         ;
  $B73A JR NZ,$B720   ;
  $B73C JR $B6FF      ;
-*$B73E EI            ;
+*$B73E EI            ; Re-enable IM 2 interrupts and return
  $B73F RET           ;
 
-; Delay counter and title-screen layout data
+; Beeper music cursor and 7-entry tune pointer table
 ;
-; 61 bytes of local data including saved counter (#N$B740) and
-; pointer/coordinate tables.
-b$B740 DEFB $00,$00,$50,$B7,$6D,$B7,$64,$B7
- $B748 DEFB $5B,$B7,$7A,$B7,$7C,$B7,$00,$EC
- $B750 DEFB $46,$32,$46,$32,$46,$32,$46,$32
- $B758 DEFB $46,$32,$FF,$80,$73,$66,$73,$80
- $B760 DEFB $73,$66,$73,$FF,$AC,$B7,$C2,$CD
- $B768 DEFB $D8,$E7,$F2,$00,$FF,$50,$61,$50
- $B770 DEFB $62,$50,$61,$50,$62,$50,$61,$50
- $B778 DEFB $62,$FF,$50,$FF,$FF
+; Current note pointer (#N$B740) followed by seven 16-bit pointers
+; (#N$B742-#N$B74F) for tunes 0-6 played by #R$B6E9. Entry #6 (#N$B74E) points
+; to the 656-note Title Screen theme at #R$EC00.
+w$B740 DEFW $0000    ; Current note pointer scratch variable for #R$B6E9
+ $B742 DEFW $B750    ; Tune #0 pointer -> #N$B750 (Grapple start / Transporting
+                     ; to city, 10 notes)
+ $B744 DEFW $B76D    ; Tune #1 pointer -> #N$B76D (Grapple Deadlock / Game
+                     ; Over, 12 notes)
+ $B746 DEFW $B764    ; Tune #2 pointer -> #N$B764 (Grapple Failed / Parts burnt
+                     ; out, 8-note descending sweep)
+ $B748 DEFW $B75B    ; Tune #3 pointer -> #N$B75B (Grapple Complete victory
+                     ; jingle, 8 notes)
+ $B74A DEFW $B77A    ; Tune #4 pointer -> #N$B77A (Single confirmation chime, 1
+                     ; note)
+ $B74C DEFW $B77C    ; Tune #5 pointer -> #N$B77C (Empty / silent, 0 notes)
+ $B74E DEFW $EC00    ; Tune #6 pointer -> #R$EC00 (Title screen theme tune, 656
+                     ; notes)
+
+; Short in-game beeper jingles (tunes 0-5)
+;
+; Six #N$FF-terminated note-period sequences for #R$B6E9: tune #0 (#N$B750, 10
+; notes: Grapple start / New city), tune #3 (#N$B75B, 8 notes: Grapple
+; complete), tune #2 (#N$B764, 8-note descending sweep: Failed / Parts burnt
+; out), tune #1 (#N$B76D, 12 notes: Deadlock / Game Over), tune #4 (#N$B77A,
+; 1-note chime), and tune #5 (#N$B77C, silent).
+b$B750 DEFB $46,$32,$46,$32,$46,$32,$46,$32,$46,$32,$FF         ; Tune #0:
+                                                                ; Grapple start
+                                                                ; / New city
+                                                                ; ($46/$32 x 5,
+                                                                ; $FF-terminated)
+ $B75B DEFB $80,$73,$66,$73,$80,$73,$66,$73,$FF                 ; Tune #3:
+                                                                ; Grapple
+                                                                ; Complete
+                                                                ; victory
+                                                                ; jingle
+                                                                ; ($80/$73/$66/$73
+                                                                ; x 2,
+                                                                ; $FF-terminated)
+ $B764 DEFB $AC,$B7,$C2,$CD,$D8,$E7,$F2,$00,$FF                 ; Tune #2:
+                                                                ; Grapple
+                                                                ; Failed /
+                                                                ; Parts burnt
+                                                                ; out
+                                                                ; (descending
+                                                                ; sweep
+                                                                ; $AC..$00,
+                                                                ; $FF-terminated)
+ $B76D DEFB $50,$61,$50,$62,$50,$61,$50,$62,$50,$61,$50,$62,$FF ; Tune #1:
+                                                                ; Grapple
+                                                                ; Deadlock /
+                                                                ; Game Over
+                                                                ; ($50/$61/$50/$62
+                                                                ; x 3,
+                                                                ; $FF-terminated)
+ $B77A DEFB $50,$FF                                             ; Tune #4:
+                                                                ; Short
+                                                                ; confirmation
+                                                                ; chime ($50,
+                                                                ; $FF)
+ $B77C DEFB $FF                                                 ; Tune #5:
+                                                                ; Silent ($FF)
 
 ; Tick pending bonus points into BCD score
 ;
@@ -5838,8 +5919,9 @@ c$BBAB LD HL,$58C2   ;
  $BC19 CALL $B5BC    ; Call #R$B5BC to paint attribute rectangles from list at
                      ; HL
  $BC1C LD A,$04      ;
- $BC1E CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $BC1E CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune
+                     ; #4: Confirmation chime ($B77A)]
  $BC21 JR $BBE0      ;
 *$BC23 LD A,($BCFB)  ;
  $BC26 LD B,A        ;
@@ -5937,8 +6019,9 @@ c$BBAB LD HL,$58C2   ;
  $BCCE CALL $B297    ; Call #R$B297 to batch-print list of positioned
                      ; strings/sentences at HL
  $BCD1 LD A,$04      ;
- $BCD3 CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $BCD3 CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune
+                     ; #4: Confirmation chime ($B77A)]
  $BCD6 JP $BBE0      ;
 *$BCD9 LD A,($AF89)  ; Load A from KLP 2 installed Power byte (hi nibble = tier
                      ; 0-7)
@@ -8814,8 +8897,8 @@ c$CE9D LD E,A        ;
  $CEA8 CALL $B5EE    ; Call #R$B5EE to display status word A in bottom-left HUD
                      ; bar
  $CEAB LD A,($CEB2)  ; Load A from Grapple status banner index
- $CEAE CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $CEAE CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips)
  $CEB1 RET           ;
 
 ; Grapple minigame state variables, board templates and layouts
@@ -11166,8 +11249,9 @@ c$DE70 LD HL,$E6E6   ; Point HL at IM2 vector jump target ($E6E6)
  $DEB0 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $DEB3 LD A,$06      ;
- $DEB5 CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $DEB5 CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune
+                     ; #6: Title screen theme ($EC00)]
  $DEB8 CALL $B87C    ; Call #R$B87C to initialise red bottom HUD panel and
                      ; reset score to 000000
 ; Initialise a new game: reset KLP 2 to starting components ($E67C), set City 0
@@ -11189,8 +11273,9 @@ c$DE70 LD HL,$E6E6   ; Point HL at IM2 vector jump target ($E6E6)
  $DED5 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $DED8 XOR A         ;
- $DED9 CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $DED9 CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune
+                     ; #0: Grapple start / New city ($B750)]
  $DEDC LD HL,$A180   ; Point HL at sprite scratchpad buffer ($A180)
  $DEDF LD (HL),$FF   ;
  $DEE1 LD HL,$9D02   ;
@@ -12062,8 +12147,9 @@ c$E2E6 CALL $D356    ; Call #R$D356 to run Inter-level Lift controller and
  $E4BD CALL $B265    ; Call #R$B265 to print word-indexed sentence from $73B9
                      ; at DE ("INTERFACED PARTS BURNT OUT")
  $E4C0 LD A,$02      ;
- $E4C2 CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $E4C2 CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune
+                     ; #2: Grapple Failed / Parts burnt out ($B764)]
  $E4C5 CALL $C05A    ; Call #R$C05A to blit offscreen isometric viewport
                      ; ($8300) to screen ($4000) and update attributes
  $E4C8 JP $E0DC      ;
@@ -12175,8 +12261,9 @@ c$E2E6 CALL $D356    ; Call #R$D356 to run Inter-level Lift controller and
                      ; 6-digit BCD score
  $E576 JR NZ,$E573   ;
  $E578 LD A,$01      ;
- $E57A CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $E57A CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune
+                     ; #1: Grapple Deadlock / Game Over ($B76D)]
  $E57D LD HL,$E633   ; Compare final 6-digit score ($B054) against current high
                      ; score ($E633)
  $E580 LD DE,$B054   ; Point DE at 6-digit unpacked HUD score characters
@@ -12220,8 +12307,9 @@ c$E2E6 CALL $D356    ; Call #R$D356 to run Inter-level Lift controller and
  $E5C7 CALL $B1FB    ; Call #R$B1FB to print custom-encoded string at DE
                      ; (saving line start)
  $E5CA LD A,$04      ;
- $E5CC CALL $B6E9    ; Call #R$B6E9 to timed delay loop (with early fire-button
-                     ; skip)
+ $E5CC CALL $B6E9    ; Call #R$B6E9 to play beeper music / jingle A
+                     ; (0-5=jingles, 6=title theme at $EC00; Fire skips) [tune
+                     ; #4: Confirmation chime ($B77A)]
 *$E5CF CALL $B61F    ; Call #R$B61F to read active keyboard or joystick
                      ; controls
  $E5D2 LD A,($AFCA)  ; Load A from edge-triggered Fire button flag (1 = pressed
@@ -12412,4 +12500,60 @@ c$E6C5 LD A,B        ;
  $E6D4 LD (DE),A     ;
  $E6D5 INC DE        ;
  $E6D6 RET           ;
+
+i$E6D7
+
+@org
+; Title screen theme tune (beeper note sequence)
+;
+; 656 note period bytes terminated by #N$FF at #N$EE90 (657 bytes total),
+; played by #R$B6E9 (tune #6 via #R$B740 / #N$B74E) when #R$DE70 displays the
+; Title Screen (#N$DEB5). Each byte sets Oscillator 1's period B (Oscillator 2
+; runs detuned at C = B - 1) for 5,168 inner-loop ticks (~0.13 s per note, ~85
+; seconds total; #N$00 = period 256, ~155 Hz bass). Pressing Fire skips
+; playback.
+b$EC00 DEFB $00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80,$50,$80
+ $EC10 DEFB $00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80,$50,$80
+ $EC20 DEFB $00,$61,$80,$50,$00,$61,$80,$50,$F2,$61,$79,$48,$F2,$61,$79,$48
+ $EC30 DEFB $00,$6C,$56,$6C,$00,$6C,$56,$6C,$F2,$61,$50,$61,$00,$61,$50,$61
+ $EC40 DEFB $F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1
+ $EC50 DEFB $00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80,$00,$79
+ $EC60 DEFB $F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1
+ $EC70 DEFB $00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80,$00,$79
+ $EC80 DEFB $E7,$AC,$E7,$A1,$E7,$90,$E7,$80,$E7,$73,$E7,$61,$E7,$6C,$E7,$73
+ $EC90 DEFB $00,$6C,$00,$73,$00,$80,$00,$73,$00,$6C,$00,$73,$00,$80,$00,$73
+ $ECA0 DEFB $00,$6C,$00,$61,$00,$6C,$00,$73,$00,$80,$56,$80,$00,$80,$56,$80
+ $ECB0 DEFB $00,$80,$50,$80,$00,$80,$50,$80,$00,$80,$56,$80,$00,$80,$56,$80
+ $ECC0 DEFB $00,$80,$50,$80,$00,$80,$50,$80,$00,$61,$80,$50,$00,$61,$80,$50
+ $ECD0 DEFB $F2,$61,$79,$48,$F2,$61,$79,$48,$00,$6C,$56,$6C,$00,$6C,$56,$6C
+ $ECE0 DEFB $F2,$61,$50,$61,$00,$61,$50,$61,$F2,$79,$F2,$80,$F2,$90,$F2,$A1
+ $ECF0 DEFB $F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC
+ $ED00 DEFB $00,$A1,$00,$90,$00,$80,$00,$79,$F2,$79,$F2,$80,$F2,$90,$F2,$A1
+ $ED10 DEFB $F2,$AC,$F2,$C2,$F2,$AC,$F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC
+ $ED20 DEFB $00,$A1,$00,$90,$00,$80,$00,$79,$E7,$AC,$E7,$A1,$E7,$90,$E7,$80
+ $ED30 DEFB $E7,$73,$E7,$61,$E7,$6C,$E7,$73,$00,$6C,$00,$73,$00,$80,$00,$73
+ $ED40 DEFB $00,$6C,$00,$73,$00,$80,$00,$73,$00,$6C,$00,$61,$00,$6C,$00,$73
+ $ED50 DEFB $00,$61,$50,$61,$80,$61,$50,$61,$00,$56,$48,$56,$80,$56,$48,$56
+ $ED60 DEFB $00,$50,$40,$50,$80,$50,$40,$50,$00,$56,$48,$56,$80,$56,$48,$56
+ $ED70 DEFB $00,$61,$50,$61,$80,$61,$50,$61,$00,$56,$48,$56,$80,$56,$48,$56
+ $ED80 DEFB $00,$50,$40,$50,$80,$50,$40,$50,$00,$56,$48,$56,$80,$56,$48,$56
+ $ED90 DEFB $79,$90,$AC,$90,$79,$90,$AC,$90,$73,$90,$AC,$90,$73,$90,$AC,$90
+ $EDA0 DEFB $6C,$90,$AC,$90,$6C,$90,$AC,$90,$66,$90,$AC,$90,$66,$90,$AC,$90
+ $EDB0 DEFB $48,$56,$79,$56,$48,$56,$79,$56,$56,$90,$AC,$90,$79,$80,$79,$80
+ $EDC0 DEFB $79,$80,$90,$A1,$AC,$C2,$CD,$C2,$CD,$C2,$F2,$00,$F2,$00,$CD,$00
+ $EDD0 DEFB $AC,$00,$00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80
+ $EDE0 DEFB $50,$80,$00,$80,$56,$80,$00,$80,$56,$80,$00,$80,$50,$80,$00,$80
+ $EDF0 DEFB $50,$80,$00,$61,$80,$50,$00,$61,$80,$50,$F2,$61,$79,$48,$F2,$61
+ $EE00 DEFB $79,$48,$00,$6C,$56,$6C,$00,$6C,$56,$6C,$F2,$61,$50,$61,$00,$61
+ $EE10 DEFB $50,$61,$F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC
+ $EE20 DEFB $F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80
+ $EE30 DEFB $00,$79,$F2,$79,$F2,$80,$F2,$90,$F2,$A1,$F2,$AC,$F2,$C2,$F2,$AC
+ $EE40 DEFB $F2,$A1,$00,$A1,$00,$AC,$00,$C2,$00,$AC,$00,$A1,$00,$90,$00,$80
+ $EE50 DEFB $00,$79,$E7,$AC,$E7,$A1,$E7,$90,$E7,$80,$E7,$73,$E7,$61,$E7,$6C
+ $EE60 DEFB $E7,$73,$00,$6C,$00,$73,$00,$80,$00,$73,$00,$6C,$00,$73,$00,$80
+ $EE70 DEFB $00,$73,$00,$6C,$00,$61,$00,$6C,$00,$73,$6C,$6C,$73,$73,$80,$90
+ $EE80 DEFB $A1,$AC,$C2,$D8,$E7,$88,$AC,$88,$80,$80,$AC,$AC,$00,$00,$00,$00
+ $EE90 DEFB $FF                                                             ; End-of-tune
+                                                                            ; terminator
+                                                                            ; ($FF)
 
